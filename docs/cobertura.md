@@ -224,5 +224,6 @@ A aba **Condições** da ficha mostra as condições ativas com ícone e regra, 
 | Impedido / Imóvel / Atordoado | ✅ Automático | Metade da distância / sem movimento. |
 | Tonto, Compelido, Controlado | ✅ Automático | Só a ação padrão serve para andar. |
 | Levantar de Caído | ✅ Automático | Ao andar, levanta e gasta uma ação de movimento. |
-| Rastreador | ✅ Automático | Mostra andado / limite do personagem da vez. |
+| Rastreador | ✅ Automático | Mostra andado / limite do personagem da vez; o mestre zera com um clique. |
+| Desfazer (Ctrl+Z) | ✅ Automático | Devolve a distância do último passo do turno. |
 | Teleporte e movimento forçado | 📝 Mesa | Feitos pelo mestre, que não é bloqueado. |

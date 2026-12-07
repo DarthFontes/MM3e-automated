@@ -1,10 +1,10 @@
-# Roteiro de testes no Foundry (versão 1.52.0)
+# Roteiro de testes no Foundry (versão 1.52.1)
 
 Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
 
 ## 0. Instalação
 
-- [X] Instalar o zip `mm3e-automated-1.52.0.zip` e criar um mundo novo com o sistema.
+- [X] Instalar o zip `mm3e-automated-1.52.1.zip` e criar um mundo novo com o sistema.
 - [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
 - [X] Como mestre, clicar no botão da biblioteca na aba Itens.
 - [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
@@ -186,6 +186,8 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Caído: ao andar, levanta (Caído e o Impedido dele saem) e já gasta uma ação de movimento.
 - [ ] Trocar a velocidade marcada (ex.: Voo): o limite muda.
 - [ ] Aba Condições, em combate: linha "Movimento neste turno".
+- [ ] Ctrl+Z depois de mover: o token volta e a distância do último passo é devolvida (aviso no canto). Vários Ctrl+Z devolvem um passo de cada vez.
+- [ ] Mestre: clicar na linha de movimento do rastreador zera a contagem do turno.
 
 ## 16. Geral
 

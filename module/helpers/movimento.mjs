@@ -62,9 +62,9 @@ function distance(from, to) {
 function tracked(doc, combat) {
   const data = doc.getFlag(SCOPE, 'movimento');
 
-  if(!data || data.combat !== combat.id || data.round !== combat.round || data.turn !== combat.turn) return {combat:combat.id, round:combat.round, turn:combat.turn, used:0, stood:false};
+  if(!data || data.combat !== combat.id || data.round !== combat.round || data.turn !== combat.turn) return {combat:combat.id, round:combat.round, turn:combat.turn, used:0, stood:false, steps:[]};
 
-  return data;
+  return {...data, steps:[...(data.steps ?? [])]};
 }
 
 function onPreUpdate(doc, changes, options, userId) {
@@ -78,6 +78,22 @@ function onPreUpdate(doc, changes, options, userId) {
 
   const gm = game.user.isGM;
   const current = combat.combatant?.tokenId === doc.id;
+
+  // Desfazer (Ctrl+Z): devolve a distância do último passo deste turno, sem bloquear.
+  const undo = options.isUndo || options.movement?.[doc.id]?.method === 'undo';
+
+  if(undo) {
+    const state = tracked(doc, combat);
+    const step = state.steps.pop();
+
+    if(step !== undefined) {
+      state.used = round(Math.max(0, state.used-step));
+      foundry.utils.setProperty(changes, `flags.${SCOPE}.movimento`, state);
+      ui.notifications.info(t('Desfeito', {name:doc.name, value:round(step)}));
+    }
+
+    return;
+  }
 
   // Fora do turno: o jogador não move; o mestre pode (empurrões, reações).
   if(!current) {
@@ -108,14 +124,19 @@ function onPreUpdate(doc, changes, options, userId) {
     ui.notifications.info(t('Levantou', {name:doc.name}));
   }
 
-  used += distance(from, to);
+  const step = distance(from, to);
+
+  used += step;
 
   if(!limit.stopped && used > limit.max+0.01) {
     ui.notifications.warn(t('Excedeu', {name:doc.name, used:round(used), max:round(limit.max)}));
     if(!gm) return false;
   }
 
-  foundry.utils.setProperty(changes, `flags.${SCOPE}.movimento`, {...state, used:round(used), stood:stood});
+  // Só os últimos passos importam para desfazer.
+  const steps = [...state.steps, round(step)].slice(-20);
+
+  foundry.utils.setProperty(changes, `flags.${SCOPE}.movimento`, {...state, used:round(used), stood:stood, steps:steps});
 
   if(!limit.stopped && used > limit.action+0.01 && used <= limit.max+0.01) ui.notifications.info(t('AcaoPadrao', {name:doc.name}));
 }
@@ -166,6 +187,16 @@ function onRenderTracker(app, html) {
   span.style.cssText = 'font-size:0.8em;opacity:0.85;white-space:nowrap';
   span.innerHTML = `<i class="fas fa-shoe-prints"></i> ${text}`;
 
+  // O mestre zera a contagem do turno com um clique.
+  if(game.user.isGM) {
+    span.style.cursor = 'pointer';
+    span.title = t('Zerar');
+    span.addEventListener('click', async ev => {
+      ev.stopPropagation();
+      await token.unsetFlag(SCOPE, 'movimento');
+    });
+  }
+
   (row.querySelector('.token-name') ?? row.querySelector('.name') ?? row).appendChild(span);
 }
 
@@ -175,6 +206,8 @@ export function registerMovimento() {
 
   // O rastreador acompanha cada passo.
   Hooks.on('updateToken', (doc, changes) => {
-    if(foundry.utils.hasProperty(changes, `flags.${SCOPE}.movimento`) && game.combat?.started) ui.combat?.render();
+    const flags = changes?.flags?.[SCOPE] ?? {};
+
+    if(('movimento' in flags || '-=movimento' in flags) && game.combat?.started) ui.combat?.render();
   });
 }
