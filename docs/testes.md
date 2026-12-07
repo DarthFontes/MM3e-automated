@@ -1,10 +1,10 @@
-# Roteiro de testes no Foundry (versão 1.51.0)
+# Roteiro de testes no Foundry (versão 1.52.0)
 
 Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
 
 ## 0. Instalação
 
-- [X] Instalar o zip `mm3e-automated-1.51.0.zip` e criar um mundo novo com o sistema.
+- [X] Instalar o zip `mm3e-automated-1.52.0.zip` e criar um mundo novo com o sistema.
 - [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
 - [X] Como mestre, clicar no botão da biblioteca na aba Itens.
 - [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
@@ -173,7 +173,21 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [ ] Em combate, o Moribundo rola de novo no turno dele. Com Duro de Matar, estabiliza sem rolar.
 - [ ] Manobras (Agarrar, Derrubar, Desarmar e as opostas) também sofrem as penalidades e o Caído dos dois lados.
 
-## 15. Geral
+## 15. Movimento em combate
+
+Teste com um jogador (não mestre) e o combate iniciado. A distância vem da velocidade marcada na lista de velocidades da ficha.
+
+- [ ] No rastreador de combate, a linha do personagem da vez mostra "andado / ação de movimento (máx.)".
+- [ ] Andar até a velocidade: passa. Passar dela: aviso de que usou a ação padrão. Passar do dobro: o token não se move.
+- [ ] Novo turno: a contagem zera.
+- [ ] Jogador tentando mover o token fora do turno dele: não move. O mestre move livre (só com avisos).
+- [ ] Impedido (ex.: Exausto): metade da distância. Tonto: só a distância de uma ação (sem dobrar).
+- [ ] Imóvel, Amarrado, Atordoado, Incapacitado, Paralisado, Moribundo: o token não se move.
+- [ ] Caído: ao andar, levanta (Caído e o Impedido dele saem) e já gasta uma ação de movimento.
+- [ ] Trocar a velocidade marcada (ex.: Voo): o limite muda.
+- [ ] Aba Condições, em combate: linha "Movimento neste turno".
+
+## 16. Geral
 
 - [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.

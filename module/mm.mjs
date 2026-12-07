@@ -58,6 +58,7 @@ import { relinkRanks, syncCompose } from "./helpers/presets.mjs";
 import { syncAttaque, removeAttaque } from "./helpers/attaques.mjs";
 import { prepareArea } from "./helpers/area.mjs";
 import { canAct, registerConditions } from "./helpers/conditions.mjs";
+import { registerMovimento } from "./helpers/movimento.mjs";
 import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
 import { registerLibrary } from "./helpers/bibliotheque.mjs";
@@ -141,6 +142,7 @@ Hooks.once('init', async function() {
   registerModifiers();
   registerConstrutor();
   registerConditions();
+  registerMovimento();
 
   const optDices = game.settings.get("mm3e-automated", "typeroll");
   let dices = optDices;

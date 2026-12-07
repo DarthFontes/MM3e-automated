@@ -214,3 +214,15 @@ Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os constr
 | Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
 
 A aba **Condições** da ficha mostra as condições ativas com ícone e regra, um resumo do que vale agora e permite aplicar ou retirar condições.
+
+## Movimento em combate
+
+| Regra | Situação | Observação |
+|---|---|---|
+| Ação de movimento | ✅ Automático | Conta a distância andada no turno pela velocidade marcada na ficha; a ação padrão pode virar uma segunda ação de movimento (dobro). Passar disso bloqueia o jogador. |
+| Fora do turno | ✅ Automático | Jogador não move o token fora do turno dele; o mestre move livre. |
+| Impedido / Imóvel / Atordoado | ✅ Automático | Metade da distância / sem movimento. |
+| Tonto, Compelido, Controlado | ✅ Automático | Só a ação padrão serve para andar. |
+| Levantar de Caído | ✅ Automático | Ao andar, levanta e gasta uma ação de movimento. |
+| Rastreador | ✅ Automático | Mostra andado / limite do personagem da vez. |
+| Teleporte e movimento forçado | 📝 Mesa | Feitos pelo mestre, que não é bloqueado. |

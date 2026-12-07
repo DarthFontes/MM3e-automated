@@ -2,6 +2,7 @@
 import toggler from '../helpers/toggler.js';
 import { openConstrutor, openVantagem } from '../helpers/construtor.mjs';
 import { conditionsContext } from '../helpers/conditions.mjs';
+import { movementText } from '../helpers/movimento.mjs';
 import { setStatus as applyStatus, deleteStatus as removeStatus } from '../helpers/common.mjs';
 import {
   xml2json,
@@ -45,6 +46,16 @@ export class PersonnageActorSheet extends ActorSheet {
     if(game.settings.get("mm3e-automated", "stackeddmg")) context.systemData.stackeddmg = true;
 
     context.condicoes = conditionsContext(this.actor);
+
+    // Em combate: quanto o personagem já andou no turno
+    const combat = game.combat;
+    const token = this.token ?? this.actor.getActiveTokens?.()[0]?.document;
+
+    if(combat?.started && token && combat.combatants.some(c => c.tokenId === token.id)) {
+      const text = movementText(token, combat);
+
+      if(text) context.condicoes.resumo.push(game.i18n.format('MM3.MOVIMENTO.ResumoTurno', {text:text}));
+    }
 
     return context;
   }
