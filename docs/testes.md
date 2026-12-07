@@ -173,7 +173,16 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Ator colocado várias vezes na mesma cena (capangas): continua com tokens soltos.
 - [ ] Configurações do sistema → "Vincular tokens aos personagens" desligado: atores novos voltam a nascer com token solto.
 
-## 17. Geral
+## 17. Limites de NP
+
+- [ ] Ficha com NP definido no topo: aba **Limites de NP** com Defesas, Ataque & Efeito e Perícias, cada linha com valor / limite.
+- [ ] Perícia acima de NP + 10, ataque + efeito acima de 2 × NP, soma de defesas acima de 2 × NP: a linha fica vermelha, a aba ganha o número vermelho e o campo do NP fica com borda vermelha.
+- [ ] Ataque de área ou sem teste de ataque: conta só o efeito, até o NP.
+- [ ] Personagem ferido, Vulnerável ou com Defesa Aprimorada: as defesas no limite não mudam (contam pelo valor permanente).
+- [ ] Ficha de jogador: subir algo acima do limite mostra um aviso; ficha só do mestre não avisa.
+- [ ] NP 0 ou vazio: a aba pede para definir o NP.
+
+## 18. Geral
 
 - [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.

@@ -21,6 +21,7 @@ export const preloadHandlebarsTemplates = async function() {
     "systems/mm3e-automated/templates/parts/bottom.html",
     "systems/mm3e-automated/templates/parts/effects.html",
     "systems/mm3e-automated/templates/parts/condicoes.html",
+    "systems/mm3e-automated/templates/parts/limites.html",
     "systems/mm3e-automated/templates/limited-personnage-sheet.html",
     "systems/mm3e-automated/templates/limited-qg-sheet.html",
     "systems/mm3e-automated/templates/limited-vehicule-sheet.html",

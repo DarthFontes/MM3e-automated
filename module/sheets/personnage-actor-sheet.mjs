@@ -3,6 +3,7 @@ import toggler from '../helpers/toggler.js';
 import { openConstrutor, openVantagem } from '../helpers/construtor.mjs';
 import { conditionsContext } from '../helpers/conditions.mjs';
 import { movementText } from '../helpers/movimento.mjs';
+import { npContext } from '../helpers/np.mjs';
 import { setStatus as applyStatus, deleteStatus as removeStatus } from '../helpers/common.mjs';
 import {
   xml2json,
@@ -46,6 +47,7 @@ export class PersonnageActorSheet extends ActorSheet {
     if(game.settings.get("mm3e-automated", "stackeddmg")) context.systemData.stackeddmg = true;
 
     context.condicoes = conditionsContext(this.actor);
+    context.limitesNP = npContext(this.actor);
 
     // Em combate: quanto o personagem já andou no turno
     const combat = game.combat;

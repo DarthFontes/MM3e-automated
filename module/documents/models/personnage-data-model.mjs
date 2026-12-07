@@ -804,6 +804,11 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                 value: isAbs ? 0 : carac.total,
             });
 
+            // Valor permanente da defesa, sem ferimentos, estratégia, condições nem Enfraquecer: é o que conta nos limites de NP.
+            Object.defineProperty(currentDefense, 'limiteNP', {
+                value: isSurcharge(Math.max(currentDefense.surcharge, surchargeRanksValue), defRang, currentDefense.carac, currentDefense.divers, 0, currentDefense.bonuses, ranksValue),
+            });
+
             if(effects.has('defenseless')) {
                 const def = actor.effects.find(itm => itm.statuses.has('defenseless'));
 

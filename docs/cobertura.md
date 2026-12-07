@@ -227,3 +227,14 @@ A aba **Condições** da ficha mostra as condições ativas com ícone e regra, 
 | Rastreador | ✅ Automático | Mostra andado / limite do personagem da vez; o mestre zera com um clique. |
 | Desfazer (Ctrl+Z) | ✅ Automático | Devolve a distância do último passo do turno. |
 | Teleporte e movimento forçado | 📝 Mesa | Feitos pelo mestre, que não é bloqueado. |
+
+## Limites de Nível de Poder
+
+| Limite | Situação | Observação |
+|---|---|---|
+| Perícia ≤ NP + 10 | ✅ Automático | Todas as perícias, inclusive combate e Especialidades. |
+| Ataque + Efeito ≤ 2 × NP | ✅ Automático | Por ataque da ficha; sem teste de ataque (área, percepção) o efeito vai até o NP. |
+| Esquiva/Aparar + Resistência ≤ 2 × NP | ✅ Automático | Pelo valor permanente das defesas. |
+| Fortitude + Vontade ≤ 2 × NP | ✅ Automático | Pelo valor permanente das defesas. |
+| Aviso ao editar | ✅ Automático | Só em fichas de jogadores (o livro libera os personagens do mestre). |
+| Disparidade acima de 50% entre características | 📝 Mesa | Fica a critério do mestre. |
