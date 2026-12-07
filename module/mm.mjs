@@ -1540,7 +1540,7 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
     }
   } else if(type === 'attaque' && tgt === undefined && !atk.settings.noatk) rollAtk(actor, name, total, {attaque:atk, strategie:strategie}, {alt:hasAlt});
   else if(type === 'attaque' && atk.settings.noatk) rollWAtk(actor, name, {attaque:atk, strategie:strategie});
-  else if(type === 'competence' && hasUses(actor, what)) openSkill(actor, what, name, total, {shift:hasShift, alt:hasAlt});
+  else if(['competence', 'caracteristique'].includes(type) && hasUses(actor, what)) openSkill(actor, what, name, total, {shift:hasShift, alt:hasAlt});
   else rollStd(actor, name, total, {shift:hasShift, alt:hasAlt});
 
   return result;

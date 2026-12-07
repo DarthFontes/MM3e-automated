@@ -172,12 +172,21 @@ const ACTIONS = {
   idiomas:async actor => say(actor, t('idiomas.Nom'), [t('Langues', {value:2**Math.max(0, rankOf(actor, 'idiomas')-1)})]),
 };
 
+// Defesa Aprimorada vem da biblioteca do sistema original, fora da lista do Livro Básico.
+const hasDefend = actor => has(actor, 'defesaAprimorada');
+const manoeuvre = key => game.i18n.localize(`MM3.MANOEUVRE.${key}`);
+
 export function openAdvantages(actor) {
   const owned = ADVANTAGES.filter(id => has(actor, id));
-  const rows = owned.map(id => `<li style="margin-bottom:8px">
+  let rows = owned.map(id => `<li style="margin-bottom:8px">
     <b>${t(`${id}.Nom`)}</b> — ${t(`${id}.Desc`)}
     <button type="button" data-id="${id}" style="width:auto">${t(ACTIONS[id] ? 'Utiliser' : 'Montrer')}</button>
   </li>`).join('');
+
+  if(hasDefend(actor)) rows += `<li style="margin-bottom:8px">
+    <b>${manoeuvre('defesa')}</b> — ${manoeuvre('DefesaActive')}
+    <button type="button" data-id="defesa" style="width:auto">${t('Utiliser')}</button>
+  </li>`;
 
   const dialog = new Dialog({
     title:t('Titre'),
@@ -189,6 +198,12 @@ export function openAdvantages(actor) {
         const id = ev.currentTarget.dataset.id;
 
         await dialog.close();
+
+        if(id === 'defesa') {
+          const {defend} = await import("./manoeuvres.mjs");
+
+          return defend(actor);
+        }
 
         if(ACTIONS[id]) await ACTIONS[id](actor);
         else await say(actor, t(`${id}.Nom`), [t(`${id}.Desc`)]);
@@ -235,7 +250,7 @@ export function registerAdvantages() {
   Hooks.on('getActorSheetHeaderButtons', (sheet, buttons) => {
     const actor = sheet.actor;
 
-    if(actor?.type !== 'personnage' || !actor.isOwner || !ADVANTAGES.some(id => has(actor, id))) return;
+    if(actor?.type !== 'personnage' || !actor.isOwner || (!ADVANTAGES.some(id => has(actor, id)) && !hasDefend(actor))) return;
 
     buttons.unshift({class:'mm3-advantages', icon:'fas fa-star', label:t('Titre'), onclick:() => openAdvantages(actor)});
   });

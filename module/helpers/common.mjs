@@ -3197,7 +3197,7 @@ export function commonHTML(html, origin, data={}) {
         }
       } else if(type === 'attaque' && tgt === undefined && !atk.settings.noatk) rollAtk(origin, name, total, {attaque:atk, strategie:{attaque:strattaque, effet:streffet}}, {alt:hasAlt});
       else if(type === 'attaque' && atk.settings.noatk) rollWAtk(origin, name, {attaque:atk, strategie:{attaque:strattaque, effet:streffet}});
-      else if(type === 'competence' && hasUses(origin, target.data('what'))) openSkill(origin, target.data('what'), name, total, {shift:hasShift, alt:hasAlt});
+      else if(['competence', 'caracteristique'].includes(type) && hasUses(origin, target.data('what'))) openSkill(origin, target.data('what'), name, total, {shift:hasShift, alt:hasAlt});
       else rollStd(origin, name, total, {shift:hasShift, alt:hasAlt});
     }
     });

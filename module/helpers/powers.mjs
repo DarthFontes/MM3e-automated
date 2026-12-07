@@ -4,7 +4,7 @@
  */
 import { getDices } from "./common.mjs";
 import { POWERS } from "./powers-list.mjs";
-import { listTraits } from "./sante.mjs";
+import { listTraits, healingPowers, needsTime, passMinute } from "./sante.mjs";
 
 const SCOPE = 'mm3e-automated';
 const SOCKET = 'system.mm3e-automated';
@@ -181,19 +181,44 @@ const ACTIONS = {
   poderCarga:info('CargaInfo'),
 };
 
+const manoeuvre = key => game.i18n.localize(`MM3.MANOEUVRE.${key}`);
+
+// Cura e Regeneração / Enfraquecer fora de combate (antes no menu Manobras)
+const healthRows = actor => [
+  ...healingPowers(actor).map(item => `<li style="margin-bottom:8px"><b>${esc(item.name)}</b> (${rankOf(item)}) — ${manoeuvre('CuraDesc')}
+    <button type="button" data-cure="${item.id}" style="width:auto">${manoeuvre('Soigner')}</button></li>`),
+  ...(needsTime(actor) ? [`<li style="margin-bottom:8px"><b>${manoeuvre('minute')}</b> — ${manoeuvre('MinuteDesc')}
+    <button type="button" data-minute="1" style="width:auto">${manoeuvre('minute')}</button></li>`] : []),
+].join('');
+
 export function openPowers(actor) {
   const rows = known(actor).map(item => {
     const id = presetOf(item);
 
     return `<li style="margin-bottom:8px"><b>${esc(item.name)}</b> (${rankOf(item)}) — ${t(`${id}.Desc`)}
       <button type="button" data-id="${item.id}" style="width:auto">${t(ACTIONS[id] ? 'Utiliser' : 'Montrer')}</button></li>`;
-  }).join('');
+  }).join('')+healthRows(actor);
 
   const dialog = new Dialog({
     title:t('Titre'),
     content:`<ul style="list-style:none;padding:0;max-height:450px;overflow:auto">${rows}</ul>`,
     buttons:{},
     render:html => {
+      html.find('button[data-cure]').click(async ev => {
+        ev.preventDefault();
+        const item = actor.items.get(ev.currentTarget.dataset.cure);
+        const {cure} = await import("./manoeuvres.mjs");
+
+        await dialog.close();
+        if(item) await cure(actor, item);
+      });
+
+      html.find('button[data-minute]').click(async ev => {
+        ev.preventDefault();
+        await dialog.close();
+        await passMinute(actor);
+      });
+
       html.find('button[data-id]').click(async ev => {
         ev.preventDefault();
         const item = actor.items.get(ev.currentTarget.dataset.id);
@@ -217,7 +242,7 @@ export function registerPowers() {
   Hooks.on('getActorSheetHeaderButtons', (sheet, buttons) => {
     const actor = sheet.actor;
 
-    if(actor?.type !== 'personnage' || !actor.isOwner || !known(actor).length) return;
+    if(actor?.type !== 'personnage' || !actor.isOwner || (!known(actor).length && !healingPowers(actor).length && !needsTime(actor))) return;
 
     buttons.unshift({class:'mm3-powers', icon:'fas fa-bolt', label:t('Titre'), onclick:() => openPowers(actor)});
   });

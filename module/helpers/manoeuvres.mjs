@@ -5,7 +5,7 @@
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
 import { has, aim } from "./advantages.mjs";
 import { grabBonus } from "./powers.mjs";
-import { heal, rollHealing, healingPowers, needsTime, passMinute } from "./sante.mjs";
+import { heal, rollHealing } from "./sante.mjs";
 
 const SCOPE = 'mm3e-automated';
 const SOCKET = 'system.mm3e-automated';
@@ -208,68 +208,30 @@ async function disarm(actor, target, bonus, damage) {
   await say(actor, t('desarmar'), lines);
 }
 
-async function defend(actor) {
-  // Choisir de nouveau la manoeuvre retire le bonus (utile hors combat)
+// Defesa Aprimorada : +2 em Esquiva e Aparar até o próximo turno (de novo retira o bônus)
+export async function defend(actor) {
   if(actor.getFlag(SCOPE, 'defesaAprimorada')) return actor.unsetFlag(SCOPE, 'defesaAprimorada');
 
   await actor.setFlag(SCOPE, 'defesaAprimorada', true);
   await say(actor, t('defesa'), [t('DefesaActive')]);
 }
 
-export async function openManoeuvres(actor) {
-  const options = ['fintar', 'assustar', 'desmoralizar', 'zombar', 'tontearDuperie', 'tontearIntimidation']
-    .filter(id => !OPPOSED[id].need || hasTalent(actor, OPPOSED[id].need));
+// Manobras de ataque, usadas pelas perícias de combate (e por Luta / Destreza)
+export const COMBAT_ACTIONS = ['agarrar', 'derrubar', 'desarmar', 'mirarPerto', 'mirarLonge'];
 
-  options.push('agarrar', 'derrubar', 'desarmar', 'mirarPerto', 'mirarLonge');
+export async function runAction(actor, id, bonus) {
+  if(id === 'mirarPerto' || id === 'mirarLonge') return aim(actor, id === 'mirarPerto');
 
-  if(hasTalent(actor, 'defesaAprimorada')) options.push('defesa');
+  const target = game.user.targets.first()?.actor;
 
-  for(const item of healingPowers(actor)) options.push(`soin:${item.id}`);
-  if(needsTime(actor)) options.push('minute');
+  if(!target || target.type !== 'personnage') return ui.notifications.warn(t('SansCible'));
 
-  const label = id => id.startsWith('soin:') ? `${t('Soigner')} : ${foundry.utils.escapeHTML(actor.items.get(id.slice(5)).name)}` : t(id);
-
-  const contact = Object.values(actor.system.competence.combatcontact.list).map(s => s.total);
-  const bonus = Math.max(actor.system.caracteristique.combativite.total, ...contact);
-
-  new Dialog({
-    title:t('Titre'),
-    content:`<form>
-      <div class="form-group"><label>${t('Titre')}</label>
-        <select name="manoeuvre">${options.map(id => `<option value="${id}">${label(id)}</option>`).join('')}</select>
-      </div>
-      <div class="form-group"><label>${t('BonusSaisie')}</label>
-        <input type="number" name="bonus" value="${bonus}" />
-      </div>
-      <div class="form-group"><label>${t('BonusDegats')}</label>
-        <input type="number" name="degats" value="${actor.system.caracteristique.force.total}" />
-      </div>
-    </form>`,
-    buttons:{
-      ok:{label:t('Lancer'), callback:async html => {
-        const id = html.find('[name="manoeuvre"]').val();
-
-        if(id === 'defesa') return defend(actor);
-        if(id === 'minute') return passMinute(actor);
-        if(id.startsWith('mirar')) return aim(actor, id === 'mirarPerto');
-        if(id.startsWith('soin:')) return cure(actor, actor.items.get(id.slice(5)));
-
-        const target = game.user.targets.first()?.actor;
-
-        if(!target || target.type !== 'personnage') return ui.notifications.warn(t('SansCible'));
-
-        const attack = Number(html.find('[name="bonus"]').val()) || 0;
-
-        if(id === 'agarrar') return grab(actor, target, attack+grabBonus(actor));
-        if(id === 'derrubar') return trip(actor, target, attack);
-        if(id === 'desarmar') return disarm(actor, target, attack, Number(html.find('[name="degats"]').val()) || 0);
-
-        return opposed(actor, target, id);
-      }},
-    },
-    default:'ok',
-  }).render(true);
+  if(id === 'agarrar') return grab(actor, target, bonus+grabBonus(actor));
+  if(id === 'derrubar') return trip(actor, target, bonus);
+  if(id === 'desarmar') return disarm(actor, target, bonus, actor.system.caracteristique.force.total);
 }
+
+export { cure };
 
 async function onCombatTurn(combat, changed, options) {
   if(game.users.activeGM?.id !== game.user.id) return;
@@ -302,12 +264,6 @@ async function onCombatTurn(combat, changed, options) {
 }
 
 export function registerManoeuvres() {
-  Hooks.on('getActorSheetHeaderButtons', (sheet, buttons) => {
-    if(sheet.actor?.type !== 'personnage' || !sheet.actor.isOwner) return;
-
-    buttons.unshift({class:'mm3-manoeuvres', icon:'fas fa-hand-fist', label:t('Titre'), onclick:() => openManoeuvres(sheet.actor)});
-  });
-
   Hooks.on('updateCombat', onCombatTurn);
 
   Hooks.once('ready', () => {

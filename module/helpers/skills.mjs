@@ -3,7 +3,7 @@
  * entre le jet habituel et un de ses usages, avec DD, résultat et états.
  */
 import { getDices, rollStd } from "./common.mjs";
-import { OPPOSED, opposed, removeFrom, addStatuses, hasTalent } from "./manoeuvres.mjs";
+import { OPPOSED, opposed, removeFrom, addStatuses, hasTalent, runAction } from "./manoeuvres.mjs";
 import { morphBonus } from "./powers.mjs";
 import { has, rankOf, hasForSkill, rollBonus, spendHeroPoint } from "./advantages.mjs";
 
@@ -124,9 +124,29 @@ const USES = {
   vehicules:[
     {id:'Piloter', dcs:[5, 10, 15, 20, 25]},
   ],
+  // Manobras de ataque: perícias de combate e, para quem não tem, Luta e Destreza
+  combatcontact:[
+    {action:'agarrar'},
+    {action:'derrubar'},
+    {action:'desarmar'},
+    {action:'mirarPerto'},
+  ],
+  combatdistance:[
+    {action:'mirarLonge'},
+  ],
+  combativite:[
+    {action:'agarrar'},
+    {action:'derrubar'},
+    {action:'desarmar'},
+    {action:'mirarPerto'},
+  ],
+  dexterite:[
+    {action:'mirarLonge'},
+  ],
 };
 
 const available = (actor, what) => (USES[what] ?? []).filter(u => {
+  if(u.action) return true;
   if(u.manoeuvre) return !OPPOSED[u.manoeuvre].need || hasTalent(actor, OPPOSED[u.manoeuvre].need);
   if(u.fascinate) return hasForSkill(actor, 'fascinar', what);
 
@@ -309,6 +329,7 @@ async function resolve(actor, name, total, use, choice) {
 
 function fields(actor, use) {
   if(!use || use.manoeuvre) return '';
+  if(use.action) return game.i18n.has(`MM3.MANOEUVRE.${use.action}Aide`) ? `<p class="notes">${game.i18n.localize(`MM3.MANOEUVRE.${use.action}Aide`)}</p>` : '';
 
   const type = use.type ?? 'dc';
   let html = '';
@@ -347,7 +368,7 @@ function fields(actor, use) {
 
 export function openSkill(actor, what, name, total, dataKey={}) {
   const uses = available(actor, what);
-  const label = use => use.manoeuvre ? game.i18n.localize(`MM3.MANOEUVRE.${use.manoeuvre}`) : t(`${use.id}.Nom`);
+  const label = use => use.manoeuvre || use.action ? game.i18n.localize(`MM3.MANOEUVRE.${use.manoeuvre ?? use.action}`) : t(`${use.id}.Nom`);
   const rank = what === 'expertise' ? null : actor.system.competence?.[what]?.rang;
   const trained = ['acrobaties', 'investigation', 'technologie', 'soins', 'vehicules'].includes(what) && !has(actor, 'fazTudo');
   const extras = bonuses(actor, what);
@@ -391,6 +412,9 @@ export function openSkill(actor, what, name, total, dataKey={}) {
         if(index === '') return die ? fixed(actor, name, total+mod+rollBonus(actor), die) : rollStd(actor, name, total+mod, dataKey);
 
         const use = uses[Number(index)];
+
+        // Manobra de ataque: o total da perícia (ou característica) é o bônus de ataque.
+        if(use.action) return runAction(actor, use.action, total+mod);
 
         if(use.manoeuvre) {
           const target = game.user.targets.first()?.actor;
