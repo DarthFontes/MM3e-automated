@@ -199,3 +199,18 @@ O ataque contra vários alvos conta como um só uso (janela de 5 segundos).
 ## Construtor de poderes
 
 Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os construtores (um poder se edita na própria ficha, que agora é o construtor; a vantagem, pelo botão **Construtor** no topo da janela dela). O de poderes monta o poder numa janela só: efeito, graduação, traço da Característica Aumentada e extras e falhas, com o custo calculado na hora. A Característica Aumentada é somada direto pela ficha, enquanto o poder estiver ativado.
+
+## Condições
+
+| Condição | Situação | Observação |
+|---|---|---|
+| Prejudicado / Desabilitado | ✅ Automático | −2 / −5 em todos os testes (perícias, características, ataques, resistências e manobras). |
+| Vulnerável / Indefeso | ✅ Automático | Esquiva e Aparar pela metade / em 0; acerto contra Indefeso é crítico. |
+| Caído | ✅ Automático | −5 nos ataques corpo a corpo dele; contra ele +5 de perto e −5 à distância. |
+| Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Morto | ✅ Automático | Rolar uma ação pede confirmação (defesas rolam livres). |
+| Tonto, Compelido, Controlado | 🟡 Parcial | Aviso das ações limitadas; o limite não é contado. |
+| Moribundo | ✅ Automático | Fortitude CD 15 ao ganhar a condição e a cada rodada no turno dele; estabiliza com 2 graus, morre com 3 graus de falha somados. |
+| Impedido, Imóvel, Cego, Surdo, Desatento | 📝 Só lembrete | Aparecem na aba Condições; movimento e sentidos ficam com a mesa. |
+| Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
+
+A aba **Condições** da ficha mostra as condições ativas com ícone e regra, um resumo do que vale agora e permite aplicar ou retirar condições.

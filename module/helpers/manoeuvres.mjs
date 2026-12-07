@@ -5,6 +5,9 @@
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
 import { has, aim } from "./advantages.mjs";
 import { grabBonus } from "./powers.mjs";
+import { penalty, proneMod } from "./conditions.mjs";
+
+const CLOSE = {type:'combatcontact'};
 import { heal, rollHealing } from "./sante.mjs";
 
 const SCOPE = 'mm3e-automated';
@@ -95,7 +98,7 @@ export async function opposed(actor, target, id, mod=0) {
   const attack = agile ? best([skill(actor, manoeuvre.skill), skill(actor, 'acrobaties')]) : skill(actor, manoeuvre.skill);
   const resist = best(agile ? [skill(target, 'acrobaties'), skill(target, 'perspicacite')] : manoeuvre.resist(target));
   const a = await roll(attack.score+mod);
-  const d = await roll(resist.score);
+  const d = await roll(resist.score+penalty(target));
   const success = a.total >= d.total;
   const degre = success ? Math.floor((a.total-d.total)/5)+1 : 0;
   const lines = [
@@ -115,7 +118,7 @@ export async function opposed(actor, target, id, mod=0) {
 
 async function grab(actor, target, bonus) {
   const parade = 10+(target.system.defense?.parade?.total ?? 0);
-  const hit = await roll(bonus);
+  const hit = await roll(bonus+penalty(actor)+proneMod(actor, target, CLOSE));
   const touche = hit.die !== 1 && (hit.die >= hit.critique || hit.total >= parade);
   const lines = [`${actor.name} : <b>${hit.total}</b> / ${parade}`];
 
@@ -127,7 +130,7 @@ async function grab(actor, target, bonus) {
       {label:game.i18n.localize(CONFIG.MM3.caracteristiques.force), score:target.system.caracteristique?.force?.total ?? 0},
       defense(target, 'esquive'),
     ]);
-    const save = await roll(resist.score);
+    const save = await roll(resist.score+penalty(target));
     const dc = 10+carac;
 
     lines.push(`${target.name} (${resist.label}) : <b>${save.total}</b> / ${dc}`);
@@ -162,7 +165,7 @@ async function cure(actor, item) {
 // Jet d'attaque contre la Parade ; false si raté
 async function strike(actor, target, bonus, lines) {
   const parade = 10+(target.system.defense?.parade?.total ?? 0);
-  const hit = await roll(bonus);
+  const hit = await roll(bonus+penalty(actor)+proneMod(actor, target, CLOSE));
   const touche = hit.die !== 1 && (hit.die >= hit.critique || hit.total >= parade);
 
   lines.push(`${actor.name} : <b>${hit.total}</b> / ${parade}`);
@@ -180,8 +183,8 @@ async function trip(actor, target, bonus) {
     const theirs = [skill(target, 'acrobaties'), skill(target, 'athletisme')];
     // Croc-en-jambe amélioré : l'attaquant choisit ce que l'adversaire utilise
     const resist = improved ? theirs.reduce((a, b) => b.score < a.score ? b : a) : best(theirs);
-    const a = await roll(mine.score);
-    const d = await roll(resist.score);
+    const a = await roll(mine.score+penalty(actor));
+    const d = await roll(resist.score+penalty(target));
 
     lines.push(`${mine.label} <b>${a.total}</b> / ${resist.label} <b>${d.total}</b>`);
 
@@ -199,7 +202,7 @@ async function disarm(actor, target, bonus, damage) {
 
   if(await strike(actor, target, bonus-(has(actor, 'desarmar') ? 0 : 2), lines)) {
     const a = await roll(damage);
-    const d = await roll(target.system.caracteristique?.force?.total ?? 0);
+    const d = await roll((target.system.caracteristique?.force?.total ?? 0)+penalty(target));
 
     lines.push(`<b>${a.total}</b> / <b>${d.total}</b>`);
     lines.push(a.total >= d.total ? t('Desarme') : t('Echec'));

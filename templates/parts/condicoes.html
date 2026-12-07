@@ -1,0 +1,38 @@
+<div class="tab condicoes" data-group="primary" data-tab="condicoes">
+    <div class="mm3-condicoes" style="padding:8px">
+        {{#if condicoes.resumo.length}}
+        <div class="mm3-cond-resumo" style="border:2px solid #a00;border-radius:6px;padding:6px 10px;margin-bottom:10px">
+            <b>{{localize "MM3.CONDICAO.Resumo"}}</b>
+            <ul style="margin:4px 0 0 18px;padding:0">
+                {{#each condicoes.resumo}}<li>{{this}}</li>{{/each}}
+            </ul>
+        </div>
+        {{/if}}
+
+        {{#if condicoes.list.length}}
+        <div class="mm3-cond-list" style="display:grid;grid-template-columns:1fr;gap:6px">
+            {{#each condicoes.list}}
+            <div class="mm3-cond" style="display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid #999;padding-bottom:6px">
+                <img src="{{img}}" width="32" height="32" style="flex:0 0 32px;border:0;background:#333;border-radius:4px" />
+                <div style="flex:1">
+                    <b>{{name}}</b>
+                    {{#if regra}}<div style="font-weight:normal;font-size:0.9em">{{regra}}</div>{{/if}}
+                </div>
+                {{#if @root.owner}}<a class="mm3-cond-remove" data-id="{{id}}" title="{{localize 'MM3.CONDICAO.Remover'}}"><i class="fas fa-xmark"></i></a>{{/if}}
+            </div>
+            {{/each}}
+        </div>
+        {{else}}
+        <p>{{localize "MM3.CONDICAO.Nenhuma"}}</p>
+        {{/if}}
+
+        {{#if owner}}
+        <div class="mm3-cond-add" style="display:flex;gap:6px;margin-top:10px;align-items:center">
+            <select class="mm3-cond-select" style="flex:1">
+                {{#each condicoes.options}}<option value="{{id}}">{{name}}</option>{{/each}}
+            </select>
+            <a class="mm3-cond-apply" style="flex:0 0 auto"><i class="fas fa-plus"></i> {{localize "MM3.CONDICAO.Aplicar"}}</a>
+        </div>
+        {{/if}}
+    </div>
+</div>

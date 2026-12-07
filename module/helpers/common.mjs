@@ -9,6 +9,7 @@ import { applyWeaken, listTraits, listImmunites, getImmunite, isImmune, immuneCr
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
+import { proneMod, defenseless, canAct } from "./conditions.mjs";
 import {
   editAtk,
 } from "./editAtk.mjs";
@@ -2429,7 +2430,8 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
 
   if(!used.ok) return;
 
-  let total = score+await attackBonus(actor)+used.bonus;
+  // Caído (atacante ou alvo)
+  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque);
 
   if(alt) {
     ask = await dialogAsk({mod:alt});
@@ -2495,6 +2497,9 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     hit:roll.total >= ddDefense && resultDie !== 1 ? true : false,
     crit:resultDie >= critThreshold(actor, dataCbt) && !noCrit ? true : false,
   };
+
+  // Acerto contra alvo Indefeso conta como crítico.
+  if(result.hit && !noCrit && defenseless(tokenActor)) result.crit = true;
   let pRoll = {};
 
   if(result.hit || result.crit) {
@@ -2754,7 +2759,7 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
 
   if(!used.ok) return;
 
-  let total = score+await attackBonus(actor)+used.bonus;
+  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, null, data.attaque);
 
   if(alt) {
     ask = await dialogAsk({mod:alt});
@@ -2803,6 +2808,8 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
 
 //ROLL POUVOIR
 export async function rollPwr(actor, id, dataKey={}) {
+  if(!await canAct(actor)) return;
+
   const optDices = game.settings.get("mm3e-automated", "typeroll");
   const pwr = actor.items.filter(item => item.id === id)[0];
   let token = canvas.tokens.placeables.find(t=>t.actor.id == actor.id);
@@ -3161,6 +3168,9 @@ export function commonHTML(html, origin, data={}) {
       const id = target.data('id');
       const strattaque = target.data('strattaque');
       const streffet = target.data('streffet');
+
+      // Quem está Atordoado, Incapacitado etc. não age (o teste de defesa continua livre).
+      if(type !== 'defense' && !await canAct(origin)) return;
 
       const atk = game.mm3.getAtk(origin, id)?.data ?? {noAtk:true};
       const hasShift = ev.shiftKey;

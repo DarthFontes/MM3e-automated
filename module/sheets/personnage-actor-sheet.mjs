@@ -1,6 +1,8 @@
 
 import toggler from '../helpers/toggler.js';
 import { openConstrutor, openVantagem } from '../helpers/construtor.mjs';
+import { conditionsContext } from '../helpers/conditions.mjs';
+import { setStatus as applyStatus, deleteStatus as removeStatus } from '../helpers/common.mjs';
 import {
   xml2json,
   parseXML,
@@ -42,6 +44,8 @@ export class PersonnageActorSheet extends ActorSheet {
 
     if(game.settings.get("mm3e-automated", "stackeddmg")) context.systemData.stackeddmg = true;
 
+    context.condicoes = conditionsContext(this.actor);
+
     return context;
   }
 
@@ -64,6 +68,14 @@ export class PersonnageActorSheet extends ActorSheet {
 
     toggler.init(this.id, html);
     accessibility(this.actor, html);
+
+    // Aba Condições: aplicar e retirar
+    html.find('.mm3-cond-remove').click(ev => removeStatus(this.actor, ev.currentTarget.dataset.id));
+    html.find('.mm3-cond-apply').click(() => {
+      const id = html.find('.mm3-cond-select').val();
+
+      if(id) applyStatus(this.actor, id);
+    });
 
     html.find('.lPouvoirs .mod i').hover(ev => {
       const hover = ev.currentTarget;

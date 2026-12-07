@@ -5,6 +5,7 @@
 import { deleteStatus, setStatus, hasStatus, getDices } from "./common.mjs";
 
 import { ADVANTAGES } from "./advantages-list.mjs";
+import { penalty } from "./conditions.mjs";
 
 const SCOPE = 'mm3e-automated';
 const SOCKET = 'system.mm3e-automated';
@@ -31,7 +32,8 @@ const say = (actor, title, lines, rolls) => ChatMessage.create({
 /* ---------- Bonus ajoutés aux jets ---------- */
 
 // Inspiration reçue : s'applique à tous les jets
-export const rollBonus = actor => Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0;
+// Inspirar e as penalidades de Prejudicado / Desabilitado, em todos os testes
+export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0)+penalty(actor);
 
 export async function attackBonus(actor) {
   const aim = Number(actor?.getFlag?.(SCOPE, 'mira')) || 0;

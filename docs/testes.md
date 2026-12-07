@@ -1,10 +1,10 @@
-# Roteiro de testes no Foundry (versão 1.50.0)
+# Roteiro de testes no Foundry (versão 1.51.0)
 
 Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
 
 ## 0. Instalação
 
-- [X] Instalar o zip `mm3e-automated-1.50.0.zip` e criar um mundo novo com o sistema.
+- [X] Instalar o zip `mm3e-automated-1.51.0.zip` e criar um mundo novo com o sistema.
 - [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
 - [X] Como mestre, clicar no botão da biblioteca na aba Itens.
 - [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
@@ -23,7 +23,7 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [X] Criar Dano (contato) e Rayo/Raio (distância): aparece um ataque na ficha, com perícia de combate própria.
 - [X] Rolar o ataque contra um alvo marcado: acerto, dano e teste de resistência do alvo.
 - [X] Acertar com margem de crítico: o crítico aplica.
-- [ ] Em Opções do ataque, marcar Área e mudar o bônus de ataque: o ataque atualiza.
+- [X] Em Opções do ataque, marcar Área e mudar o bônus de ataque: o ataque atualiza.
 - [ ] Modelos extras: Armadilha, Sono, Sufocamento, Controle Mental, Pasmar, Golpe, Rajada Mental, Aura, Controle de Energia, Magia. Cada um deve criar o ataque certo.
 - [ ] Mudar o modelo de um poder já criado: o ataque se ajusta sem duplicar.
 
@@ -158,7 +158,22 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [ ] Jogador (não mestre) usando área: a prévia funciona; se a marcação não puder ser criada, a forma aparece por 4 segundos.
 - [ ] Cansativo, Inconstante e Distração continuam funcionando em poderes de área.
 
-## 14. Geral
+## 14. Condições
+
+- [ ] A ficha tem a aba **Condições**, com um número vermelho quando há alguma; cada condição aparece com ícone, nome e regra.
+- [ ] Aplicar uma condição pela lista no fim da aba e retirar pelo X; o token acompanha.
+- [ ] Condição combinada (ex.: Exausto): as básicas (Prejudicado, Impedido) aparecem juntas.
+- [ ] Quadro "Efeitos agora" resume o que vale (penalidade, defesas, movimento, ações).
+- [ ] Prejudicado: −2 em perícia, característica, ataque e teste de resistência. Desabilitado: −5 (não soma com Prejudicado).
+- [ ] Caído atacando corpo a corpo: −5. Atacar um alvo Caído: +5 de perto, −5 à distância.
+- [ ] Acertar um alvo Indefeso: o acerto vira crítico (a não ser que ele seja imune a crítico).
+- [ ] Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Moribundo ou Morto: rolar perícia/ataque/poder pede confirmação. O teste de defesa rola direto.
+- [ ] Tonto, Compelido ou Controlado: rola normal, com aviso das ações limitadas.
+- [ ] Aplicar Moribundo: o teste de Fortitude CD 15 sai na hora. Dois graus de sucesso estabilizam; falhas somam e, com 3 graus, o personagem fica Morto.
+- [ ] Em combate, o Moribundo rola de novo no turno dele. Com Duro de Matar, estabiliza sem rolar.
+- [ ] Manobras (Agarrar, Derrubar, Desarmar e as opostas) também sofrem as penalidades e o Caído dos dois lados.
+
+## 15. Geral
 
 - [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.

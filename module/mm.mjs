@@ -57,6 +57,7 @@ import { MigrationMM3 } from "./migration.mjs";
 import { relinkRanks, syncCompose } from "./helpers/presets.mjs";
 import { syncAttaque, removeAttaque } from "./helpers/attaques.mjs";
 import { prepareArea } from "./helpers/area.mjs";
+import { canAct, registerConditions } from "./helpers/conditions.mjs";
 import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
 import { registerLibrary } from "./helpers/bibliotheque.mjs";
@@ -139,6 +140,7 @@ Hooks.once('init', async function() {
   registerPowers();
   registerModifiers();
   registerConstrutor();
+  registerConditions();
 
   const optDices = game.settings.get("mm3e-automated", "typeroll");
   let dices = optDices;
@@ -1505,6 +1507,8 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
   }
 
   let result = undefined;
+
+  if(type !== 'defense' && !await canAct(actor)) return;
 
  let token = canvas.tokens.placeables.filter(token => token.actor && token.actor.id === actor.id)[0];
 
