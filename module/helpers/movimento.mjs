@@ -9,6 +9,7 @@
  * O rastreador de combate mostra o quanto já foi andado.
  */
 import { on } from "./conditions.mjs";
+import { speedCalc } from "./common.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.MOVIMENTO.${key}`, data) : game.i18n.localize(`MM3.MOVIMENTO.${key}`);
@@ -29,7 +30,12 @@ export function speedOf(actor) {
   const list = Object.values(actor?.system?.vitesse?.list ?? {});
   const speed = list.find(s => s.selected) ?? list[0];
 
-  return Math.max(0, Number(speed?.round) || 0);
+  if(!speed) return 0;
+
+  // Cálculo automático (padrão): a distância vem da graduação, como na ficha; no manual, do valor digitado.
+  if(game.settings.get(SCOPE, 'speedcalculate')) return Math.max(0, Number(speedCalc(Number(speed.rang) || 0)) || 0);
+
+  return Math.max(0, Number(String(speed.round ?? 0).replace(',', '.')) || 0);
 }
 
 // Limites do turno: {action, max, stopped, label}

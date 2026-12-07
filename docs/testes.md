@@ -1,7 +1,3 @@
-# Roteiro de testes no Foundry (versão 1.52.1)
-
-Instale o zip `mm3e-automated-1.52.1.zip`. Marque cada item que funcionar (eles são apagados depois) e anote o que falhar (mensagem de erro do console F12 ajuda muito).
-
 ## 2. Ataques automáticos
 
 - [ ] Modelos extras: Armadilha, Sono, Sufocamento, Controle Mental, Pasmar, Golpe, Rajada Mental, Aura, Controle de Energia, Magia. Cada um deve criar o ataque certo.
