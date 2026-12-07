@@ -437,7 +437,7 @@
       "Desfeito":"{name}: movimento desfeito, {value} devolvidos.",
       "Zerar":"Clique para zerar o movimento deste turno.",
       "ForaDoTurno":"Não é o turno de {name}: o token não se move.",
-      "Parado":"{name} está {cond} e não pode se mover.",
+      "Parado":"{name} está {cond} e não deveria se mover.",
       "Levantou":"{name} se levanta (gasta uma ação de movimento).",
       "Excedeu":"{name} passou do movimento do turno: {used} de {max}.",
       "AcaoPadrao":"{name} usou a ação padrão para continuar se movendo.",

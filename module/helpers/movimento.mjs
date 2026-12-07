@@ -5,7 +5,8 @@
  *  - Impedido anda a metade; Imóvel, Atordoado (e quem o inclui), Moribundo e Morto não andam;
  *  - Tonto, Compelido e Controlado só têm a ação padrão para se mover;
  *  - Caído gasta uma ação de movimento para levantar (a condição sai ao andar).
- * O jogador só move o próprio token no próprio turno; o mestre move livre, com avisos.
+ * O jogador só move o próprio token no próprio turno (único bloqueio); passar do limite
+ * ou andar com uma condição que impede o movimento só gera aviso.
  * O rastreador de combate mostra o quanto já foi andado.
  */
 import { on } from "./conditions.mjs";
@@ -111,10 +112,8 @@ function onPreUpdate(doc, changes, options, userId) {
 
   const limit = limits(actor);
 
-  if(limit.stopped) {
-    ui.notifications.warn(t('Parado', {name:doc.name, cond:statusName(limit.stopped)}));
-    if(!gm) return false;
-  }
+  // Só o movimento fora do turno é bloqueado; o resto avisa e conta.
+  if(limit.stopped) ui.notifications.warn(t('Parado', {name:doc.name, cond:statusName(limit.stopped)}));
 
   const from = {x:doc.x, y:doc.y};
   const to = {x:changes.x ?? doc.x, y:changes.y ?? doc.y};
@@ -134,10 +133,7 @@ function onPreUpdate(doc, changes, options, userId) {
 
   used += step;
 
-  if(!limit.stopped && used > limit.max+0.01) {
-    ui.notifications.warn(t('Excedeu', {name:doc.name, used:round(used), max:round(limit.max)}));
-    if(!gm) return false;
-  }
+  if(!limit.stopped && used > limit.max+0.01) ui.notifications.warn(t('Excedeu', {name:doc.name, used:round(used), max:round(limit.max)}));
 
   // Só os últimos passos importam para desfazer.
   const steps = [...state.steps, round(step)].slice(-20);

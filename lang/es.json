@@ -437,7 +437,7 @@
       "Desfeito":"{name}: movement undone, {value} refunded.",
       "Zerar":"Click to reset this turn's movement.",
       "ForaDoTurno":"It is not {name}'s turn: the token does not move.",
-      "Parado":"{name} is {cond} and cannot move.",
+      "Parado":"{name} is {cond} and should not move.",
       "Levantou":"{name} stands up (uses a move action).",
       "Excedeu":"{name} went past this turn's movement: {used} of {max}.",
       "AcaoPadrao":"{name} used the standard action to keep moving.",

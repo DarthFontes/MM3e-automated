@@ -154,11 +154,11 @@
 Teste com um jogador (não mestre) e o combate iniciado. A distância vem da velocidade marcada na lista de velocidades da ficha.
 
 - [ ] No rastreador de combate, a linha do personagem da vez mostra "andado / ação de movimento (máx.)".
-- [ ] Andar até a velocidade: passa. Passar dela: aviso de que usou a ação padrão. Passar do dobro: o token não se move.
+- [ ] Andar até a velocidade: passa. Passar dela: aviso de que usou a ação padrão. Passar do dobro: o token se move, com aviso de que passou do movimento do turno.
 - [ ] Novo turno: a contagem zera.
 - [ ] Jogador tentando mover o token fora do turno dele: não move. O mestre move livre (só com avisos).
 - [ ] Impedido (ex.: Exausto): metade da distância. Tonto: só a distância de uma ação (sem dobrar).
-- [ ] Imóvel, Amarrado, Atordoado, Incapacitado, Paralisado, Moribundo: o token não se move.
+- [ ] Imóvel, Amarrado, Atordoado, Incapacitado, Paralisado, Moribundo: o token se move, com aviso de que não deveria.
 - [ ] Caído: ao andar, levanta (Caído e o Impedido dele saem) e já gasta uma ação de movimento.
 - [ ] Trocar a velocidade marcada (ex.: Voo): o limite muda.
 - [ ] Aba Condições, em combate: linha "Movimento neste turno".
