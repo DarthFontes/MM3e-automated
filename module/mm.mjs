@@ -56,6 +56,7 @@ import {
 import { MigrationMM3 } from "./migration.mjs";
 import { relinkRanks, syncCompose } from "./helpers/presets.mjs";
 import { syncAttaque, removeAttaque } from "./helpers/attaques.mjs";
+import { prepareArea } from "./helpers/area.mjs";
 import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
 import { registerLibrary } from "./helpers/bibliotheque.mjs";
@@ -1512,6 +1513,18 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
 
   if(hasArea == true && game.waitForTemplatePlacementLater){ //the only way to wait for  mm3e-better-attacks to be finish targeting only runs if that module is installed
     await game.waitForTemplatePlacementLater();
+  } else if(hasArea && type === 'attaque') {
+    // Área: posiciona no grid e cada alvo faz o teste de defesa, sem teste de ataque.
+    const area = await prepareArea(actor, atk, token);
+
+    if(!area) return;
+
+    const data = {attaque:area.atk, strategie:strategie};
+
+    if(area.targets.length) for(const t of area.targets) await rollTgt(actor, name, data, t);
+    else rollWAtk(actor, name, data);
+
+    return;
   }
   const tgt = game.user.targets.ids[0];
   if(type === 'attaque' && tgt !== undefined && atk.settings.noatk) {

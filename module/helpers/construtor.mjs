@@ -11,6 +11,7 @@ import { syncAttaque } from "./attaques.mjs";
 import { syncDeplacement } from "./deplacements.mjs";
 import { MODIFIERS, modOfEntry } from "./modifiers-list.mjs";
 import { reserveFor } from "./variable.mjs";
+import { listFormas, listAreaDefesas, areaText } from "./area.mjs";
 
 const SCOPE = 'mm3e-automated';
 const CUSTOM = 'custom';
@@ -65,6 +66,8 @@ function stateOf(item) {
     rank:Number(item.system.cout?.rang) || 1,
     base:Number(item.system.cout?.parrang) || 0,
     mods:mods,
+    forma:flags.attaqueOptions?.forma ?? 'explosao',
+    defesa:flags.attaqueOptions?.defesa ?? 'esquive',
   };
 }
 
@@ -114,6 +117,8 @@ function modRows(type, state) {
   }).join('');
 }
 
+const options = (list, selected) => Object.entries(list).map(([id, label]) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(label)}</option>`).join('');
+
 function content(state) {
   const effects = [[CUSTOM, t('Personalizado')], ...POUVOIRS.map(e => [e.id, effectLabel(e.id)])]
     .sort((a, b) => a[0] === CUSTOM ? -1 : (b[0] === CUSTOM ? 1 : a[1].localeCompare(b[1])));
@@ -132,6 +137,11 @@ function content(state) {
     <p style="font-size:0.85em">${t('Ajuda')}</p>
     <h3>${t('Extras')}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:230px;overflow:auto">${modRows('extra', state)}</div>
+    <div class="area-opts" style="${'area' in state.mods ? '' : 'display:none'}">
+      <div class="form-group"><label>${esc(game.i18n.localize('MM3.AREA.Forma'))}</label><select name="forma">${options(listFormas(), state.forma ?? 'explosao')}</select></div>
+      <div class="form-group"><label>${esc(game.i18n.localize('MM3.AREA.Defesa'))}</label><select name="defesa">${options(listAreaDefesas(), state.defesa ?? 'esquive')}</select></div>
+      <p class="area-size" style="font-size:0.85em"></p>
+    </div>
     <h3>${t('Falhas')}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:180px;overflow:auto">${modRows('defaut', state)}</div>
     <p class="cost" style="font-weight:bold;margin-top:8px"></p>
@@ -156,6 +166,8 @@ function readState(html) {
     rank:Math.max(1, Number(form.find('[name="rank"]').val()) || 1),
     base:Number(form.find('[name="base"]').val()) || 0,
     mods:mods,
+    forma:form.find('[name="forma"]').val() || 'explosao',
+    defesa:form.find('[name="defesa"]').val() || 'esquive',
   };
 }
 
@@ -165,6 +177,8 @@ function refresh(html, reserve=null) {
   const fixed = cost.fixed ? ` ${cost.fixed > 0 ? '+' : ''}${cost.fixed}` : '';
 
   html.find('.trait').toggle(state.effect === AUGMENTE);
+  html.find('.area-opts').toggle('area' in state.mods);
+  html.find('p.area-size').text(`${game.i18n.localize('MM3.AREA.Tamanho')}: ${areaText(state.forma, state.mods.area || 1)}`);
   html.find('p.cost').text(t('Custo', {label:cost.label, fixed:fixed, total:cost.total}));
 
   // Poder de um Variável: quanto da reserva a configuração usa com este poder
@@ -219,6 +233,7 @@ async function createPower(actor, state, options={}) {
   if(entry?.attaque) flags.attaque = entry.attaque;
   if(entry?.deplacement) flags.deplacement = entry.deplacement;
   if(options.variable) flags.variable = options.variable;
+  if('area' in state.mods) flags.attaqueOptions = {forma:state.forma, defesa:state.defesa};
 
   const data = {
     name:state.name || (entry ? effectLabel(entry.id) : t('NovoPoder')),
@@ -288,6 +303,11 @@ async function editPower(item, state, previous) {
       update['system.type'] = entry.type;
       Object.assign(update, Object.fromEntries(Object.entries(entry.params).map(([k, v]) => [`system.${k}`, v])));
     }
+  }
+
+  if('area' in state.mods) {
+    update[`flags.${SCOPE}.attaqueOptions.forma`] = state.forma;
+    update[`flags.${SCOPE}.attaqueOptions.defesa`] = state.defesa;
   }
 
   // Sem trocar de efeito, o alcance ainda acompanha os modificadores.

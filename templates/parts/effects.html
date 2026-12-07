@@ -14,6 +14,24 @@
             {{selectOptions item.listArea selected=item.attaqueOptions.area}}
         </select>
     </label>
+    {{#if item.areaTamanho}}
+    <label class="presetBonus">
+        <span>{{localize 'MM3.AREA.Forma'}}</span>
+        <select class="atkoption" data-key="forma">
+            {{selectOptions item.listFormas selected=item.attaqueOptions.forma}}
+        </select>
+    </label>
+    <label class="presetBonus">
+        <span>{{localize 'MM3.AREA.Defesa'}}</span>
+        <select class="atkoption" data-key="defesa">
+            {{selectOptions item.listAreaDefesas selected=item.attaqueOptions.defesa}}
+        </select>
+    </label>
+    <label class="presetBonus">
+        <span>{{localize 'MM3.AREA.Tamanho'}}</span>
+        <span>{{item.areaTamanho}}</span>
+    </label>
+    {{/if}}
     <label class="presetBonus">
         <span>{{localize 'MM3.ATKAUTO.ModAttaque'}}</span>
         <input type="number" class="atkoption" data-key="modatk" value="{{item.attaqueOptions.modatk}}" />

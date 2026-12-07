@@ -1,10 +1,10 @@
-# Roteiro de testes no Foundry (versão 1.49.0)
+# Roteiro de testes no Foundry (versão 1.49.9)
 
 Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
 
 ## 0. Instalação
 
-- [X] Instalar o zip `mm3e-automated-1.48.0.zip` (atualize para o 1.49.0) e criar um mundo novo com o sistema.
+- [X] Instalar o zip `mm3e-automated-1.49.9.zip` e criar um mundo novo com o sistema.
 - [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
 - [X] Como mestre, clicar no botão da biblioteca na aba Itens.
 - [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
@@ -22,7 +22,7 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 
 - [X] Criar Dano (contato) e Rayo/Raio (distância): aparece um ataque na ficha, com perícia de combate própria.
 - [X] Rolar o ataque contra um alvo marcado: acerto, dano e teste de resistência do alvo.
-- [ ] Acertar com margem de crítico: o crítico aplica.
+- [X] Acertar com margem de crítico: o crítico aplica.
 - [ ] Em Opções do ataque, marcar Área e mudar o bônus de ataque: o ataque atualiza.
 - [ ] Modelos extras: Armadilha, Sono, Sufocamento, Controle Mental, Pasmar, Golpe, Rajada Mental, Aura, Controle de Energia, Magia. Cada um deve criar o ataque certo.
 - [ ] Mudar o modelo de um poder já criado: o ataque se ajusta sem duplicar.
@@ -130,7 +130,26 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [ ] O custo do poder na ficha bate com o custo mostrado no construtor.
 - [ ] Arrastar modificadores que existiam antes desta versão, sem marcador: devem ser reconhecidos pelo nome.
 
-## 13. Geral
+## 13. Efeitos em área
+
+- [ ] No construtor, marcar o extra Área: aparecem Forma, Defesa e o tamanho (Explosão +1 = raio de 8 m; Área +2 = 15 m).
+- [ ] Na janela do poder (aba Modificadores), com Área "Sim": trocar forma e defesa; o tamanho mostrado acompanha.
+- [ ] Explosão à distância: ao usar, a prévia segue o mouse; clicar posiciona, os tokens dentro ficam como alvo e uma marcação aparece no mapa.
+- [ ] Botão direito ou Esc durante a prévia: cancela sem rolar nada.
+- [ ] Explosão de alcance Perto: centrada no usuário na hora, sem clique, e o usuário não é alvo.
+- [ ] Cone e Linha de Perto: saem do usuário; um clique escolhe a direção.
+- [ ] Cone e Linha à distância: primeiro clique é a origem, o segundo a direção.
+- [ ] Nuvem: raio de 4 m.
+- [ ] Sem teste de ataque: cada alvo recebe no chat o botão da defesa escolhida (CD 10 + graduação).
+- [ ] Passar no teste: botões de dano/aflição com metade da graduação. Falhar: graduação inteira.
+- [ ] Defesa "Nenhuma": os botões de dano/aflição vêm direto, com o efeito inteiro.
+- [ ] Defesa diferente de Esquiva (ex.: Vontade): Evasão não soma.
+- [ ] Moldável e Percepção: usam os alvos marcados à mão (T). Percepção: quem passa no teste "não é afetado".
+- [ ] Usar a área de novo: a marcação anterior do mesmo personagem some.
+- [ ] Jogador (não mestre) usando área: a prévia funciona; se a marcação não puder ser criada, a forma aparece por 4 segundos.
+- [ ] Cansativo, Inconstante e Distração continuam funcionando em poderes de área.
+
+## 14. Geral
 
 - [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.
@@ -143,5 +162,6 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - Dissipação é só lembrete (sem contador).
 - Inconstante não gasta ponto de poder para passar sozinho.
 - Alguns custos de modificadores variam no livro (1 a 3 pontos): ajuste o número no construtor.
+- Área: o alcance máximo de uma área à distância não é conferido; o tamanho do Moldável não é desenhado. Um token conta como dentro quando o centro de alguma casa que ele ocupa está na área. A marcação no mapa fica até ser apagada (ou até o mesmo personagem usar outra área).
 - O construtor não escolhe ação, alcance e duração: vêm do efeito e se ajustam na janela do poder.
 - "Automático" na tabela de cobertura significa que a mecânica principal roda sozinha; detalhes finos ainda ficam por conta da mesa.

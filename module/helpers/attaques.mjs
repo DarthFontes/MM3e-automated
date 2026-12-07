@@ -3,7 +3,7 @@
  * liée, avec une compétence de combat (rang 0) qui porte le même nom.
  */
 import { attackData, getConfig } from "./afflictions.mjs";
-import { modsOf } from "./modifiers-list.mjs";
+import { modsOf, modOfEntry } from "./modifiers-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 
@@ -40,8 +40,17 @@ export function modeleOf(item) {
 export function getOptions(item) {
   const options = item.getFlag(SCOPE, 'attaqueOptions') ?? {};
 
-  // O extra Área liga a área do ataque
-  return {area:options.area === 'oui' || modsOf(item).some(m => m.id === 'area') ? 'oui' : 'non', modatk:Number(options.modatk) || 0, descripteur:String(options.descripteur ?? '')};
+  // O extra Área liga a área do ataque; o custo dele define o tamanho.
+  const areaMod = Object.values(item.system?.extras ?? {}).find(m => modOfEntry(m)?.id === 'area');
+
+  return {
+    area:options.area === 'oui' || areaMod ? 'oui' : 'non',
+    forma:String(options.forma ?? 'explosao'),
+    defesa:String(options.defesa ?? 'esquive'),
+    areaValue:Math.max(1, Number(areaMod?.data?.cout?.value) || 1),
+    modatk:Number(options.modatk) || 0,
+    descripteur:String(options.descripteur ?? ''),
+  };
 }
 
 export function getWeaken(item) {

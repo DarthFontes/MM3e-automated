@@ -8,6 +8,7 @@ import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs"
 import { applyWeaken, listTraits, listImmunites, getImmunite, isImmune, immuneCritical, sayImmune } from "./sante.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
+import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import {
   editAtk,
 } from "./editAtk.mjs";
@@ -2157,7 +2158,10 @@ export async function rollStd(actor, name, score, dataKey={}) {
 
 //ROLL VS DD
 export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
-  score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' ? areaBonus(actor) : 0);
+  // Evasão só vale quando a área é reduzida por Esquiva
+  const byDodge = (data?.atk?.area?.defesa ?? 'esquive') === 'esquive';
+
+  score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' && byDodge ? areaBonus(actor) : 0);
   const optDices = getDices();
   const isStacked = isStackedDmg();
   const alt = dataKey?.alt ?? false;
@@ -2382,6 +2386,12 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     pRollSave.btn = btn;
     pRollSave.dataAtk = JSON.stringify(dataAtk);
     pRollSave.dataStr = JSON.stringify(dataStr);
+
+    // Área de Percepção: quem passa no teste não sofre nada.
+    if(dataAtk.area?.forma === 'percepcao') {
+      pRollSave.btn = [];
+      pRollSave.text = game.i18n.format('MM3.AREA.NaoAfetado', {name:actor.name});
+    }
   }
 
   const saveMsgData = {
@@ -2496,7 +2506,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       btn.push({
         typeAtk:'area',
         target:tgt,
-        saveType:'esquive',
+        saveType:dataCbt.area?.defesa && dataCbt.area.defesa !== 'nenhuma' ? dataCbt.area.defesa : 'esquive',
         vs:10+Number(areaBase)+Number(dataCbt.effet)+Number(dataStr.effet),
       });
     } else if(isDmg && isAffliction) {
@@ -2616,20 +2626,28 @@ export async function rollTgt(actor, name, data, tgt) {
   const saveType = dataCbt.save.dmg.type;
   const areaBase = parseInt(dataCbt?.area?.esquive ?? 0);
 
+  const used = await useModifiers(actor, dataCbt);
+
+  if(!used.ok) return;
+
   let pRoll = {};
 
   let btn = [];
 
-  if(isArea) {
+  // Área sem defesa: o efeito vem inteiro, direto nos botões de dano/aflição.
+  const areaDefesa = dataCbt?.area?.defesa ?? 'esquive';
+  const areaSave = isArea && areaDefesa !== 'nenhuma';
+
+  if(areaSave) {
     btn.push({
       typeAtk:'area',
       target:tgt,
-      saveType:'esquive',
+      saveType:areaDefesa,
       vs:dataCbt.pwr === "" ? Number(areaBase)+Number(dataStr.effet) : 10+Number(areaBase)+Number(dataCbt.effet)+Number(dataStr.effet),
     });
   }
 
-  if(isDmg) {
+  if(isDmg && !areaSave) {
     btn.push({
       typeAtk:'dmg',
       target:tgt,
@@ -2638,7 +2656,7 @@ export async function rollTgt(actor, name, data, tgt) {
     });
   }
 
-  if(isAffliction) {
+  if(isAffliction && !areaSave) {
     btn.push({
       typeAtk:'affliction',
       target:tgt,
@@ -3154,6 +3172,18 @@ export function commonHTML(html, origin, data={}) {
       await Hooks.call('rollAttack', atk, token)
       if(isArea == true && game.waitForTemplatePlacementLater){ //the only way to wait for  mm3e-better-attacks to be finish targeting only runs if that module is installed
         await game.waitForTemplatePlacementLater();
+      } else if(isArea && type === 'attaque') {
+        // Área: posiciona no grid e cada alvo faz o teste de defesa, sem teste de ataque.
+        const area = await prepareArea(origin, atk, token);
+
+        if(!area) return;
+
+        const data = {attaque:area.atk, strategie:{attaque:strattaque, effet:streffet}};
+
+        if(area.targets.length) for(const t of area.targets) await rollTgt(origin, name, data, t);
+        else rollWAtk(origin, name, data);
+
+        return;
       }
       const tgt = game.user.targets.ids[0];
 
@@ -3802,6 +3832,9 @@ export function loadEffectsContext(context) {
   } : null;
   context.item.immunite = context.item.getFlag('mm3e-automated', 'preset') === 'immunite' ? {...getImmunite(context.item), types:listImmunites()} : null;
   context.item.listArea = {non:game.i18n.localize('MM3.ATKAUTO.Non'), oui:game.i18n.localize('MM3.ATKAUTO.Oui')};
+  context.item.listFormas = listFormas();
+  context.item.listAreaDefesas = listAreaDefesas();
+  context.item.areaTamanho = context.item.attaqueOptions?.area === 'oui' ? areaText(context.item.attaqueOptions.forma, context.item.attaqueOptions.areaValue) : '';
   context.item.listCritique = context.item.getFlag('mm3e-automated', 'preset') === 'critique' && context.item.actor
     ? Object.fromEntries(Object.values(context.item.actor.system.attaque ?? {}).map(a => [a._id, a.label]))
     : null;
