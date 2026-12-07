@@ -1,29 +1,9 @@
 # Roteiro de testes no Foundry (versão 1.52.1)
 
-Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
-
-## 0. Instalação
-
-- [X] Instalar o zip `mm3e-automated-1.52.1.zip` e criar um mundo novo com o sistema.
-- [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
-- [X] Como mestre, clicar no botão da biblioteca na aba Itens.
-- [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
-- [X] Clicar o botão uma segunda vez: não deve duplicar nada.
-
-## 1. Bônus e efeitos básicos
-
-- [X] Criar Proteção pela biblioteca: a Resistência sobe conforme a graduação.
-- [X] Mudar a graduação: o bônus acompanha.
-- [X] Desligar o poder (quando não permanente): o bônus some.
-- [X] Característica Aumentada (refeita na 1.49.0): criar pelo construtor com Força 5 e conferir Forç +5. Desativar o poder: volta ao normal. Testar também uma defesa (Esquiva) e uma perícia (Atletismo).
-- [X] Copiar um poder de um ator para outro: o bônus continua apontando para o poder certo.
+Instale o zip `mm3e-automated-1.52.1.zip`. Marque cada item que funcionar (eles são apagados depois) e anote o que falhar (mensagem de erro do console F12 ajuda muito).
 
 ## 2. Ataques automáticos
 
-- [X] Criar Dano (contato) e Rayo/Raio (distância): aparece um ataque na ficha, com perícia de combate própria.
-- [X] Rolar o ataque contra um alvo marcado: acerto, dano e teste de resistência do alvo.
-- [X] Acertar com margem de crítico: o crítico aplica.
-- [X] Em Opções do ataque, marcar Área e mudar o bônus de ataque: o ataque atualiza.
 - [ ] Modelos extras: Armadilha, Sono, Sufocamento, Controle Mental, Pasmar, Golpe, Rajada Mental, Aura, Controle de Energia, Magia. Cada um deve criar o ataque certo.
 - [ ] Mudar o modelo de um poder já criado: o ataque se ajusta sem duplicar.
 
