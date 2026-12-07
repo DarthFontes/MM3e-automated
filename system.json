@@ -1,0 +1,78 @@
+{
+  "id": "mm3e-automated",
+  "title": "MnM 3e Automated",
+  "description": "Fiche non officielle Mutants & Masterminds 3E",
+  "version": "#{VERSION}#",
+  "esmodules": [
+    "module/mm.mjs"
+  ],
+  "styles": [
+    "styles/mm.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "French",
+      "path": "lang/fr.json",
+      "flags": {}
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json",
+      "flags": {}
+    },
+    {
+      "lang": "it",
+      "name": "Italian",
+      "path": "lang/it.json",
+      "flags": {}
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/ptbr.json",
+      "flags": {}
+    }
+  ],
+  "authors": [
+    {
+      "name": "A. Axl",
+      "flags": {}
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "personnage": {},
+      "vehicule": {},
+      "qg": {}
+    },
+    "Item": {
+      "pouvoir": {},
+      "modificateur": {},
+      "talent": {},
+      "equipement": {}
+    }
+  },
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "grid": {
+    "distance": 1.5,
+    "units": "m"
+  },
+  "socket": true,
+  "primaryTokenAttribute": "blessure",
+  "url": "#{URL}#",
+  "manifest": "#{MANIFEST}#",
+  "download": "#{DOWNLOAD}#",
+  "changelog": "https://raw.githubusercontent.com/Zakarik/foundry-knight/main/changelog.md",
+  "readme": "https://raw.githubusercontent.com/Zakarik/foundry-mm3/main/readme.md"
+}

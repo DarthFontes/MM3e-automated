@@ -1,0 +1,249 @@
+/**
+ * Bouton "Poderes" : jets et calculs propres aux effets qui ne sont ni une attaque,
+ * ni un bonus, ni un déplacement. Les effets narratifs affichent un rappel.
+ */
+import { getDices } from "./common.mjs";
+import { POWERS } from "./powers-list.mjs";
+import { listTraits } from "./sante.mjs";
+
+const SCOPE = 'mm3e-automated';
+const SOCKET = 'system.mm3e-automated';
+const t = (key, data) => data ? game.i18n.format(`MM3.POWER.${key}`, data) : game.i18n.localize(`MM3.POWER.${key}`);
+const esc = text => foundry.utils.escapeHTML(String(text ?? ''));
+
+const presetOf = item => item.getFlag(SCOPE, 'preset') ?? '';
+const rankOf = item => Number(item.system.cout?.rang) || 0;
+const known = actor => actor.items.filter(i => i.type === 'pouvoir' && POWERS.includes(presetOf(i)));
+
+// Bonus de saisie : Élongation (+1 par rang) et Membres supplémentaires (+5 au plus)
+export function grabBonus(actor) {
+  const best = preset => Math.max(0, ...actor.items.filter(i => i.type === 'pouvoir' && presetOf(i) === preset && i.system.activate).map(rankOf));
+
+  return best('alongamento')+Math.min(best('membrosExtras'), 5);
+}
+
+export const morphBonus = actor => actor.items.some(i => i.type === 'pouvoir' && presetOf(i) === 'morfar' && i.system.activate) ? 20 : 0;
+
+const say = (actor, title, lines, rolls) => ChatMessage.create({
+  speaker:ChatMessage.getSpeaker({actor:actor}),
+  content:`<h3>${esc(title)}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
+  ...(rolls ? {rolls:rolls, sound:CONFIG.sounds.dice} : {}),
+});
+
+async function d20(score) {
+  const roll = new Roll(`${getDices().dices} + ${Number(score) || 0}`);
+  await roll.evaluate();
+
+  return roll;
+}
+
+const targets = () => [...game.user.targets].map(token => token.actor).filter(a => a?.type === 'personnage');
+
+// Distance approximative (en mètres) d'un rang de distance
+const metres = rank => {
+  const value = 8*2**rank;
+
+  return value >= 1000 ? `${Math.round(value/1000)} km` : `${value} m`;
+};
+
+function needTarget() {
+  const target = targets()[0];
+
+  if(!target) ui.notifications.warn(t('SansCible'));
+
+  return target;
+}
+
+async function ask(title, content) {
+  return new Promise(resolve => {
+    new Dialog({
+      title:title,
+      content:`<form>${content}</form>`,
+      buttons:{ok:{label:t('OK'), callback:html => resolve(Object.fromEntries(html.find('[name]').map((i, el) => [[el.name, el.value]]).get()))}},
+      default:'ok',
+      close:() => resolve(null),
+    }).render(true);
+  });
+}
+
+const info = key => async (actor, item) => say(actor, item.name, [t(key, {rank:rankOf(item), dc:10+rankOf(item), distance:metres(rankOf(item))})]);
+
+async function summon(actor, item, duplicate) {
+  const rank = rankOf(item);
+
+  if(!game.user.can('ACTOR_CREATE')) return ui.notifications.warn(t('SansDroit'));
+
+  const data = duplicate ? actor.toObject() : {type:'personnage', ownership:actor.ownership};
+
+  delete data._id;
+  data.name = `${actor.name} (${item.name})`;
+
+  // La copie n'a pas le pouvoir de duplication.
+  if(duplicate) data.items = data.items.filter(i => i._id !== item.id);
+  else data.system = {pp:{base:rank*15}};
+
+  const created = await Actor.create(data);
+
+  await say(actor, item.name, [t('Cree', {name:esc(created.name), points:rank*15, rank:rank})]);
+  created.sheet.render(true);
+}
+
+const ACTIONS = {
+  deflexao:async (actor, item) => {
+    const rank = rankOf(item);
+    const roll = await d20(rank);
+    const die = roll.total-rank;
+    const total = die <= 10 ? roll.total+10 : roll.total;
+
+    await say(actor, item.name, [t('Deflexao', {total:total})], [roll]);
+  },
+  leituraMental:async (actor, item) => {
+    const target = needTarget();
+
+    if(!target) return;
+
+    const a = await d20(rankOf(item));
+    const d = await d20(target.system.defense?.volonte?.total ?? 0);
+    const degre = a.total >= d.total ? Math.floor((a.total-d.total)/5)+1 : 0;
+
+    await say(actor, item.name, [`${a.total} / ${d.total} (${esc(target.name)})`, t(`Lecture${Math.min(degre, 4)}`)], [a, d]);
+  },
+  nulificar:async (actor, item) => {
+    const target = needTarget();
+
+    if(!target) return;
+
+    const data = await ask(item.name, `<div class="form-group"><label>${t('RangCible')}</label><input type="number" name="rang" value="0" /></div>`);
+
+    if(!data) return;
+
+    const a = await d20(rankOf(item));
+    const d = await d20(Math.max(Number(data.rang) || 0, target.system.defense?.volonte?.total ?? 0));
+
+    await say(actor, item.name, [`${a.total} / ${d.total} (${esc(target.name)})`, t(a.total >= d.total ? 'Annule' : 'NonAnnule')], [a, d]);
+  },
+  ilusao:async (actor, item) => {
+    const list = targets();
+
+    if(!list.length) return ui.notifications.warn(t('SansCible'));
+
+    const dc = 10+rankOf(item);
+    const lines = [];
+    const rolls = [];
+
+    for(const target of list) {
+      const roll = await d20(target.system.competence?.perspicacite?.total ?? 0);
+
+      rolls.push(roll);
+      lines.push(`${esc(target.name)} : ${roll.total} / ${dc} — ${t(roll.total >= dc ? 'Percue' : 'Crue')}`);
+    }
+
+    await say(actor, item.name, lines, rolls);
+  },
+  controleSorte:async (actor, item) => {
+    const target = needTarget();
+    const points = Number(actor.system.heroisme) || 0;
+
+    if(!target) return;
+    if(points < 1) return ui.notifications.warn(t('SansPH'));
+    if(!target.isOwner && !game.users.activeGM) return ui.notifications.warn(t('SansMJ'));
+
+    await actor.update({'system.heroisme':points-1});
+
+    if(target.isOwner) await target.update({'system.heroisme':(Number(target.system.heroisme) || 0)+1});
+    else game.socket.emit(SOCKET, {action:'hero', target:target.uuid});
+
+    await say(actor, item.name, [t('PointDonne', {name:esc(target.name)})]);
+  },
+  absorcao:async (actor, item) => {
+    const options = Object.entries(listTraits()).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    const data = await ask(item.name, `<div class="form-group"><label>${t('Trait')}</label><select name="trait">${options}</select></div>
+      <div class="form-group"><label>${t('RangAttaque')}</label><input type="number" name="rang" value="${rankOf(item)}" /></div>`);
+
+    if(!data) return;
+
+    const value = Math.max(0, Math.min(rankOf(item), Number(data.rang) || 0));
+
+    await actor.setFlag(SCOPE, 'absorve', {trait:data.trait, ranks:value});
+    await say(actor, item.name, [t('Absorve', {trait:listTraits()[data.trait], value:value})]);
+  },
+  duplicacao:(actor, item) => summon(actor, item, true),
+  invocar:(actor, item) => summon(actor, item, false),
+  teleporte:info('TeleporteInfo'),
+  comunicacao:info('PorteeInfo'),
+  sentidoRemoto:info('SentidoInfo'),
+  ambiente:info('AmbienteInfo'),
+  criar:info('CriarInfo'),
+  imortalidade:async (actor, item) => say(actor, item.name, [t('Retour', {rank:Math.max(0, 19-rankOf(item))})]),
+  moverObjeto:info('MoverInfo'),
+  rapidez:info('RapidezInfo'),
+  alongamento:info('AlongamentoInfo'),
+  poderCarga:info('CargaInfo'),
+};
+
+export function openPowers(actor) {
+  const rows = known(actor).map(item => {
+    const id = presetOf(item);
+
+    return `<li style="margin-bottom:8px"><b>${esc(item.name)}</b> (${rankOf(item)}) — ${t(`${id}.Desc`)}
+      <button type="button" data-id="${item.id}" style="width:auto">${t(ACTIONS[id] ? 'Utiliser' : 'Montrer')}</button></li>`;
+  }).join('');
+
+  const dialog = new Dialog({
+    title:t('Titre'),
+    content:`<ul style="list-style:none;padding:0;max-height:450px;overflow:auto">${rows}</ul>`,
+    buttons:{},
+    render:html => {
+      html.find('button[data-id]').click(async ev => {
+        ev.preventDefault();
+        const item = actor.items.get(ev.currentTarget.dataset.id);
+
+        await dialog.close();
+
+        if(!item) return;
+
+        const id = presetOf(item);
+
+        if(ACTIONS[id]) await ACTIONS[id](actor, item);
+        else await say(actor, item.name, [t(`${id}.Desc`)]);
+      });
+    },
+  }, {width:480});
+
+  dialog.render(true);
+}
+
+export function registerPowers() {
+  Hooks.on('getActorSheetHeaderButtons', (sheet, buttons) => {
+    const actor = sheet.actor;
+
+    if(actor?.type !== 'personnage' || !actor.isOwner || !known(actor).length) return;
+
+    buttons.unshift({class:'mm3-powers', icon:'fas fa-bolt', label:t('Titre'), onclick:() => openPowers(actor)});
+  });
+
+  // L'énergie absorbée se dissipe d'un rang par tour.
+  Hooks.on('updateCombat', async (combat, changed, options) => {
+    if(game.users.activeGM?.id !== game.user.id) return;
+    if(!('turn' in changed) && !('round' in changed)) return;
+    if(options.direction !== 1) return;
+
+    const actor = combat.combatants.get(combat.previous?.combatantId)?.actor;
+    const boost = actor?.getFlag(SCOPE, 'absorve');
+
+    if(!boost) return;
+
+    if(boost.ranks <= 1) await actor.unsetFlag(SCOPE, 'absorve');
+    else await actor.setFlag(SCOPE, 'absorve', {...boost, ranks:boost.ranks-1});
+  });
+
+  Hooks.once('ready', () => {
+    game.socket.on(SOCKET, async data => {
+      if(game.users.activeGM?.id !== game.user.id || data.action !== 'hero') return;
+
+      const target = await fromUuid(data.target);
+
+      if(target) await target.update({'system.heroisme':(Number(target.system.heroisme) || 0)+1});
+    });
+  });
+}

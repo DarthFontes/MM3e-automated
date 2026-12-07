@@ -1,0 +1,147 @@
+# Roteiro de testes no Foundry (versão 1.49.0)
+
+Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
+
+## 0. Instalação
+
+- [X] Instalar o zip `mm3e-automated-1.48.0.zip` (atualize para o 1.49.0) e criar um mundo novo com o sistema.
+- [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
+- [X] Como mestre, clicar no botão da biblioteca na aba Itens.
+- [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
+- [X] Clicar o botão uma segunda vez: não deve duplicar nada.
+
+## 1. Bônus e efeitos básicos
+
+- [X] Criar Proteção pela biblioteca: a Resistência sobe conforme a graduação.
+- [X] Mudar a graduação: o bônus acompanha.
+- [X] Desligar o poder (quando não permanente): o bônus some.
+- [X] Característica Aumentada (refeita na 1.49.0): criar pelo construtor com Força 5 e conferir Forç +5. Desativar o poder: volta ao normal. Testar também uma defesa (Esquiva) e uma perícia (Atletismo).
+- [X] Copiar um poder de um ator para outro: o bônus continua apontando para o poder certo.
+
+## 2. Ataques automáticos
+
+- [X] Criar Dano (contato) e Rayo/Raio (distância): aparece um ataque na ficha, com perícia de combate própria.
+- [X] Rolar o ataque contra um alvo marcado: acerto, dano e teste de resistência do alvo.
+- [ ] Acertar com margem de crítico: o crítico aplica.
+- [ ] Em Opções do ataque, marcar Área e mudar o bônus de ataque: o ataque atualiza.
+- [ ] Modelos extras: Armadilha, Sono, Sufocamento, Controle Mental, Pasmar, Golpe, Rajada Mental, Aura, Controle de Energia, Magia. Cada um deve criar o ataque certo.
+- [ ] Mudar o modelo de um poder já criado: o ataque se ajusta sem duplicar.
+
+## 3. Aflições
+
+- [ ] Criar Aflição: escolher os graus no poder.
+- [ ] Acertar e falhar no teste de resistência: o alvo recebe as condições do grau.
+- [ ] Passar de turno: o alvo faz o teste de recuperação.
+- [ ] Aflições com graus fixos (Sono, Pasmar etc.): recuperação conforme o modelo.
+
+## 4. Movimento
+
+- [ ] Vitesse/Velocidade, Voo, Natação, Salto, Escavação: a linha de movimento aparece na ficha com a distância certa.
+- [ ] Supervelocidade: gera também a linha de velocidade.
+- [ ] Crescimento e Encolhimento: alteram tamanho e valores.
+
+## 5. Manobras de combate (botão Manobras)
+
+- [ ] Agarrar, Derrubar, Desarmar, Mirar (perto e longe), Finta Ágil.
+- [ ] Manobras de Intimidação são bloqueadas contra alvo com Destemido.
+- [ ] Um jogador usando manobra contra um NPC: o mestre ativo aplica o status (socket).
+- [ ] Status temporários somem no momento certo.
+- [ ] Agarrar soma Alongamento e Membros Extras.
+
+## 6. Saúde
+
+- [ ] **Enfraquecer:** escolher a característica ou defesa; o valor cai e se recupera um ponto por turno.
+- [ ] **Cura:** botão Manobras cura o alvo marcado; remove a pior condição por grau.
+- [ ] **Regeneração:** remove penalidades e condições com o tempo (passar de turno e passar um minuto).
+- [ ] **Imunidade:** crítico, Vigor, Vontade, Resistência e por descritor; o alvo imune recebe a mensagem e não sofre.
+
+## 7. Poder Variável
+
+- [ ] Criar um Variável: na lista de poderes, a linha dele ganha o botão **Configurações** (ao lado do dado). Não há mais botão no topo da ficha.
+- [ ] Na janela do Variável, botão **Configurações**/Variável no topo também abre o menu.
+- [ ] **Novo poder no menu** abre o construtor com a linha "Reserva: X de Y PP (sobram Z)"; passar da reserva deixa a linha vermelha.
+- [ ] Criar o poder: ele nasce desligado, ligado ao Variável, e o menu do Variável reabre mostrando-o.
+- [ ] Construtor (topo da janela) de um poder do Variável: mostra a reserva sem contar o próprio poder duas vezes.
+- [ ] Ligar um poder que já existia ao Variável pela aba Modificadores da janela do poder.
+- [ ] Montar configurações no menu e ativar uma: as outras desligam.
+- [ ] Montar na hora (temporário): some ao trocar ou desligar.
+- [ ] Passar da reserva (graduação x 5): avisa e não ativa.
+- [ ] Tentar ligar um poder do Variável à mão: o sistema bloqueia.
+- [ ] Vários poderes dentro da mesma configuração, dividindo os pontos.
+- [ ] Apagar o Variável: o temporário some e o menu vira poderes comuns.
+- [ ] Forma Alternativa (sem limite de reserva), Imitar e Metamorfo.
+
+## 8. Usos de perícias
+
+- [ ] Clicar numa perícia: aparece a escolha de uso (ex.: Atletismo, Correr).
+- [ ] Testar um uso de cada tipo: CD fixa, oposto, aberto, opcional, furto, fuga e salto.
+- [ ] Perícias: Acrobacias, Atletismo, Enganação, Especialidade, Intuição, Intimidação, Investigação, Percepção, Persuasão, Prestidigitação, Furtividade, Tecnologia, Tratamento, Veículos.
+- [ ] Marcar circunstâncias, teste de rotina (10), conta como 20 e Sorte de Principiante.
+- [ ] Rolar pela macro da barra: o mesmo menu aparece.
+
+## 9. Vantagens (botão Vantagens)
+
+- [ ] Inspirar: bônus nos testes do aliado e expiração.
+- [ ] Mirar: bônus no ataque.
+- [ ] Esquiva de Área (Evasão): bônus contra ataques em área.
+- [ ] Ponto de Herói: gastar e recuperar.
+- [ ] Defesa Aprimorada até o próximo turno.
+- [ ] Esforço Extraordinário, Segunda Chance e Sorte.
+- [ ] Duro de Matar estabiliza sozinho.
+- [ ] Perícia Alvo e Crítico Aprimorado nos ataques.
+- [ ] Vantagens só com lembrete mostram a descrição.
+
+## 10. Poderes diversos (botão Poderes)
+
+- [ ] Deflexão, Leitura Mental, Nulificar, Ilusão, Controle de Sorte, Absorção.
+- [ ] Duplicação e Invocar: criam o ator (precisa de permissão de criar atores).
+- [ ] Absorção: o bônus cai um grau por turno.
+- [ ] Teleporte, Comunicação, Sentido Remoto, Ambiente, Criar, Mover Objeto, Imortalidade, Rapidez, Alongamento e Poder de Carga mostram as informações calculadas.
+- [ ] Poderes só narrativos mostram o lembrete.
+- [ ] Controle de Sorte entre jogador e NPC (socket para o mestre).
+
+## 11. Construtores de poderes e vantagens
+
+- [ ] Na ficha, o botão antigo **Adicionar poder** (fim da lista de poderes) abre o construtor de poderes; não há mais botão no topo da ficha.
+- [ ] O botão antigo **Adicionar vantagem** abre o construtor de vantagens: escolher a vantagem, nome e graduação; a descrição aparece embaixo.
+- [ ] Maestria em Perícia, Esforço Supremo e Fascinar: o construtor pede a perícia. Crítico Aprimorado: pede o ataque.
+- [ ] Na janela de uma vantagem, botão **Construtor** no topo: abre preenchido; trocar a graduação e salvar.
+- [ ] Vantagem Personalizada: cria a vantagem sem automação.
+- [ ] Adicionar equipamento continua como antes.
+- [ ] Escolher um efeito: nome e custo base são sugeridos; o custo total muda ao mexer na graduação e nos modificadores.
+- [ ] Criar Dano com Área marcada: o poder aparece ativado, com o ataque já com área.
+- [ ] Custo com falhas que levam o custo por graduação a 0 ou menos (ex.: 1 por graduação − Limitado): mostra "1 PP a cada N graduações" e bate com a ficha.
+- [ ] Aflição, Enfraquecer, Imunidade e Variável: depois de criar, a janela do poder abre para as escolhas finas.
+- [ ] Na janela de um poder, botão **Construtor** no topo: abre preenchido; mudar graduação, extras e efeito e salvar.
+- [ ] Editar um poder com extra escrito à mão (fora do catálogo): o extra continua lá depois de salvar.
+- [ ] Efeito Personalizado: cria o poder sem automação, só com custo e modificadores.
+
+## 12. Extras e falhas
+
+- [ ] A pasta Modificadores tem os 61 itens (arrastar continua funcionando, mas o construtor é o caminho principal).
+- [ ] Área marcada no construtor: o ataque liga a área. Desmarcar: desliga.
+- [ ] Acurado (valor 2): +4 no teste de ataque, avisado no chat.
+- [ ] Impreciso (valor 1): −2 no teste de ataque.
+- [ ] Inconstante: com 10 ou menos o ataque falha; com 11 ou mais segue.
+- [ ] Cansativo: sobe um nível de fadiga por uso (cansado, exausto, incapacitado).
+- [ ] Distração: usuário fica vulnerável.
+- [ ] Ataque contra vários alvos conta como um uso só (a fadiga sobe um nível).
+- [ ] Outro modificador (ex.: Penetrante): mensagem de lembrete no chat.
+- [ ] O custo do poder na ficha bate com o custo mostrado no construtor.
+- [ ] Arrastar modificadores que existiam antes desta versão, sem marcador: devem ser reconhecidos pelo nome.
+
+## 13. Geral
+
+- [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
+- [ ] Ator do tipo veículo e QG continuam abrindo normalmente.
+- [ ] Importar um personagem antigo do sistema original (se houver) e conferir que nada quebra.
+- [ ] Console sem erros durante todo o teste.
+
+## Conhecidos e limitações
+
+- Distração e as manobras temporárias terminam no fim do turno seguinte do usuário.
+- Dissipação é só lembrete (sem contador).
+- Inconstante não gasta ponto de poder para passar sozinho.
+- Alguns custos de modificadores variam no livro (1 a 3 pontos): ajuste o número no construtor.
+- O construtor não escolhe ação, alcance e duração: vêm do efeito e se ajustam na janela do poder.
+- "Automático" na tabela de cobertura significa que a mecânica principal roda sozinha; detalhes finos ainda ficam por conta da mesa.

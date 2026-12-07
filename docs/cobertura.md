@@ -1,0 +1,201 @@
+| Regeneração | ✅ Automático | Por turno em combate; fora dele, Manobras → Passar um minuto || Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo || Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não || Cura | ✅ Automático | Botão Manobras; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |# Cobertura da automação
+
+Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testado dentro do Foundry ainda.**
+
+- ✅ **Automático:** o sistema aplica a mecânica principal (ver ressalvas).
+- 🟡 **Parcial:** dá para montar com as ferramentas existentes, com ajuste manual.
+- ⬜ **Manual:** só a ficha e a descrição.
+- 📝 **Só lembrete:** o botão Vantagens mostra a regra no chat; a mecânica é manual.
+
+| | ✅ | 🟡 | 📝 / ⬜ | Total |
+|---|---|---|---|---|
+| Efeitos de poder | 33 | 11 | 17 | 61 |
+| Vantagens | 39 | 14 | 21 | 74 |
+
+## Efeitos de poder
+
+| Nome | Situação | Observação |
+|---|---|---|
+| Absorção de Energia | 🟡 Parcial | Ao ser atingido, ganhe temporariamente uma característica (Usar). Perde 1 por turno. |
+| Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
+| Alongamento | 🟡 Parcial | Estica o corpo; +1 por graduação para agarrar (somado em Manobras). |
+| Ambiente | 📝 Só lembrete | Altera o ambiente em um raio. |
+| Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
+| Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
+| Campo de Força | ✅ Automático | +1 de Resistência por graduação enquanto ativo. |
+| Camuflagem | 📝 Só lembrete | Camuflagem total contra os sentidos escolhidos. |
+| Característica | 📝 Só lembrete | Uma capacidade menor por graduação. |
+| Característica Aumentada | ✅ Automático | Habilidades, defesas e perícias simples |
+| Compreender | 📝 Só lembrete | Entende idiomas, animais, máquinas e outros. |
+| Comunicação | 📝 Só lembrete | Comunica-se à distância. |
+| Controle da Sorte | ✅ Automático | Dê um ponto heroico seu ao alvo marcado. |
+| Controle de Elemento | 📝 Só lembrete | Move e molda um elemento; use como Mover Objeto limitado. |
+| Controle de Energia | ✅ Automático | Rajada de energia à distância. |
+| Controle Mental | ✅ Automático | Resistido por Vontade, sem teste de ataque. |
+| Crescimento | ✅ Automático | Sem velocidade e tamanho |
+| Criar | 📝 Só lembrete | Cria objetos sólidos com Resistência igual à graduação. |
+| Cura | ✅ Automático |  |
+| Dano | ✅ Automático | Cria o ataque |
+| Deflexão | ✅ Automático | Role a defesa por um aliado ou por você (mínimo 11 no dado). |
+| Duplicação | ✅ Automático | Cria uma cópia do personagem (exige permissão de criar atores). |
+| Encolhimento | ✅ Automático | Sem velocidade e tamanho |
+| Enfraquecer | ✅ Automático |  |
+| Escavação | ✅ Automático | Linha de deslocamento |
+| Forma Alternativa | 🟡 Parcial | Use o botão Variável para montar os efeitos da forma e trocá-la. |
+| Golpe | ✅ Automático | Dano corpo-a-corpo somado à Força. |
+| Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
+| Imitar | 🟡 Parcial | Reserva de graduação x 5 pelo botão Variável para copiar o alvo. |
+| Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
+| Imunidade | 🟡 Parcial |  |
+| Intangibilidade | 📝 Só lembrete | Forma menos sólida. |
+| Invisibilidade | 📝 Só lembrete | Camuflagem visual. |
+| Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
+| Leitura Mental | ✅ Automático | Teste oposto por Vontade contra o alvo marcado. |
+| Magia | ✅ Automático | Rajada mágica à distância. |
+| Membros Extras | 🟡 Parcial | Membros adicionais; até +5 para agarrar (somado em Manobras). |
+| Metamorfo | 🟡 Parcial | Assume formas com características: use o botão Variável. |
+| Morfar | 🟡 Parcial | +20 para se disfarçar (aparece em Enganação). |
+| Mover Objeto | 🟡 Parcial | Move objetos com Força igual à graduação. |
+| Movimento | 📝 Só lembrete | Formas especiais de se mover, uma por graduação. |
+| Natação | ✅ Automático | Linha de deslocamento |
+| Nulificar | 🟡 Parcial | Teste oposto para desligar um efeito do alvo. |
+| Pasmar | ✅ Automático | Sobrecarrega um sentido do alvo. |
+| Poder de Carga | 📝 Só lembrete | +1 de Força por graduação apenas para carga. |
+| Proteção | ✅ Automático | Bônus em Resistência |
+| Raio | ✅ Automático | Dano à distância |
+| Rajada Mental | ✅ Automático | Dano resistido por Vontade, sem teste de ataque. |
+| Rapidez | 📝 Só lembrete | Tarefas de rotina mais rápidas. |
+| Regeneração | ✅ Automático |  |
+| Salto | ✅ Automático | A distância máxima não é exibida |
+| Sentidos | 📝 Só lembrete | Sentidos aprimorados ou adicionais. |
+| Sentido Remoto | 📝 Só lembrete | Percebe à distância; os alvos podem notar. |
+| Sono | ✅ Automático | Fatigado, exausto e adormecido. |
+| Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |
+| Supervelocidade | 🟡 Parcial | +4 de iniciativa por graduação e velocidade enquanto ativo. |
+| Teleporte | 📝 Só lembrete | Move-se instantaneamente. |
+| Transformação | 📝 Só lembrete | Transforma objetos tocados. |
+| Variável | ✅ Automático | Botão Configurações na linha do poder: menu (montado no construtor, com a reserva) e montagem na hora, com limite da reserva; limites de NP não são conferidos |
+| Velocidade | ✅ Automático | Linha de deslocamento |
+| Voo | ✅ Automático | Linha de deslocamento |
+
+## Vantagens
+
+### Combate
+
+| Nome | Situação | Observação |
+|---|---|---|
+| Ação em Movimento | 📝 Só lembrete | Mova-se antes e depois da ação padrão. |
+| Agarrar Aprimorado | 🟡 Parcial | Sem vulnerabilidade ao agarrar; a penalidade para escapar é manual |
+| Agarrar Preciso | ✅ Automático | Destreza no agarrar |
+| Agarrar Rápido | 📝 Só lembrete | Depois de um golpe desarmado, use Manobras → Agarrar como ação livre. |
+| Ambiente Favorito | 🟡 Parcial | +2 de circunstância no ambiente escolhido (marque na rolagem de perícia; em ataque ou defesa, some à mão). |
+| Arma Improvisada | 📝 Só lembrete | Use Combate Corpo-a-Corpo: Desarmado com armas improvisadas; graduações extras dão +1 de dano. |
+| Armação | 📝 Só lembrete | Transfira o benefício de uma perícia de interação para um aliado por graduação. |
+| Ataque à Distância | ✅ Automático | +1 por graduação nas perícias de combate à distância |
+| Ataque Acurado | ✅ Automático | Amplia o limite da manobra para 5 |
+| Ataque Corpo-a-Corpo | ✅ Automático | +1 por graduação nas perícias de combate corpo-a-corpo |
+| Ataque Defensivo | ✅ Automático | Amplia o limite da manobra para 5 |
+| Ataque Dominó | 📝 Só lembrete | Ao incapacitar um capanga, ataque outro adjacente. |
+| Ataque Imprudente | ✅ Automático | Amplia o limite da manobra para 5 |
+| Ataque Poderoso | ✅ Automático | Amplia o limite da manobra para 5 |
+| Ataque Preciso | 📝 Só lembrete | Ignore penalidades de cobertura ou camuflagem (uma opção por graduação). |
+| Crítico Aprimorado | ✅ Automático | Escolher o ataque na vantagem |
+| Defesa Aprimorada | ✅ Automático | Botão Manobras → Defender-se |
+| Derrubar Aprimorado | ✅ Automático | Sem penalidade para derrubar e você escolhe a perícia do alvo. |
+| Desarmar Aprimorado | ✅ Automático | Sem penalidade para desarmar. |
+| Esquiva Fabulosa | 📝 Só lembrete | Você não fica vulnerável quando surpreendido. |
+| Estrangular | 📝 Só lembrete | Ao imobilizar um alvo agarrado, ele começa a sufocar. |
+| Evasão | ✅ Automático | +2 (+5 com 2 graduações) em Esquiva contra efeitos de área. |
+| Imobilizar Aprimorado | ✅ Automático | Quem você agarra sofre -5 para escapar. |
+| Iniciativa Aprimorada | ✅ Automático | +4 por graduação |
+| Luta no Chão | 📝 Só lembrete | Sem penalidade por lutar caído. |
+| Maestria em Arremesso | 📝 Só lembrete | +1 de dano por graduação com armas arremessadas. |
+| Mira Aprimorada | ✅ Automático | Dobra o bônus de mirar (Manobras → Mirar). |
+| Prender Arma | 📝 Só lembrete | Ao se defender com sucesso, tente desarmar como reação. |
+| Quebrar Aprimorado | 📝 Só lembrete | Sem penalidade para atingir objetos segurados. |
+| Quebrar Arma | 📝 Só lembrete | Ao se defender com sucesso, ataque a arma como reação. |
+| Redirecionar | 📝 Só lembrete | Após ludibriar, redirecione um ataque que errou. |
+| Rolamento Defensivo | ✅ Automático | Respeita vulnerável e sem defesa |
+| Saque Rápido | 📝 Só lembrete | Saque uma arma como ação livre. |
+
+### Perícia
+
+| Nome | Situação | Observação |
+|---|---|---|
+| Artífice | 📝 Só lembrete | Crie dispositivos mágicos temporários com Especialidade: Magia. |
+| Assustar | ✅ Automático | Botão Manobras |
+| Atraente | 🟡 Parcial | +2 (+5) em Enganação e Persuasão (marque na rolagem). |
+| Bem Informado | ✅ Automático | Teste para já saber sobre o alvo (uso em Investigação ou Persuasão). |
+| Bem Relacionado | ✅ Automático | Peça favores (uso em Persuasão). |
+| Contatos | ✅ Automático | Obtenha informação em um minuto (uso em Investigação). |
+| Empatia com Animais | 📝 Só lembrete | Use perícias de interação com animais sem a penalidade de -10. |
+| Esconder-se à Plena Vista | ✅ Automático | Esconda-se sem distração e sem penalidade. |
+| Fascinar | ✅ Automático | Prenda a atenção com a perícia escolhida (uso na perícia). |
+| Faz-Tudo | ✅ Automático | Use qualquer perícia sem treinamento. |
+| Ferramentas Aprimoradas | ✅ Automático | Ignora a penalidade por falta de ferramentas. |
+| Finta Ágil | ✅ Automático | Finte com Acrobacia, se for melhor (Manobras → Fintar). |
+| Idiomas | 🟡 Parcial | Idiomas adicionais, dobrando por graduação. |
+| Inimigo Favorito | 🟡 Parcial | +2 em Enganação, Intimidação, Intuição e Percepção contra ele (marque na rolagem). |
+| Inventor | 📝 Só lembrete | Crie invenções com Tecnologia. |
+| Maestria em Perícia | ✅ Automático | Teste de rotina (10) com a perícia escolhida, mesmo sob pressão. |
+| Rastrear | ✅ Automático | Siga rastros (uso em Percepção). |
+| Ritualista | 📝 Só lembrete | Realize rituais com Especialidade: Magia. |
+| Tontear | ✅ Automático | Botão Manobras |
+| Zombar | ✅ Automático | Botão Manobras |
+
+### Sorte
+
+| Nome | Situação | Observação |
+|---|---|---|
+| Esforço Supremo | ✅ Automático | Gaste um ponto heroico para valer 20 na perícia escolhida (marque na rolagem). |
+| Inspirar | ✅ Automático | Gaste um ponto heroico: aliados marcados ganham +1 por graduação até seu próximo turno. |
+| Liderança | ✅ Automático | Gaste um ponto heroico para remover atordoado, tonto ou fatigado de um aliado. |
+| Sorte | ✅ Automático | Rerrole seu último teste, uma vez por graduação. |
+| Sorte de Principiante | ✅ Automático | Gaste um ponto heroico: +5 em perícia com 4 graduações ou menos (marque na rolagem). |
+| Tomar a Iniciativa | ✅ Automático | Gaste um ponto heroico para agir primeiro. |
+
+### Gerais
+
+| Nome | Situação | Observação |
+|---|---|---|
+| Avaliação | 🟡 Parcial | Avalie os bônus de combate do alvo (uso em Intuição). |
+| Benefício | 📝 Só lembrete | Gratificação definida com o Mestre. |
+| Capanga | 🟡 Parcial | Capanga com 15 pontos por graduação. |
+| De Pé | ✅ Automático | Levante-se como ação livre, sem teste. |
+| Destemido | ✅ Automático | Imune a medo: Intimidação em combate não funciona. |
+| Duro de Matar | ✅ Automático | Estabiliza sozinho na rodada seguinte. |
+| Equipamento | ✅ Automático | Pontos calculados pelo sistema original; marcar a opção na vantagem |
+| Esforço Extraordinário | 🟡 Parcial | Dois benefícios no esforço extra; o custo é cobrado no seu próximo turno. |
+| Interpor-se | 📝 Só lembrete | Uma vez por rodada, receba um ataque no lugar de um aliado. |
+| Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |
+| Parceiro | 🟡 Parcial | Parceiro com 5 pontos por graduação. |
+| Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |
+| Tolerância Maior | 🟡 Parcial | +5 contra fadiga, fôlego, fome, calor e frio (marque em Atletismo; em salvamentos, some à mão). |
+| Trabalho em Equipe | 🟡 Parcial | +5 ao ajudar em testes de equipe (marque na rolagem). |
+| Transe | 🟡 Parcial | Entre em transe (uso em Percepção, CD 15). |
+
+## Perícias
+
+Ao clicar em uma perícia na ficha, escolha a rolagem normal ou um dos usos do Módulo Básico. Combate à Distância e Combate Corpo-a-Corpo seguem pelos ataques; perícias criadas à mão rolam como antes.
+
+Condições aplicadas sozinhas: caído, escapar de agarrar, reviver, estabilizar e vulnerável ao ludibriar mal. Os demais usos mostram a CD, o grau e a consequência no chat, para o Mestre aplicar.
+
+## Modificadores (extras e falhas)
+
+A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Arraste-os para o poder (aba de modificadores). Nos extras e falhas de valor fixo por graduação (Acurado, Impreciso etc.), o valor do item é o número de graduações. Os custos são os do livro, mas confira os que variam (por exemplo 1 a 3 pontos).
+
+| Modificador | Estado | O que o sistema faz |
+|---|---|---|
+| Área | ✅ Automático | Liga a área no ataque criado pelo poder. |
+| Acurado | ✅ Automático | +2 por graduação no teste de ataque. |
+| Impreciso | ✅ Automático | −2 por graduação no teste de ataque. |
+| Inconstante | ✅ Automático | Rola 1d20 antes do ataque; 10 ou menos, o efeito falha. |
+| Cansativo | ✅ Automático | +1 nível de fadiga a cada uso (cansado, exausto, incapacitado). |
+| Distração | ✅ Automático | Fica vulnerável (some no fim do turno seguinte). |
+| Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. |
+
+O ataque contra vários alvos conta como um só uso (janela de 5 segundos).
+
+## Construtor de poderes
+
+Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os construtores (e o botão **Construtor** no topo da janela de um poder ou vantagem edita). O de poderes monta o poder numa janela só: efeito, graduação, traço da Característica Aumentada e extras e falhas, com o custo calculado na hora. A Característica Aumentada é somada direto pela ficha, enquanto o poder estiver ativado.

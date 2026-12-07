@@ -1,0 +1,254 @@
+/**
+ * Talents (Livre de base) : bonus ajoutés aux jets, actions du bouton "Talents"
+ * et effets au fil des tours. Les talents narratifs n'affichent qu'un rappel.
+ */
+import { deleteStatus, setStatus, hasStatus, getDices } from "./common.mjs";
+
+import { ADVANTAGES } from "./advantages-list.mjs";
+
+const SCOPE = 'mm3e-automated';
+const SOCKET = 'system.mm3e-automated';
+const t = (key, data) => data ? game.i18n.format(`MM3.VANTAGE.${key}`, data) : game.i18n.localize(`MM3.VANTAGE.${key}`);
+const esc = text => foundry.utils.escapeHTML(String(text ?? ''));
+
+export { ADVANTAGES };
+
+// Talents pour lesquels on choisit une compétence dans l'onglet Modificateurs
+export const WITH_SKILL = ['maestriaPericia', 'esforcoSupremo', 'fascinar'];
+
+const talents = (actor, preset) => actor?.items?.filter(i => i.type === 'talent' && i.getFlag(SCOPE, 'preset') === preset) ?? [];
+
+export const has = (actor, preset) => talents(actor, preset).length > 0;
+export const rankOf = (actor, preset) => talents(actor, preset).reduce((acc, i) => acc+(Number(i.system.rang) || 0), 0);
+export const hasForSkill = (actor, preset, skill) => talents(actor, preset).some(i => i.getFlag(SCOPE, 'periciaAlvo') === skill);
+
+const say = (actor, title, lines, rolls) => ChatMessage.create({
+  speaker:ChatMessage.getSpeaker({actor:actor}),
+  content:`<h3>${title}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
+  ...(rolls ? {rolls:rolls, sound:CONFIG.sounds.dice} : {}),
+});
+
+/* ---------- Bonus ajoutés aux jets ---------- */
+
+// Inspiration reçue : s'applique à tous les jets
+export const rollBonus = actor => Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0;
+
+export async function attackBonus(actor) {
+  const aim = Number(actor?.getFlag?.(SCOPE, 'mira')) || 0;
+
+  // La visée ne sert qu'une fois.
+  if(aim) {
+    await actor.unsetFlag(SCOPE, 'mira');
+    await deleteStatus(actor, 'vulnerability');
+  }
+
+  return rollBonus(actor)+aim;
+}
+
+// Évasion : bonus aux jets d'Esquive contre les effets de zone
+export const areaBonus = actor => {
+  const rank = rankOf(actor, 'evasao');
+
+  return rank >= 2 ? 5 : (rank === 1 ? 2 : 0);
+};
+
+export async function aim(actor, close) {
+  const improved = has(actor, 'miraAprimorada');
+  const bonus = close ? (improved ? 10 : 5) : (improved ? 5 : 2);
+  const vulnerable = hasStatus(actor, 'vulnerability');
+
+  await actor.setFlag(SCOPE, 'mira', bonus);
+  if(!vulnerable) await setStatus(actor, 'vulnerability');
+  await say(actor, t('Mirar'), [t('MirarBonus', {value:bonus})]);
+}
+
+/* ---------- Points héroïques ---------- */
+
+export async function spendHeroPoint(actor) {
+  const points = Number(actor.system.heroisme) || 0;
+
+  if(points < 1) {
+    ui.notifications.warn(t('SansPH'));
+    return false;
+  }
+
+  await actor.update({'system.heroisme':points-1});
+  return true;
+}
+
+// Rejoue les dés du dernier message de ce personnage
+async function reroll(actor, keepBest, addTen) {
+  const message = [...game.messages].reverse().find(m => m.speaker?.actor === actor.id && m.rolls?.length);
+
+  if(!message) {
+    ui.notifications.warn(t('SansJet'));
+    return false;
+  }
+
+  const old = message.rolls[0];
+  const roll = await old.reroll();
+  const die = roll.dice[0]?.total ?? 20;
+  const bonus = addTen && die <= 10 ? 10 : 0;
+  const total = roll.total+bonus;
+  const lines = [`${t('Avant')} : ${old.total}`, `${t('Apres')} : <b>${total}</b>${bonus ? ' (+10)' : ''}`];
+
+  if(keepBest) lines.push(`${t('Garde')} : <b>${Math.max(old.total, total)}</b>`);
+
+  lines.push(t('Reappliquer'));
+  await say(actor, t('Relance'), lines, [roll]);
+  return true;
+}
+
+/* ---------- Actions du bouton "Talents" ---------- */
+
+const targets = actor => [...game.user.targets].map(token => token.actor).filter(a => a && a.type === 'personnage' && a !== actor);
+
+async function setInspired(target, data) {
+  if(target.isOwner) await target.setFlag(SCOPE, 'inspire', data);
+  else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'inspire', target:target.uuid, data:data});
+}
+
+const ACTIONS = {
+  inspirar:async actor => {
+    const allies = targets(actor);
+
+    if(!allies.length) return ui.notifications.warn(t('SansCible'));
+    if(!await spendHeroPoint(actor)) return;
+
+    const bonus = Math.min(rankOf(actor, 'inspirar'), 5);
+
+    for(const ally of allies) await setInspired(ally, {bonus:bonus, source:actor.uuid});
+
+    await say(actor, t('inspirar.Nom'), [t('InspirarBonus', {value:bonus, names:allies.map(a => esc(a.name)).join(', ')})]);
+  },
+  lideranca:async actor => {
+    const ally = targets(actor)[0];
+    const {removeFrom} = await import("./manoeuvres.mjs");
+
+    if(!ally) return ui.notifications.warn(t('SansCible'));
+
+    const status = ['stun', 'dazed', 'tired'].find(s => hasStatus(ally, s));
+
+    if(!status) return ui.notifications.warn(t('RienARetirer'));
+    if(!await spendHeroPoint(actor)) return;
+
+    await removeFrom(ally, [status]);
+    await say(actor, t('lideranca.Nom'), [`${esc(ally.name)} : -${game.i18n.localize(CONFIG.statusEffects.find(e => e.id === status)?.name ?? status)}`]);
+  },
+  sorte:async actor => {
+    const used = Number(actor.getFlag(SCOPE, 'sorteUsada')) || 0;
+    const max = rankOf(actor, 'sorte');
+
+    if(used >= max) {
+      // Les usages reviennent à chaque nouvelle aventure.
+      const reset = await Dialog.confirm({title:t('sorte.Nom'), content:`<p>${t('SorteFinie')}</p>`});
+
+      if(reset) await actor.setFlag(SCOPE, 'sorteUsada', 0);
+      return;
+    }
+
+    if(await reroll(actor, false, true)) await actor.setFlag(SCOPE, 'sorteUsada', used+1);
+  },
+  segundaChance:async actor => reroll(actor, true, false),
+  tomarIniciativa:async actor => {
+    const combatant = game.combat?.combatants.find(c => c.actor?.uuid === actor.uuid);
+
+    if(!combatant) return ui.notifications.warn(t('SansCombat'));
+    if(!await spendHeroPoint(actor)) return;
+
+    const highest = Math.max(0, ...game.combat.combatants.map(c => c.initiative ?? 0));
+
+    await combatant.update({initiative:highest+1});
+  },
+  esforcoExtraordinario:async actor => {
+    if(hasStatus(actor, 'exhausted')) return ui.notifications.warn(t('Epuise'));
+
+    await actor.setFlag(SCOPE, 'esforco', true);
+    await say(actor, t('esforcoExtraordinario.Nom'), [t('EsforcoAviso')]);
+  },
+  dePe:async actor => deleteStatus(actor, 'prone'),
+  capanga:async actor => say(actor, t('capanga.Nom'), [t('Points', {value:rankOf(actor, 'capanga')*15})]),
+  parceiro:async actor => say(actor, t('parceiro.Nom'), [t('Points', {value:rankOf(actor, 'parceiro')*5})]),
+  idiomas:async actor => say(actor, t('idiomas.Nom'), [t('Langues', {value:2**Math.max(0, rankOf(actor, 'idiomas')-1)})]),
+};
+
+export function openAdvantages(actor) {
+  const owned = ADVANTAGES.filter(id => has(actor, id));
+  const rows = owned.map(id => `<li style="margin-bottom:8px">
+    <b>${t(`${id}.Nom`)}</b> — ${t(`${id}.Desc`)}
+    <button type="button" data-id="${id}" style="width:auto">${t(ACTIONS[id] ? 'Utiliser' : 'Montrer')}</button>
+  </li>`).join('');
+
+  const dialog = new Dialog({
+    title:t('Titre'),
+    content:`<ul style="list-style:none;padding:0;max-height:450px;overflow:auto">${rows}</ul>`,
+    buttons:{},
+    render:html => {
+      html.find('button[data-id]').click(async ev => {
+        ev.preventDefault();
+        const id = ev.currentTarget.dataset.id;
+
+        await dialog.close();
+
+        if(ACTIONS[id]) await ACTIONS[id](actor);
+        else await say(actor, t(`${id}.Nom`), [t(`${id}.Desc`)]);
+      });
+    },
+  }, {width:480});
+
+  dialog.render(true);
+}
+
+/* ---------- Tours de combat ---------- */
+
+async function onTurn(combat, changed, options) {
+  if(game.users.activeGM?.id !== game.user.id) return;
+  if(!('turn' in changed) && !('round' in changed)) return;
+  if(options.direction !== 1) return;
+
+  const current = combat.combatant?.actor;
+
+  if(!current) return;
+
+  // L'inspiration dure jusqu'au prochain tour de celui qui l'a donnée.
+  for(const combatant of combat.combatants) {
+    if(combatant.actor?.getFlag(SCOPE, 'inspire')?.source === current.uuid) await combatant.actor.unsetFlag(SCOPE, 'inspire');
+  }
+
+  if(has(current, 'duroDeMatar') && hasStatus(current, 'dying')) {
+    await deleteStatus(current, 'dying');
+    await say(current, t('duroDeMatar.Nom'), [t('Stabilise')]);
+  }
+
+  if(current.getFlag(SCOPE, 'esforco')) {
+    await current.unsetFlag(SCOPE, 'esforco');
+
+    // Coût doublé : épuisé, ou neutralisé si déjà fatigué
+    const status = hasStatus(current, 'tired') ? 'neutralized' : 'exhausted';
+
+    await setStatus(current, status);
+    await say(current, t('esforcoExtraordinario.Nom'), [t('EsforcoCout', {status:game.i18n.localize(CONFIG.statusEffects.find(e => e.id === status)?.name ?? status)})]);
+  }
+}
+
+export function registerAdvantages() {
+  Hooks.on('getActorSheetHeaderButtons', (sheet, buttons) => {
+    const actor = sheet.actor;
+
+    if(actor?.type !== 'personnage' || !actor.isOwner || !ADVANTAGES.some(id => has(actor, id))) return;
+
+    buttons.unshift({class:'mm3-advantages', icon:'fas fa-star', label:t('Titre'), onclick:() => openAdvantages(actor)});
+  });
+
+  Hooks.on('updateCombat', onTurn);
+
+  Hooks.once('ready', () => {
+    game.socket.on(SOCKET, async data => {
+      if(game.users.activeGM?.id !== game.user.id || data.action !== 'inspire') return;
+
+      const target = await fromUuid(data.target);
+
+      if(target) await target.setFlag(SCOPE, 'inspire', data.data);
+    });
+  });
+}

@@ -1,0 +1,113 @@
+/**
+ * Catálogo de modificadores (extras e falhas) do Livro Básico.
+ * Arquivo sem dependências: usado pela biblioteca, pela ficha e pelas rolagens.
+ *
+ * Cada linha: [id, tipo, fixo, valor, auto]
+ *  - fixo=true  : pontos somados ao custo final (o valor costuma ser o número de graduações);
+ *  - fixo=false : pontos por graduação do efeito.
+ *  - auto       : true quando o sistema aplica o efeito mecânico sozinho.
+ */
+const SCOPE = 'mm3e-automated';
+
+export const MODIFIERS = [
+  // Extras
+  ['acurado', 'extra', true, 1, true],
+  ['afetaCorporeo', 'extra', true, 1],
+  ['afetaIntangivel', 'extra', true, 1],
+  ['afetaObjetos', 'extra', false, 1],
+  ['afetaOutros', 'extra', false, 1],
+  ['afetaTangivel', 'extra', true, 1],
+  ['alcance', 'extra', true, 1],
+  ['alcanceEstendido', 'extra', true, 1],
+  ['area', 'extra', false, 1, true],
+  ['ataque', 'extra', false, 0],
+  ['aumentarMassa', 'extra', true, 1],
+  ['caracteristica', 'extra', true, 1],
+  ['condicional', 'extra', true, 1],
+  ['contagioso', 'extra', false, 1],
+  ['descritorVariavel', 'extra', true, 1],
+  ['dimensional', 'extra', true, 1],
+  ['distanciaAumentada', 'extra', false, 1],
+  ['dividido', 'extra', true, 1],
+  ['duracaoAumentada', 'extra', false, 1],
+  ['efeitoAlternativo', 'extra', true, 1],
+  ['efeitoSecundario', 'extra', false, 1],
+  ['impenetravel', 'extra', false, 1],
+  ['inato', 'extra', true, 1],
+  ['incuravel', 'extra', true, 1],
+  ['indireto', 'extra', true, 1],
+  ['ligado', 'extra', true, 0],
+  ['multiataque', 'extra', false, 1],
+  ['penetrante', 'extra', false, 1],
+  ['preciso', 'extra', true, 1],
+  ['reacao', 'extra', true, 1],
+  ['resistenciaAlternativa', 'extra', true, 1],
+  ['reversivel', 'extra', true, 1],
+  ['ricochetear', 'extra', true, 1],
+  ['seletivo', 'extra', false, 1],
+  ['sonifero', 'extra', true, 1],
+  ['sustentado', 'extra', false, 0],
+  ['sutil', 'extra', true, 1],
+  ['teleguiado', 'extra', true, 1],
+  ['traicoeiro', 'extra', true, 1],
+  // Falhas
+  ['acaoAumentada', 'defaut', false, 1],
+  ['alcanceDiminuido', 'defaut', true, 1],
+  ['alcanceReduzido', 'defaut', false, 1],
+  ['ativacao', 'defaut', true, 1],
+  ['baseadoAgarrar', 'defaut', false, 1],
+  ['cansativo', 'defaut', false, 1, true],
+  ['concentracao', 'defaut', false, 1],
+  ['dependenteSentido', 'defaut', false, 1],
+  ['dissipacao', 'defaut', false, 1],
+  ['distracao', 'defaut', false, 1, true],
+  ['efeitoColateral', 'defaut', false, 1],
+  ['exigeTeste', 'defaut', true, 1],
+  ['impreciso', 'defaut', true, 1, true],
+  ['inconstante', 'defaut', false, 1, true],
+  ['incontrolavel', 'defaut', false, 1],
+  ['limitado', 'defaut', false, 1],
+  ['peculiaridade', 'defaut', true, 1],
+  ['perceptivel', 'defaut', true, 1],
+  ['permanente', 'defaut', true, 1],
+  ['removivel', 'defaut', false, 1],
+  ['resistivel', 'defaut', false, 1],
+  ['retroalimentacao', 'defaut', false, 1],
+].map(([id, type, fixe, value, auto]) => ({id, type, fixe, value, auto:!!auto}));
+
+export const MODIFIER_IDS = MODIFIERS.map(m => m.id);
+
+const normalise = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+// Modificador do catálogo que corresponde a uma entrada de extras/defauts (ou undefined)
+export function modOfEntry(mod) {
+  const byId = MODIFIERS.find(m => m.id === mod?.mm3mod);
+
+  if(byId) return byId;
+
+  const wanted = normalise(mod?.name);
+
+  return MODIFIERS.find(m => normalise(game.i18n?.localize?.(`MM3.MODIFICADOR.${m.id}.Nom`)) === wanted);
+}
+
+// Modificadores de um poder: [{id, rank}], pelo marcador ou, na falta dele, pelo nome.
+export function modsOf(item) {
+  const result = [];
+
+  for(const group of ['extras', 'defauts']) {
+    for(const mod of Object.values(item?.system?.[group] ?? {})) {
+      const found = modOfEntry(mod);
+
+      if(!found) continue;
+
+      const cost = mod.data?.cout ?? {};
+      const rank = found.fixe && Number(cost.value) > 0 ? Number(cost.value) : 1;
+
+      result.push({id:found.id, rank:rank});
+    }
+  }
+
+  return result;
+}
+
+export const modFlag = (document) => document.getFlag?.(SCOPE, 'mod') ?? '';
