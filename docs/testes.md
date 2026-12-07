@@ -165,7 +165,15 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Ctrl+Z depois de mover: o token volta e a distância do último passo é devolvida (aviso no canto). Vários Ctrl+Z devolvem um passo de cada vez.
 - [ ] Mestre: clicar na linha de movimento do rastreador zera a contagem do turno.
 
-## 16. Geral
+## 16. Tokens vinculados
+
+- [ ] Ao entrar no mundo como mestre: aviso de quantos atores e tokens foram vinculados (só na primeira vez).
+- [ ] Mudar algo na ficha aberta pelo token (ex.: graduação de uma perícia): a ficha da aba Atores mostra o mesmo valor, e vice-versa.
+- [ ] Arrastar um personagem novo para o mapa: o token já vem vinculado.
+- [ ] Ator colocado várias vezes na mesma cena (capangas): continua com tokens soltos.
+- [ ] Configurações do sistema → "Vincular tokens aos personagens" desligado: atores novos voltam a nascer com token solto.
+
+## 17. Geral
 
 - [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.
