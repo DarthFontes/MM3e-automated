@@ -1,68 +1,21 @@
 /* Gerado por tools/tema-escuro.cjs a partir de styles/mm.css. Não editar à mão. */
-body.mm3-dark div.personnage header.sheet-header > input[type=number] {
-  border: 2px solid #d6dae1;
-}
-body.mm3-dark div.personnage header.sheet-header > input.identite {
-  background: linear-gradient(60deg, #d6dae1 60%, rgba(0, 0, 0, 0) 90%);
-  color: #1f2228;
-  border-bottom: 1px solid #d0d4da;
-}
-body.mm3-dark div.personnage header.sheet-header > input.identite::placeholder {
-  color: #1f2228;
-}
-body.mm3-dark div.personnage header.sheet-header > input.hero::placeholder {
-  color: #1f2228;
-}
-body.mm3-dark div.personnage header.sheet-header div.block {
-  background: rgba(0, 0, 0, 0.35);
-}
-body.mm3-dark div.personnage header.sheet-header div.block > span {
-  border-bottom: 1px solid #d0d4da;
-  background: rgba(0, 0, 0, 0.35);
-}
-body.mm3-dark div.personnage header.sheet-header div.block label input {
-  border-bottom: 1px solid #d0d4da;
-  background: rgba(0, 0, 0, 0.35);
-}
-body.mm3-dark div.personnage div.totalpp {
-  background: #d6dae1;
-  color: #1f2228;
-}
-body.mm3-dark div.personnage div.totalpp details span.score,
-body.mm3-dark div.personnage div.totalpp details span.max {
-  color: #d6dae1;
-}
-body.mm3-dark div.personnage div.totalpp details summary::before {
-  border: 1px solid #2b2f36;
-}
-body.mm3-dark div.personnage div.totalpp details summary span.score,
-body.mm3-dark div.personnage div.totalpp details summary span.max {
-  border-bottom: 1px solid #d0d4da;
-  background: rgba(0, 0, 0, 0.35);
-}
-body.mm3-dark div.personnage div.totalpp details div.line span.score {
-  border-bottom: 1px solid #d0d4da;
-  background: rgba(0, 0, 0, 0.35);
-}
-body.mm3-dark div.personnage div.totalpp details div.line input {
-  border-bottom: 1px solid #d0d4da;
-  background: rgba(0, 0, 0, 0.35);
-}
-body.mm3-dark div.personnage div.totalpp details[open] summary {
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
-}
 body.mm3-dark div.personnage div.totalpp div.btnOC a {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.personnage section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.informations {
   border: 1px solid #5f6672;
@@ -86,10 +39,11 @@ body.mm3-dark div.personnage section.sheet-body div.informations div.complicatio
   border-bottom-color: #d6dae1;
 }
 body.mm3-dark div.personnage section.sheet-body div.informations div.complications a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.informations div span.deploy i::before {
   border: 1px solid #c3c8d0;
@@ -103,39 +57,49 @@ body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner d
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.noAtk {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.noAtk.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.noAtk.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque > div.line span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque > a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque div.reorderDrop a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque div.reorderDrop div.line span.score {
   border: 1px solid #9a988f;
@@ -147,14 +111,18 @@ body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner d
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie a.str {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie a.str.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie a.str.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie > span.separator {
   border-top: 1px solid #c3c8d0;
@@ -167,46 +135,59 @@ body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner d
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner a.resetStrategie {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner a.resetStrategie.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner a.resetStrategie.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac span.score {
   border: 1px solid #9a988f;
@@ -215,23 +196,28 @@ body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner d
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp select {
   color: #d6dae1;
@@ -242,10 +228,11 @@ body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner d
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.subcomp a.add,
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.list a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.subcomp select,
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.list select {
@@ -267,14 +254,18 @@ body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner d
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense div.line span.score {
   border: 1px solid #9a988f;
@@ -287,33 +278,45 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs {
   border-top-color: #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.submenu a.filtre {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.submenu a.filtre.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.submenu a.filtre.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.item-create {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.item-create.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.item-create.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.btnHeader {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.btnHeader.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.btnHeader.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs header.grpSep span.deploy i::before {
   border: 2px solid #c3c8d0;
@@ -339,16 +342,18 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.p
   color: #1f2228;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr a.btnHeader {
-  border-top: 2px solid #7d8590;
-  border-left: 2px solid #7d8590;
-  border-right: 2px solid #8a919c;
+  border-top: 2px solid #5a616d;
+  border-left: 2px solid #5a616d;
+  border-right: 2px solid #4a505b;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr select.variantepwr {
-  border-top: 2px solid #7d8590;
-  border-left: 2px solid #7d8590;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  border-top: 2px solid #5a616d;
+  border-left: 2px solid #5a616d;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.data {
   border-left: 1px solid #d6dae1;
@@ -361,9 +366,10 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.d
   color: #1f2228;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.data a {
-  border: 1px solid #7d8590;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.dataSpecial.black {
   background: #d6dae1;
@@ -375,9 +381,10 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.d
   color: #1f2228;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.dataSpecial a {
-  border: 1px solid #7d8590;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div select.link {
   color: #1f2228;
@@ -410,28 +417,36 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents a.item-create {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents a.item-create.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents a.item-create.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents span.deploy i::before {
   border: 1px solid #c3c8d0;
   color: #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header a.sendInfos {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header a.sendInfos.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header a.sendInfos.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header span.cout {
   border: 1px solid #c3c8d0;
@@ -446,28 +461,36 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements a.item-create {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements a.item-create.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements a.item-create.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements span.deploy i::before {
   border: 1px solid #c3c8d0;
   color: #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent a.sendInfos {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent a.sendInfos.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent a.sendInfos.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent header span.cout {
   border: 1px solid #c3c8d0;
@@ -498,14 +521,18 @@ body.mm3-dark div.personnage section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -525,10 +552,14 @@ body.mm3-dark div.modificateur section.sheet-body div.tab > div.inner {
   border-top-color: #c3c8d0;
 }
 body.mm3-dark div.modificateur section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.modificateur section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.modificateur section.sheet-body div.options {
   border: 1px solid #5f6672;
@@ -547,14 +578,18 @@ body.mm3-dark div.modificateur section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -563,14 +598,18 @@ body.mm3-dark div.modificateur section.sheet-body div.options div.accessibility 
   border-bottom: 1px solid #c3c8d0;
 }
 body.mm3-dark div.modificateur section.sheet-body div.details a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.modificateur section.sheet-body div.details a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.modificateur section.sheet-body div.details a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.modificateur section.sheet-body div.details label.type,
 body.mm3-dark div.modificateur section.sheet-body div.details div.type {
@@ -615,10 +654,14 @@ body.mm3-dark div.pouvoir section.sheet-body div.tab > div.inner {
   border-top-color: #c3c8d0;
 }
 body.mm3-dark div.pouvoir section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.pouvoir section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.options {
   border: 1px solid #5f6672;
@@ -637,14 +680,18 @@ body.mm3-dark div.pouvoir section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -656,14 +703,18 @@ body.mm3-dark div.pouvoir section.sheet-body div.special {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.special a.special {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.pouvoir section.sheet-body div.special a.special.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.special a.special.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.data {
   border: 2px solid #c3c8d0;
@@ -687,10 +738,11 @@ body.mm3-dark div.pouvoir section.sheet-body div.descripteurs input {
   color: #1f2228;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.descripteurs a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.pouvoir section.sheet-body div.description {
   border: 2px solid #c3c8d0;
@@ -717,15 +769,20 @@ body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > det
 }
 body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extDetails a.btn,
 body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extDetails a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extDetails a.btn.selected,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extDetails a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extDetails a.btn.unselected,
 body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extDetails a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extdescription div.editor,
 body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extdescription div.editor {
@@ -743,10 +800,14 @@ body.mm3-dark div.talent section.sheet-body div.tab > div.inner {
   border-top-color: #c3c8d0;
 }
 body.mm3-dark div.talent section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.talent section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.talent section.sheet-body div.options {
   border: 1px solid #5f6672;
@@ -765,14 +826,18 @@ body.mm3-dark div.talent section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.talent section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.talent section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.talent section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.talent section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -781,14 +846,18 @@ body.mm3-dark div.talent section.sheet-body div.options div.accessibility > span
   border-bottom: 1px solid #c3c8d0;
 }
 body.mm3-dark div.talent section.sheet-body div.details a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.talent section.sheet-body div.details a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.talent section.sheet-body div.details a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.talent section.sheet-body div.details div.cout {
   border: 2px solid #c3c8d0;
@@ -811,10 +880,14 @@ body.mm3-dark div.equipement section.sheet-body div.tab > div.inner {
   border-top-color: #c3c8d0;
 }
 body.mm3-dark div.equipement section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.equipement section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.equipement section.sheet-body div.options {
   border: 1px solid #5f6672;
@@ -833,14 +906,18 @@ body.mm3-dark div.equipement section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -892,17 +969,22 @@ body.mm3-dark div.vehicule div.totalpp details[open] summary {
   border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
 }
 body.mm3-dark div.vehicule div.totalpp div.btnOC a {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.vehicule section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.vehicule section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div.options {
   border: 1px solid #5f6672;
@@ -921,14 +1003,18 @@ body.mm3-dark div.vehicule section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -940,39 +1026,49 @@ body.mm3-dark div.vehicule section.sheet-body div div.attaque {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque a.noAtk {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque a.noAtk.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque a.noAtk.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque > div.line span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque > a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque div.reorderDrop a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.vehicule section.sheet-body div div.attaque div.reorderDrop div.line span.score {
   border: 1px solid #9a988f;
@@ -984,14 +1080,18 @@ body.mm3-dark div.vehicule section.sheet-body div div.strategie {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.strategie a.str {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.strategie a.str.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.strategie a.str.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.strategie > span.separator {
   border-top: 1px solid #c3c8d0;
@@ -1004,33 +1104,42 @@ body.mm3-dark div.vehicule section.sheet-body div div.speed {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.speed a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.speed a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.speed a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.speed span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.vehicule section.sheet-body div div.speed a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.vehicule section.sheet-body div a.resetStrategie {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div a.resetStrategie.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div a.resetStrategie.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div.informations {
   border: 1px solid #5f6672;
@@ -1051,14 +1160,18 @@ body.mm3-dark div.vehicule section.sheet-body div.carac {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.vehicule section.sheet-body div.carac a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div.carac a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div.carac a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div.carac span.score {
   border: 1px solid #9a988f;
@@ -1079,14 +1192,18 @@ body.mm3-dark div.vehicule section.sheet-body div.particularite div.editor {
   border-top-color: #d6dae1;
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir a.item-create {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir a.item-create.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir a.item-create.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir header.grpSep span.deploy i::before {
   border: 2px solid #c3c8d0;
@@ -1119,9 +1236,10 @@ body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.data.black spa
   color: #1f2228;
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.data a {
-  border: 1px solid #7d8590;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial.black {
   background: #d6dae1;
@@ -1133,9 +1251,10 @@ body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial.bl
   color: #1f2228;
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial a {
-  border: 1px solid #7d8590;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div select.link {
   color: #1f2228;
@@ -1199,17 +1318,22 @@ body.mm3-dark div.qg div.totalpp details[open] summary {
   border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
 }
 body.mm3-dark div.qg div.totalpp div.btnOC a {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.qg section.sheet-body nav.tabs a {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #5f6672;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #8a919c;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+}
+body.mm3-dark div.qg section.sheet-body nav.tabs a.active {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div.options {
   border: 1px solid #5f6672;
@@ -1228,14 +1352,18 @@ body.mm3-dark div.qg section.sheet-body div.options div.block {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.qg section.sheet-body div.options div.caracteristique a.btnAbs {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div.options div.caracteristique a.btnAbs.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div.options div.caracteristique span {
   border-bottom: 1px solid #c3c8d0;
@@ -1247,39 +1375,49 @@ body.mm3-dark div.qg section.sheet-body div div.attaque {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque a.roll {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque a.roll.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque a.roll.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque a.noAtk {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque a.noAtk.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque a.noAtk.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque > div.line span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque > a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque div.reorderDrop a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.qg section.sheet-body div div.attaque div.reorderDrop div.line span.score {
   border: 1px solid #9a988f;
@@ -1291,14 +1429,18 @@ body.mm3-dark div.qg section.sheet-body div div.strategie {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.qg section.sheet-body div div.strategie a.str {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div div.strategie a.str.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div div.strategie a.str.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div div.strategie > span.separator {
   border-top: 1px solid #c3c8d0;
@@ -1311,33 +1453,42 @@ body.mm3-dark div.qg section.sheet-body div div.speed {
   border: 2px solid #c3c8d0;
 }
 body.mm3-dark div.qg section.sheet-body div div.speed a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div div.speed a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div div.speed a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div div.speed span.score {
   border: 1px solid #9a988f;
 }
 body.mm3-dark div.qg section.sheet-body div div.speed a.add {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.qg section.sheet-body div a.resetStrategie {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div a.resetStrategie.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div a.resetStrategie.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div.informations {
   border: 1px solid #5f6672;
@@ -1370,14 +1521,18 @@ body.mm3-dark div.qg section.sheet-body div.particularite div.editor {
   border-top-color: #d6dae1;
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs a.item-create {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs a.item-create.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs a.item-create.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs header.grpSep span.deploy i::before {
   border: 2px solid #c3c8d0;
@@ -1410,9 +1565,10 @@ body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.data.black span {
   color: #1f2228;
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.data a {
-  border: 1px solid #7d8590;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial.black {
   background: #d6dae1;
@@ -1424,9 +1580,10 @@ body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial.black i
   color: #1f2228;
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial a {
-  border: 1px solid #7d8590;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.qg section.sheet-body div.listpouvoirs div select.link {
   color: #1f2228;
@@ -1565,10 +1722,11 @@ body.mm3-dark div.mm3-import-all section.window-content {
   color: #d6dae1;
 }
 body.mm3-dark div.mm3-import-all section.window-content div.dialog-buttons button {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
   color: #c3c8d0;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.dialog-edit section.window-content {
   background: #1f2228;
@@ -1582,14 +1740,18 @@ body.mm3-dark div.dialog-edit section.window-content section.body {
   border-top-color: #c3c8d0;
 }
 body.mm3-dark div.dialog-edit section.window-content section.body a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.dialog-edit section.window-content section.body a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.dialog-edit section.window-content section.body a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark div.dialog-edit section.window-content section.body select {
   color: #d6dae1;
@@ -1615,25 +1777,30 @@ body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div
   border: 1px solid #c3c8d0;
 }
 body.mm3-dark div.dialog-edit section.window-content div.dialog-buttons button {
-  border: 1px solid #7d8590;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 body.mm3-dark div.tabeffects a.btn {
-  border: 1px solid #7d8590;
-  border-bottom-color: #a3a9b3;
-  border-right: 2px solid #8a919c;
-  color: #d6dae1;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
+  border: 1px solid #5a616d;
+  border-bottom-color: #121418;
+  border-right: 2px solid #4a505b;
+  color: #e3e6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+body.mm3-dark div.tabeffects a.btn.selected {
+  color: #e3e6ea;
 }
 body.mm3-dark div.tabeffects a.btn.unselected {
-  color: #5f6672;
+  color: #8a919c;
 }
 body.mm3-dark section#actors footer.action-buttons button {
-  border-bottom: 2px solid #a3a9b3;
-  border-color: #7d8590;
-  border-right: 3px solid #8a919c;
+  border-bottom: 2px solid #121418;
+  border-color: #5a616d;
+  border-right: 3px solid #4a505b;
   color: #c3c8d0;
   background: rgba(30, 33, 40, 0.8);
 }
@@ -1641,19 +1808,21 @@ body.mm3-dark div.mm3-dialog-delete .window-content {
   background: #1f2228;
 }
 body.mm3-dark div.mm3-dialog-delete button {
-  border-bottom: 2px solid #a3a9b3 !important;
-  border-color: #7d8590 !important;
-  border-right: 3px solid #8a919c !important;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418 !important;
+  border-color: #5a616d !important;
+  border-right: 3px solid #4a505b !important;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 body.mm3-dark div.mm3-dialog-mod .window-content {
   background: #1f2228;
 }
 body.mm3-dark div.mm3-dialog-mod button {
-  border-bottom: 2px solid #a3a9b3 !important;
-  border-color: #7d8590 !important;
-  border-right: 3px solid #8a919c !important;
-  color: #d6dae1;
+  border-bottom: 2px solid #121418 !important;
+  border-color: #5a616d !important;
+  border-right: 3px solid #4a505b !important;
+  color: #e3e6ea;
+  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
 
 /* Campos das fichas e janelas do sistema */
@@ -1683,4 +1852,81 @@ body.mm3-dark .mm3.sheet a {
 }
 body.mm3-dark .mm3.sheet table tr:nth-child(even) {
   background: rgba(255, 255, 255, 0.03);
+}
+
+/* Cabeçalho do personagem */
+body.mm3-dark div.personnage header.sheet-header {
+  background: linear-gradient(120deg, rgba(224, 172, 0, 0.22), rgba(218, 58, 47, 0.18) 70%), url("../assets/fond.webp") #22252b;
+  background-blend-mode: normal, soft-light;
+  border-color: #3a3f48;
+  border-bottom: 3px solid #E0AC00;
+}
+body.mm3-dark div.personnage header.sheet-header > input.identite {
+  background: linear-gradient(60deg, #E0AC00 55%, rgba(224, 172, 0, 0) 90%);
+  color: #1b1d22;
+  border-bottom: none;
+}
+body.mm3-dark div.personnage header.sheet-header > input.identite::placeholder {
+  color: #1b1d22;
+}
+body.mm3-dark div.personnage header.sheet-header > input.hero {
+  background: none;
+  color: #f4f5f7;
+  text-shadow: 3px 3px 0px #DA3A2F, 1px 1px 0px #000;
+}
+body.mm3-dark div.personnage header.sheet-header > input.hero::placeholder {
+  color: #f4f5f7;
+}
+body.mm3-dark div.personnage header.sheet-header > input[type=number] {
+  background: #15171b;
+  color: #E0AC00;
+  border: 2px solid #E0AC00;
+  border-radius: 10px;
+}
+body.mm3-dark div.personnage header.sheet-header div.block {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #c3c8d0;
+}
+body.mm3-dark div.personnage header.sheet-header div.block > span {
+  background: rgba(224, 172, 0, 0.12);
+  color: #E0AC00;
+  border: 1px solid rgba(224, 172, 0, 0.5);
+}
+body.mm3-dark div.personnage header.sheet-header div.block label input {
+  background: #15171b;
+  color: #e3e6ea;
+  border: none;
+  border-bottom: 1px solid rgba(224, 172, 0, 0.6);
+}
+
+/* Barra dos pontos de poder */
+body.mm3-dark div.personnage div.totalpp {
+  background: #15171b;
+  color: #d6dae1;
+  border-bottom: 1px solid #3a3f48;
+}
+body.mm3-dark div.personnage div.totalpp details summary::before {
+  border-color: #8a919c;
+}
+body.mm3-dark div.personnage div.totalpp details summary span.score,
+body.mm3-dark div.personnage div.totalpp details summary span.max,
+body.mm3-dark div.personnage div.totalpp details div.line span.score,
+body.mm3-dark div.personnage div.totalpp details div.line input {
+  background: #2b2f36;
+  color: #e3e6ea;
+  border: none;
+  border-bottom: 1px solid rgba(224, 172, 0, 0.6);
+}
+body.mm3-dark div.personnage div.totalpp details summary span.red {
+  color: #fe1611;
+}
+body.mm3-dark div.personnage div.totalpp details[open] summary {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* Aba ativa um pouco mais clara */
+body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
+  background-image: linear-gradient(180deg, #4a515c, #333840);
 }

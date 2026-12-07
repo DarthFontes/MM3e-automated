@@ -185,6 +185,8 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 ## 18. Tema escuro
 
 - [ ] Configurações → Configurar → MnM 3e Automated: ligar **Tema escuro nas fichas**; as fichas abertas escurecem na hora, sem recarregar.
+- [ ] Cabeçalho do personagem escuro com destaques em amarelo (identidade, campos, NP) e barra de pontos de poder escura.
+- [ ] Botões (características, defesas, perícias, Adicionar, abas, Abrir/Fechar todos) escuros com texto claro; o que não está selecionado fica cinza, mas legível; ao passar o mouse, laranja.
 - [ ] Ficha de personagem: todas as abas legíveis (textos, campos, listas, tabelas, Condições, Limites de NP). Nome no topo continua legível sobre a imagem.
 - [ ] Ficha de poder (construtor), de vantagem e de modificador; ficha de veículo e de QG.
 - [ ] Diálogos do sistema (rolagens, modificadores) e mensagens do chat do sistema.

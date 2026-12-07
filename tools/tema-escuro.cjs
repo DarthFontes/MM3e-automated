@@ -2,6 +2,8 @@
  * Gera styles/dark.css a partir de styles/mm.css: cada regra que usa uma cor da paleta
  * clara ganha uma cópia com a cor escura equivalente, só valendo com body.mm3-dark.
  * As cores de destaque (laranja, vermelho, azul, verde, violeta, amarelo) não mudam.
+ * Os botões (borda em relevo) usam uma paleta própria, e o cabeçalho do personagem
+ * tem visual escrito à mão no fim deste arquivo.
  *
  * Rodar de novo sempre que styles/mm.css mudar:  node tools/tema-escuro.cjs
  */
@@ -35,28 +37,45 @@ const MAP = {
   'rgba(255,255,240,0.8)':'rgba(30, 33, 40, 0.8)',
 };
 
-const COLOR_PROPS = /^(color|background|background-color|border|border-(top|right|bottom|left)(-color)?|border-color|outline|outline-color|box-shadow|text-shadow|fill|stroke|caret-color|column-rule)$/i;
+// Botões: gradiente escuro, texto claro, relevo discreto
+const BUTTON_MAP = {
+  '#363b44':'#e3e6ea',
+  'white':'#3d434d',
+  '#e6e6e6':'#2a2e35',
+  '#aaa':'#5a616d',
+  '#999':'#4a505b',
+  '#666':'#121418',
+  '#a8a8a8':'#8a919c',
+  'rgba(255,255,255,0.2)':'rgba(255, 255, 255, 0.08)',
+  'rgba(0,0,0,0.05)':'rgba(0, 0, 0, 0.4)',
+};
+const BUTTON_BG = 'linear-gradient(180deg, #3d434d, #2a2e35)';
+
+const COLOR_PROPS = /^(color|background|background-color|background-image|border|border-(top|right|bottom|left)(-color)?|border-color|outline|outline-color|box-shadow|text-shadow|fill|stroke|caret-color|column-rule)$/i;
 
 // Partes da interface do Foundry que o sistema também colore: ficam de fora.
 const SKIP_SELECTOR = /#interface|#ui-|#sidebar|#chat-|#navigation|#controls|#hotbar|#players|aside#|section#ui/;
 
+// Cabeçalho do personagem: visual próprio no fim (os botões Abrir/Fechar todos seguem o gerador).
+const CUSTOM_SELECTOR = /div\.personnage header\.sheet-header|div\.personnage div\.totalpp(?! div\.btnOC)/;
+
 const COLOR_RE = /rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b|(?<![-\w])(white|black)(?![-\w])/g;
 
-function mapColor(token) {
+function mapColor(token, button) {
   const key = token.toLowerCase().replace(/\s+/g, '');
 
-  return MAP[key] ?? null;
+  return (button ? BUTTON_MAP[key] : null) ?? MAP[key] ?? null;
 }
 
 // Troca as cores fora de url(...)
-function mapValue(value) {
+function mapValue(value, button) {
   let changed = false;
   const parts = value.split(/(url\([^)]*\))/i);
   const out = parts.map(part => {
     if(/^url\(/i.test(part)) return part;
 
     return part.replace(COLOR_RE, token => {
-      const mapped = mapColor(token);
+      const mapped = mapColor(token, button);
 
       if(!mapped) return token;
 
@@ -96,10 +115,27 @@ function prefix(selector) {
   return `body.mm3-dark ${selector}`;
 }
 
-function declarations(body) {
+const isButton = body => /border-style:\s*outset/i.test(body);
+
+// Variação de um botão (.selected, :hover, .active, ícone): tira um final por vez e procura a base
+function isButtonVariant(sel, buttons) {
+  let current = sel.replace(/ i$/, '');
+
+  while(true) {
+    if(buttons.has(current)) return true;
+
+    const next = current.replace(/(\.[\w-]+|:[\w-]+)$/, '');
+
+    if(next === current) return false;
+
+    current = next;
+  }
+}
+
+function declarations(body, button, base) {
   const out = [];
   // Títulos com sombra sobre a imagem do cabeçalho: mantêm o texto claro e a sombra.
-  const headline = /text-shadow/i.test(body);
+  const headline = /text-shadow/i.test(body) && !button;
 
   for(const decl of body.split(';')) {
     const i = decl.indexOf(':');
@@ -112,16 +148,19 @@ function declarations(body) {
     if(!COLOR_PROPS.test(prop)) continue;
     if(headline && /^(color|text-shadow)$/i.test(prop)) continue;
 
-    const mapped = mapValue(value);
+    const mapped = mapValue(value, button);
 
     if(mapped) out.push(`  ${prop}: ${mapped};`);
   }
 
+  // Botão sem fundo próprio (abas, Adicionar): ganha o mesmo gradiente dos outros
+  if(base && !/background/i.test(body)) out.push(`  background-image: ${BUTTON_BG};`);
+
   return out;
 }
 
-// Percorre o CSS (com @media aninhado), devolvendo as regras escuras
-function walk(css) {
+// Percorre o CSS (com @media aninhado), chamando fn(head, body) em cada regra
+function each(css, fn, wrap) {
   const out = [];
   let i = 0;
 
@@ -143,14 +182,13 @@ function walk(css) {
     const body = css.slice(open+1, j-1);
 
     if(head.startsWith('@media') || head.startsWith('@supports')) {
-      const inner = walk(body);
+      const inner = each(body, fn, wrap);
 
       if(inner.length) out.push(`${head} {\n${inner.join('\n')}\n}`);
     } else if(!head.startsWith('@')) {
-      const selectors = splitSelectors(head).filter(s => !SKIP_SELECTOR.test(s));
-      const decls = declarations(body);
+      const rule = fn(head, body);
 
-      if(selectors.length && decls.length) out.push(`${selectors.map(prefix).join(',\n')} {\n${decls.join('\n')}\n}`);
+      if(rule) out.push(rule);
     }
 
     i = j;
@@ -160,9 +198,27 @@ function walk(css) {
 }
 
 const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
-const rules = walk(css);
 
-// Campos e textos de formulário dentro das janelas do sistema
+// Primeira passada: seletores que são botões
+const buttons = new Set();
+
+each(css, (head, body) => {
+  if(isButton(body)) splitSelectors(head).forEach(s => buttons.add(s));
+});
+
+// Segunda passada: as regras escuras
+const rules = each(css, (head, body) => {
+  const selectors = splitSelectors(head).filter(s => !SKIP_SELECTOR.test(s) && !CUSTOM_SELECTOR.test(s));
+
+  if(!selectors.length) return null;
+
+  const base = isButton(body);
+  const button = base || selectors.every(s => isButtonVariant(s, buttons));
+  const decls = declarations(body, button, base);
+
+  return decls.length ? `${selectors.map(prefix).join(',\n')} {\n${decls.join('\n')}\n}` : null;
+});
+
 const extra = `
 /* Campos das fichas e janelas do sistema */
 body.mm3-dark .mm3.sheet .window-content,
@@ -192,9 +248,86 @@ body.mm3-dark .mm3.sheet a {
 body.mm3-dark .mm3.sheet table tr:nth-child(even) {
   background: rgba(255, 255, 255, 0.03);
 }
+
+/* Cabeçalho do personagem */
+body.mm3-dark div.personnage header.sheet-header {
+  background: linear-gradient(120deg, rgba(224, 172, 0, 0.22), rgba(218, 58, 47, 0.18) 70%), url("../assets/fond.webp") #22252b;
+  background-blend-mode: normal, soft-light;
+  border-color: #3a3f48;
+  border-bottom: 3px solid #E0AC00;
+}
+body.mm3-dark div.personnage header.sheet-header > input.identite {
+  background: linear-gradient(60deg, #E0AC00 55%, rgba(224, 172, 0, 0) 90%);
+  color: #1b1d22;
+  border-bottom: none;
+}
+body.mm3-dark div.personnage header.sheet-header > input.identite::placeholder {
+  color: #1b1d22;
+}
+body.mm3-dark div.personnage header.sheet-header > input.hero {
+  background: none;
+  color: #f4f5f7;
+  text-shadow: 3px 3px 0px #DA3A2F, 1px 1px 0px #000;
+}
+body.mm3-dark div.personnage header.sheet-header > input.hero::placeholder {
+  color: #f4f5f7;
+}
+body.mm3-dark div.personnage header.sheet-header > input[type=number] {
+  background: #15171b;
+  color: #E0AC00;
+  border: 2px solid #E0AC00;
+  border-radius: 10px;
+}
+body.mm3-dark div.personnage header.sheet-header div.block {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #c3c8d0;
+}
+body.mm3-dark div.personnage header.sheet-header div.block > span {
+  background: rgba(224, 172, 0, 0.12);
+  color: #E0AC00;
+  border: 1px solid rgba(224, 172, 0, 0.5);
+}
+body.mm3-dark div.personnage header.sheet-header div.block label input {
+  background: #15171b;
+  color: #e3e6ea;
+  border: none;
+  border-bottom: 1px solid rgba(224, 172, 0, 0.6);
+}
+
+/* Barra dos pontos de poder */
+body.mm3-dark div.personnage div.totalpp {
+  background: #15171b;
+  color: #d6dae1;
+  border-bottom: 1px solid #3a3f48;
+}
+body.mm3-dark div.personnage div.totalpp details summary::before {
+  border-color: #8a919c;
+}
+body.mm3-dark div.personnage div.totalpp details summary span.score,
+body.mm3-dark div.personnage div.totalpp details summary span.max,
+body.mm3-dark div.personnage div.totalpp details div.line span.score,
+body.mm3-dark div.personnage div.totalpp details div.line input {
+  background: #2b2f36;
+  color: #e3e6ea;
+  border: none;
+  border-bottom: 1px solid rgba(224, 172, 0, 0.6);
+}
+body.mm3-dark div.personnage div.totalpp details summary span.red {
+  color: #fe1611;
+}
+body.mm3-dark div.personnage div.totalpp details[open] summary {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* Aba ativa um pouco mais clara */
+body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
+  background-image: linear-gradient(180deg, #4a515c, #333840);
+}
 `;
 
 const header = '/* Gerado por tools/tema-escuro.cjs a partir de styles/mm.css. Não editar à mão. */\n';
 
 fs.writeFileSync(path.join(root, 'styles/dark.css'), header+rules.join('\n')+'\n'+extra);
-console.log(`styles/dark.css: ${rules.length} regras`);
+console.log(`styles/dark.css: ${rules.length} regras, ${buttons.size} seletores de botão`);
