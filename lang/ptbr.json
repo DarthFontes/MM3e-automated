@@ -449,6 +449,12 @@
       "NaoAfetado":"{name} não é afetado pela área de Percepção."
     },
     "CONSTRUTOR":{
+      "VejaAutomacao":"Este efeito tem escolhas na aba Automação.",
+      "AbaPoder":"Poder",
+      "AbaDescricao":"Descrição",
+      "AbaAutomacao":"Automação",
+      "ModsManuais":"Extras e falhas escritos à mão",
+      "ModsManuaisAjuda":"Para modificadores fora da lista do construtor. Arrastar um modificador da pasta Modificadores marca ele no construtor.",
       "Reserva":"Reserva: {used} de {max} PP (sobram {left}).",
       "ReservaLivre":"Configuração: {used} PP (sem limite de reserva).",
       "Vantagem":"Vantagem",

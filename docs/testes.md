@@ -1,10 +1,10 @@
-# Roteiro de testes no Foundry (versão 1.49.9)
+# Roteiro de testes no Foundry (versão 1.50.0)
 
 Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falhar (mensagem de erro do console F12 ajuda muito).
 
 ## 0. Instalação
 
-- [X] Instalar o zip `mm3e-automated-1.49.9.zip` e criar um mundo novo com o sistema.
+- [X] Instalar o zip `mm3e-automated-1.50.0.zip` e criar um mundo novo com o sistema.
 - [X] Abrir o console (F12) e conferir que não há erros vermelhos ao carregar.
 - [X] Como mestre, clicar no botão da biblioteca na aba Itens.
 - [X] Conferir as pastas Poderes, Vantagens e Modificadores e se os itens vieram com nome e descrição.
@@ -40,9 +40,13 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [ ] Supervelocidade: gera também a linha de velocidade.
 - [ ] Crescimento e Encolhimento: alteram tamanho e valores.
 
-## 5. Manobras de combate (botão Manobras)
+## 5. Manobras de combate (dentro das perícias)
 
-- [ ] Agarrar, Derrubar, Desarmar, Mirar (perto e longe), Finta Ágil.
+- [ ] Não há mais botão Manobras no topo da ficha.
+- [ ] Clicar numa perícia de Combate Corpo a Corpo (ou na característica Luta): Agarrar, Derrubar, Desarmar e Mirar (perto) aparecem como usos; o total clicado é o bônus de ataque.
+- [ ] Combate à Distância (ou Destreza): Mirar (à distância).
+- [ ] Enganação: Fintar (e Finta Ágil), Zombar e Tontear. Intimidação: Desmoralizar, Assustar e Tontear.
+- [ ] Defender-se (com Defesa Aprimorada) fica no botão Vantagens.
 - [ ] Manobras de Intimidação são bloqueadas contra alvo com Destemido.
 - [ ] Um jogador usando manobra contra um NPC: o mestre ativo aplica o status (socket).
 - [ ] Status temporários somem no momento certo.
@@ -51,7 +55,7 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 ## 6. Saúde
 
 - [ ] **Enfraquecer:** escolher a característica ou defesa; o valor cai e se recupera um ponto por turno.
-- [ ] **Cura:** botão Manobras cura o alvo marcado; remove a pior condição por grau.
+- [ ] **Cura:** botão Poderes → Curar cura o alvo marcado; remove a pior condição por grau. Passar um minuto também fica no botão Poderes.
 - [ ] **Regeneração:** remove penalidades e condições com o tempo (passar de turno e passar um minuto).
 - [ ] **Imunidade:** crítico, Vigor, Vontade, Resistência e por descritor; o alvo imune recebe a mensagem e não sofre.
 
@@ -61,8 +65,8 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [ ] Na janela do Variável, botão **Configurações**/Variável no topo também abre o menu.
 - [ ] **Novo poder no menu** abre o construtor com a linha "Reserva: X de Y PP (sobram Z)"; passar da reserva deixa a linha vermelha.
 - [ ] Criar o poder: ele nasce desligado, ligado ao Variável, e o menu do Variável reabre mostrando-o.
-- [ ] Construtor (topo da janela) de um poder do Variável: mostra a reserva sem contar o próprio poder duas vezes.
-- [ ] Ligar um poder que já existia ao Variável pela aba Modificadores da janela do poder.
+- [ ] Ficha de um poder do Variável: o construtor mostra a reserva sem contar o próprio poder duas vezes.
+- [ ] Ligar um poder que já existia ao Variável pela aba Automação da ficha do poder.
 - [ ] Montar configurações no menu e ativar uma: as outras desligam.
 - [ ] Montar na hora (temporário): some ao trocar ou desligar.
 - [ ] Passar da reserva (graduação x 5): avisa e não ativa.
@@ -111,8 +115,13 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - [ ] Escolher um efeito: nome e custo base são sugeridos; o custo total muda ao mexer na graduação e nos modificadores.
 - [ ] Criar Dano com Área marcada: o poder aparece ativado, com o ataque já com área.
 - [ ] Custo com falhas que levam o custo por graduação a 0 ou menos (ex.: 1 por graduação − Limitado): mostra "1 PP a cada N graduações" e bate com a ficha.
-- [ ] Aflição, Enfraquecer, Imunidade e Variável: depois de criar, a janela do poder abre para as escolhas finas.
-- [ ] Na janela de um poder, botão **Construtor** no topo: abre preenchido; mudar graduação, extras e efeito e salvar.
+- [ ] Aflição, Enfraquecer, Imunidade e Variável: depois de criar, a ficha do poder abre; as escolhas finas ficam na aba Automação.
+- [ ] Abrir um poder: a ficha antiga não existe mais; a aba **Poder** tem o construtor à direita (efeito, graduação, custo base, extras, falhas, área) e, à esquerda, tipo (padrão/alternativo/dinâmico), ação, alcance, duração e totais.
+- [ ] Mudar graduação, marcar um extra ou trocar o efeito: salva sozinho e o custo na ficha do personagem acompanha.
+- [ ] Trocar o efeito de um poder com o nome sugerido: o nome acompanha o efeito novo; com nome próprio, o nome fica.
+- [ ] Aba **Descrição**: descritores, descrição, detalhes e extras/falhas escritos à mão (criar, mudar custo, apagar).
+- [ ] Aba **Automação**: modelo de ataque, opções de área, aflição, enfraquecer, imunidade, Variável e variantes de efeito, como antes.
+- [ ] Não há botão Construtor no topo da ficha do poder (a vantagem continua com o dela).
 - [ ] Editar um poder com extra escrito à mão (fora do catálogo): o extra continua lá depois de salvar.
 - [ ] Efeito Personalizado: cria o poder sem automação, só com custo e modificadores.
 
@@ -133,7 +142,7 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 ## 13. Efeitos em área
 
 - [ ] No construtor, marcar o extra Área: aparecem Forma, Defesa e o tamanho (Explosão +1 = raio de 8 m; Área +2 = 15 m).
-- [ ] Na janela do poder (aba Modificadores), com Área "Sim": trocar forma e defesa; o tamanho mostrado acompanha.
+- [ ] Na ficha do poder (aba Automação), com Área "Sim": trocar forma e defesa; o tamanho mostrado acompanha.
 - [ ] Explosão à distância: ao usar, a prévia segue o mouse; clicar posiciona, os tokens dentro ficam como alvo e uma marcação aparece no mapa.
 - [ ] Botão direito ou Esc durante a prévia: cancela sem rolar nada.
 - [ ] Explosão de alcance Perto: centrada no usuário na hora, sem clique, e o usuário não é alvo.
@@ -163,5 +172,5 @@ Nada abaixo foi executado no Foundry ainda. Marque cada item e anote o que falha
 - Inconstante não gasta ponto de poder para passar sozinho.
 - Alguns custos de modificadores variam no livro (1 a 3 pontos): ajuste o número no construtor.
 - Área: o alcance máximo de uma área à distância não é conferido; o tamanho do Moldável não é desenhado. Um token conta como dentro quando o centro de alguma casa que ele ocupa está na área. A marcação no mapa fica até ser apagada (ou até o mesmo personagem usar outra área).
-- O construtor não escolhe ação, alcance e duração: vêm do efeito e se ajustam na janela do poder.
+- Ação, alcance e duração vêm do efeito e se ajustam na coluna da esquerda da ficha do poder.
 - "Automático" na tabela de cobertura significa que a mecânica principal roda sozinha; detalhes finos ainda ficam por conta da mesa.

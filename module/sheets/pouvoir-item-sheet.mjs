@@ -6,6 +6,11 @@ import {
   loadEffectsHTML,
   loadEffectsClose,
 } from "../helpers/common.mjs";
+import { builderHTML, activateBuilder } from "../helpers/construtor.mjs";
+import { modOfEntry } from "../helpers/modifiers-list.mjs";
+
+// Modificadores fora do catálogo (os do catálogo são marcados no construtor)
+const custom = mods => Object.fromEntries(Object.entries(mods ?? {}).filter(([k, m]) => !modOfEntry(m)));
 
 /**
  * @extends {ItemSheet}
@@ -36,6 +41,10 @@ export class PouvoirItemSheet extends ItemSheet {
     context.systemData = context.data.system;
     this._prepareList(context);
 
+    context.construtor = builderHTML(this.item);
+    context.customExtras = custom(this.item.system.extras);
+    context.customDefauts = custom(this.item.system.defauts);
+
     return context;
   }
 
@@ -60,6 +69,7 @@ export class PouvoirItemSheet extends ItemSheet {
     if ( !this.isEditable ) return;
 
     loadEffectsHTML(html, this.item);
+    activateBuilder(html, this.item);
 
     html.find('select.duration').change(ev => {
       const target = $(ev.currentTarget);
@@ -120,7 +130,7 @@ export class PouvoirItemSheet extends ItemSheet {
       }
     });
 
-    html.find('div.pouvoirs a.btn').click(async ev => {
+    html.find('div.modificateurs a.btn').click(async ev => {
       const target = $(ev.currentTarget);
       const mod = target.data('mod');
       const id = target.data('id');

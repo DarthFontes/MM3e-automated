@@ -119,38 +119,41 @@ function modRows(type, state) {
 
 const options = (list, selected) => Object.entries(list).map(([id, label]) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(label)}</option>`).join('');
 
-function content(state) {
+// Campos do construtor (sem atributo name: dentro da ficha do poder não entram no envio do formulário)
+function content(state, sheet=false) {
   const effects = [[CUSTOM, t('Personalizado')], ...POUVOIRS.map(e => [e.id, effectLabel(e.id)])]
     .sort((a, b) => a[0] === CUSTOM ? -1 : (b[0] === CUSTOM ? 1 : a[1].localeCompare(b[1])));
   const traits = enhancedPaths().map(p => [p, traitLabel(p)]);
+  const tag = sheet ? 'div' : 'form';
 
-  return `<form class="mm3-construtor">
-    <div class="form-group"><label>${t('Nome')}</label><input type="text" name="name" value="${esc(state.name)}" /></div>
-    <div class="form-group"><label>${t('Efeito')}</label><select name="effect">
+  return `<${tag} class="mm3-construtor">
+    ${sheet ? '' : `<div class="form-group"><label>${t('Nome')}</label><input type="text" data-field="name" value="${esc(state.name)}" /></div>`}
+    <div class="form-group"><label>${t('Efeito')}</label><select data-field="effect">
       ${effects.map(([id, label]) => `<option value="${id}" ${id === state.effect ? 'selected' : ''}>${esc(label)}</option>`).join('')}
     </select></div>
-    <div class="form-group trait" style="${state.effect === AUGMENTE ? '' : 'display:none'}"><label>${t('Traco')}</label><select name="trait">
+    <div class="form-group trait" style="${state.effect === AUGMENTE ? '' : 'display:none'}"><label>${t('Traco')}</label><select data-field="trait">
       ${traits.map(([p, label]) => `<option value="${p}" ${p === state.trait ? 'selected' : ''}>${esc(label)}</option>`).join('')}
     </select></div>
-    <div class="form-group"><label>${t('Graduacao')}</label><input type="number" name="rank" min="1" value="${state.rank}" /></div>
-    <div class="form-group"><label>${t('CustoBase')}</label><input type="number" name="base" value="${state.base}" /></div>
+    <div class="form-group"><label>${t('Graduacao')}</label><input type="number" data-field="rank" min="1" value="${state.rank}" /></div>
+    <div class="form-group"><label>${t('CustoBase')}</label><input type="number" data-field="base" value="${state.base}" /></div>
     <p style="font-size:0.85em">${t('Ajuda')}</p>
     <h3>${t('Extras')}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:230px;overflow:auto">${modRows('extra', state)}</div>
     <div class="area-opts" style="${'area' in state.mods ? '' : 'display:none'}">
-      <div class="form-group"><label>${esc(game.i18n.localize('MM3.AREA.Forma'))}</label><select name="forma">${options(listFormas(), state.forma ?? 'explosao')}</select></div>
-      <div class="form-group"><label>${esc(game.i18n.localize('MM3.AREA.Defesa'))}</label><select name="defesa">${options(listAreaDefesas(), state.defesa ?? 'esquive')}</select></div>
+      <div class="form-group"><label>${esc(game.i18n.localize('MM3.AREA.Forma'))}</label><select data-field="forma">${options(listFormas(), state.forma ?? 'explosao')}</select></div>
+      <div class="form-group"><label>${esc(game.i18n.localize('MM3.AREA.Defesa'))}</label><select data-field="defesa">${options(listAreaDefesas(), state.defesa ?? 'esquive')}</select></div>
       <p class="area-size" style="font-size:0.85em"></p>
     </div>
     <h3>${t('Falhas')}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:180px;overflow:auto">${modRows('defaut', state)}</div>
     <p class="cost" style="font-weight:bold;margin-top:8px"></p>
     <p class="reserve" style="font-weight:bold"></p>
-  </form>`;
+  </${tag}>`;
 }
 
 function readState(html) {
-  const form = html.find('form.mm3-construtor');
+  const form = html.find('.mm3-construtor').first();
+  const field = key => form.find(`[data-field="${key}"]`);
   const mods = {};
 
   form.find('input[data-mod]:checked').each((i, el) => {
@@ -160,14 +163,14 @@ function readState(html) {
   });
 
   return {
-    name:String(form.find('[name="name"]').val() ?? '').trim(),
-    effect:form.find('[name="effect"]').val(),
-    trait:form.find('[name="trait"]').val(),
-    rank:Math.max(1, Number(form.find('[name="rank"]').val()) || 1),
-    base:Number(form.find('[name="base"]').val()) || 0,
+    name:String(field('name').val() ?? '').trim(),
+    effect:field('effect').val(),
+    trait:field('trait').val(),
+    rank:Math.max(1, Number(field('rank').val()) || 1),
+    base:Number(field('base').val()) || 0,
     mods:mods,
-    forma:form.find('[name="forma"]').val() || 'explosao',
-    defesa:form.find('[name="defesa"]').val() || 'esquive',
+    forma:field('forma').val() || 'explosao',
+    defesa:field('defesa').val() || 'esquive',
   };
 }
 
@@ -176,10 +179,10 @@ function refresh(html, reserve=null) {
   const cost = costOf(state.base, state.rank, state.mods);
   const fixed = cost.fixed ? ` ${cost.fixed > 0 ? '+' : ''}${cost.fixed}` : '';
 
-  html.find('.trait').toggle(state.effect === AUGMENTE);
-  html.find('.area-opts').toggle('area' in state.mods);
-  html.find('p.area-size').text(`${game.i18n.localize('MM3.AREA.Tamanho')}: ${areaText(state.forma, state.mods.area || 1)}`);
-  html.find('p.cost').text(t('Custo', {label:cost.label, fixed:fixed, total:cost.total}));
+  html.find('.mm3-construtor .trait').toggle(state.effect === AUGMENTE);
+  html.find('.mm3-construtor .area-opts').toggle('area' in state.mods);
+  html.find('.mm3-construtor p.area-size').text(`${game.i18n.localize('MM3.AREA.Tamanho')}: ${areaText(state.forma, state.mods.area || 1)}`);
+  html.find('.mm3-construtor p.cost').text(t('Custo', {label:cost.label, fixed:fixed, total:cost.total}));
 
   // Poder de um Variável: quanto da reserva a configuração usa com este poder
   if(!reserve) return;
@@ -187,7 +190,69 @@ function refresh(html, reserve=null) {
   const used = reserve.used+cost.total;
   const text = reserve.max === Infinity ? t('ReservaLivre', {used:used}) : t('Reserva', {used:used, max:reserve.max, left:reserve.max-used});
 
-  html.find('p.reserve').text(text).css('color', used > reserve.max ? '#a00' : '');
+  html.find('.mm3-construtor p.reserve').text(text).css('color', used > reserve.max ? '#a00' : '');
+}
+
+/**
+ * Liga os campos do construtor: custo na hora, sugestão de custo base ao trocar o
+ * efeito ou o traço, e onChange(campo) a cada mudança.
+ */
+function bindBuilder(html, reserve, onChange=null) {
+  const box = html.find('.mm3-construtor').first();
+
+  box.find('input, select').on('change', ev => {
+    ev.stopPropagation();
+
+    const field = ev.currentTarget.dataset.field;
+
+    if(field === 'effect') {
+      const entry = entryById(ev.currentTarget.value);
+
+      if(entry) box.find('[data-field="base"]').val(entry.id === AUGMENTE ? traitCost(box.find('[data-field="trait"]').val() ?? '') : entry.cout);
+    }
+
+    if(field === 'trait') box.find('[data-field="base"]').val(traitCost(ev.currentTarget.value));
+
+    refresh(html, reserve);
+    onChange?.(field, ev.currentTarget.value);
+  });
+
+  box.find('input').on('input', () => refresh(html, reserve));
+
+  refresh(html, reserve);
+}
+
+/* ---------- Dentro da ficha do poder ---------- */
+
+export function builderHTML(item) {
+  return content(stateOf(item), true);
+}
+
+// Cada mudança é salva no poder (as mudanças seguidas são juntadas).
+export function activateBuilder(html, item) {
+  let timer = null;
+  let renamed = null;
+
+  bindBuilder(html, reserveFor(item), (field, value) => {
+    // Nome ainda é o sugerido pelo efeito anterior: acompanha o efeito novo.
+    if(field === 'effect') {
+      const before = stateOf(item).effect;
+      const suggested = [effectLabel(before), t('NovoPoder')];
+
+      if(suggested.includes(item.name) && entryById(value)) renamed = effectLabel(value);
+    }
+
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const state = readState(html);
+
+      if(state.effect === AUGMENTE && !state.trait) return ui.notifications.warn(t('SemTraco'));
+      if(renamed) state.name = renamed;
+
+      renamed = null;
+      await editPower(item, state, stateOf(item), {inSheet:true});
+    }, 400);
+  });
 }
 
 function modEntries(mods, startKey) {
@@ -262,13 +327,13 @@ async function createPower(actor, state, options={}) {
   return item;
 }
 
-async function editPower(item, state, previous) {
+async function editPower(item, state, previous, opts={}) {
   const entry = entryById(state.effect);
   const changed = state.effect !== previous.effect;
   const update = {name:state.name || item.name, 'system.cout.rang':state.rank, 'system.cout.parrang':state.base};
 
   // A janela do poder aberta reenviaria os campos dos modificadores apagados ao fechar.
-  const reopen = item.sheet?.rendered;
+  const reopen = !opts.inSheet && item.sheet?.rendered;
 
   if(reopen) await item.sheet.close({submit:false});
 
@@ -323,7 +388,8 @@ async function editPower(item, state, previous) {
   await syncAttaque(item);
   await syncDeplacement(item);
 
-  if(reopen || (changed && needsSetup(entry))) item.sheet.render(true);
+  if(!opts.inSheet && (reopen || (changed && needsSetup(entry)))) item.sheet.render(true);
+  if(opts.inSheet && changed && needsSetup(entry)) ui.notifications.info(t('VejaAutomacao'));
 }
 
 /**
@@ -361,29 +427,17 @@ export function openConstrutor(actor, item=null, options={}) {
     },
     default:'ok',
     render:html => {
-      html.find('input, select').on('change input', () => refresh(html, reserve));
+      bindBuilder(html, reserve, (field, value) => {
+        if(field !== 'effect') return;
 
-      // Ao trocar o efeito, sugere o custo do livro e o nome.
-      html.find('[name="effect"]').on('change', ev => {
-        const id = ev.currentTarget.value;
-        const entry = entryById(id);
-        const name = html.find('[name="name"]');
+        const entry = entryById(value);
+        const name = html.find('[data-field="name"]');
 
-        if(entry) html.find('[name="base"]').val(id === AUGMENTE ? traitCost(html.find('[name="trait"]').val() ?? '') : entry.cout);
         if(!name.val() || name.val() === autoName) {
-          autoName = entry ? effectLabel(id) : '';
+          autoName = entry ? effectLabel(value) : '';
           name.val(autoName);
         }
-
-        refresh(html, reserve);
       });
-
-      html.find('[name="trait"]').on('change', ev => {
-        html.find('[name="base"]').val(traitCost(ev.currentTarget.value));
-        refresh(html, reserve);
-      });
-
-      refresh(html, reserve);
     },
   }, {width:620});
 
@@ -525,14 +579,12 @@ export function openVantagem(actor, item=null) {
 }
 
 export function registerConstrutor() {
-  // A edição fica no topo da janela do poder ou da vantagem; a criação, nos botões de adicionar da ficha.
+  // O poder se edita na própria ficha (construtor embutido); a vantagem, pelo botão no topo da janela.
   Hooks.on('getItemSheetHeaderButtons', (sheet, buttons) => {
     const item = sheet.item;
 
-    if(!['pouvoir', 'talent'].includes(item?.type) || !item.isOwner) return;
+    if(item?.type !== 'talent' || !item.isOwner) return;
 
-    const open = item.type === 'pouvoir' ? () => openConstrutor(item.actor, item) : () => openVantagem(item.actor, item);
-
-    buttons.unshift({class:'mm3-construtor', icon:'fas fa-hammer', label:t('BotaoEditar'), onclick:open});
+    buttons.unshift({class:'mm3-construtor', icon:'fas fa-hammer', label:t('BotaoEditar'), onclick:() => openVantagem(item.actor, item)});
   });
 }

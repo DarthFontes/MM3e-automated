@@ -449,6 +449,12 @@
       "NaoAfetado":"{name} is not affected by the Perception area."
     },
     "CONSTRUTOR":{
+      "VejaAutomacao":"This effect has choices in the Automation tab.",
+      "AbaPoder":"Power",
+      "AbaDescricao":"Description",
+      "AbaAutomacao":"Automation",
+      "ModsManuais":"Hand-written extras and flaws",
+      "ModsManuaisAjuda":"For modifiers outside the builder's list. Dragging a modifier from the Modifiers folder ticks it in the builder.",
       "Reserva":"Reserve: {used} of {max} PP ({left} left).",
       "ReservaLivre":"Configuration: {used} PP (no reserve limit).",
       "Vantagem":"Advantage",

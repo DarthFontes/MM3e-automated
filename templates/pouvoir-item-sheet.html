@@ -14,8 +14,9 @@
     <section class="sheet-body">
         {{!-- Sheet Tab Navigation --}}
         <nav class="sheet-tabs tabs" data-group="primary">
-            <a class="item" data-tab="pouvoirs">{{localize "TYPES.Item.pouvoir"}}</a>
-            <a class="item" data-tab="effects">{{localize "MM3.TABS.Modificateurs"}}</a>
+            <a class="item" data-tab="pouvoirs">{{localize "MM3.CONSTRUTOR.AbaPoder"}}</a>
+            <a class="item" data-tab="descricao">{{localize "MM3.CONSTRUTOR.AbaDescricao"}}</a>
+            <a class="item" data-tab="effects">{{localize "MM3.CONSTRUTOR.AbaAutomacao"}}</a>
             <a class="item" data-tab="options">{{localize "MM3.TABS.Options"}}</a>
         </nav>
 
@@ -57,21 +58,10 @@
                         <span class="header">{{localize "MM3.Cout"}}</span>
 
                         <span class="label">{{localize "MM3.Rang"}}</span>
-                        <input type="number" name="system.cout.rang" value="{{systemData.cout.rang}}" />
+                        <span class="score">{{systemData.cout.rang}}</span>
 
-                        <details {{#unless systemData.cout.details}}open{{/unless}}>
-                            <div>
-                                <span class="label">{{localize "MM3.Base"}}</span>
-                                <input type="number" name="system.cout.parrang" value="{{systemData.cout.parrang}}" />
-
-                                <span class="label">+ {{localize "MM3.MOD.Label-short"}}</span>
-                                <span class="score">{{systemData.cout.modrang}}</span>
-                            </div>
-                            <summary data-value="{{systemData.cout.details}}">
-                                <span class="label">{{localize "MM3.PPParrang"}}</span>
-                                <span class="score">{{systemData.cout.parrangtotal}}</span>
-                            </summary>
-                        </details>
+                        <span class="label">{{localize "MM3.PPParrang"}}</span>
+                        <span class="score">{{systemData.cout.parrangtotal}}</span>
 
                         <span class="label">{{localize "MM3.Divers"}}</span>
                         <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" />
@@ -123,7 +113,15 @@
                         {{/if}}
                     </div>
                 </div>
-                <div class="infos">
+                <div class="construtor">
+                    {{{construtor}}}
+                </div>
+            </div>
+        </div>
+
+        <div class="tab descricao" data-group="primary" data-tab="descricao">
+            <div class="inner">
+                <div class="infos" style="grid-column:1 / -1">
                     <div class="descripteurs">
                         <span>{{localize "MM3.POUVOIR.Descripteurs"}}</span>
                         <div>
@@ -148,13 +146,16 @@
                         {{editor systemData.effets target="system.effets" button=true owner=owner editable=editable}}
                     </div>
                 </div>
+                <div class="manuais" style="grid-column:1 / -1">
+                    <h3>{{localize "MM3.CONSTRUTOR.ModsManuais"}}</h3>
+                    <p class="notes">{{localize "MM3.CONSTRUTOR.ModsManuaisAjuda"}}</p>
                 <div class="modificateurs">
                     <div class="extras">
                         <span class="header">
                             {{localize "MM3.Extras"}}
                             <i class="fa-solid fa-plus create" data-mod="extras"></i>
                         </span>
-                        {{#each systemData.extras as | key ext |}}
+                        {{#each customExtras as | key ext |}}
                             <details {{#if key.details}}open{{/if}} class="reorder" data-type="extras" data-id="{{ext}}">
                                 <summary>
                                     <div class="before" data-mod="extras" data-id="{{ext}}" data-value="{{key.details}}"></div>
@@ -195,7 +196,7 @@
                             <i class="fa-solid fa-plus create" data-mod="defauts"></i>
                         </span>
 
-                        {{#each systemData.defauts as | key ext |}}
+                        {{#each customDefauts as | key ext |}}
                             <details {{#if key.details}}open{{/if}} class="reorder" data-type="defauts" data-id="{{ext}}">
                                 <summary>
                                     <div class="before" data-mod="defauts" data-id="{{ext}}" data-value="{{key.details}}"></div>
@@ -230,6 +231,7 @@
                             </details>
                         {{/each}}
                     </div>
+                </div>
                 </div>
             </div>
         </div>

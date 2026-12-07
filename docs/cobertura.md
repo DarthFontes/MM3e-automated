@@ -1,4 +1,4 @@
-| Regeneração | ✅ Automático | Por turno em combate; fora dele, Manobras → Passar um minuto || Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo || Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não || Cura | ✅ Automático | Botão Manobras; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |# Cobertura da automação
+| Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto || Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo || Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não || Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |# Cobertura da automação
 
 Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testado dentro do Foundry ainda.**
 
@@ -18,7 +18,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 |---|---|---|
 | Absorção de Energia | 🟡 Parcial | Ao ser atingido, ganhe temporariamente uma característica (Usar). Perde 1 por turno. |
 | Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
-| Alongamento | 🟡 Parcial | Estica o corpo; +1 por graduação para agarrar (somado em Manobras). |
+| Alongamento | 🟡 Parcial | Estica o corpo; +1 por graduação para agarrar (somado em Agarrar). |
 | Ambiente | 📝 Só lembrete | Altera o ambiente em um raio. |
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
 | Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
@@ -52,7 +52,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
 | Leitura Mental | ✅ Automático | Teste oposto por Vontade contra o alvo marcado. |
 | Magia | ✅ Automático | Rajada mágica à distância. |
-| Membros Extras | 🟡 Parcial | Membros adicionais; até +5 para agarrar (somado em Manobras). |
+| Membros Extras | 🟡 Parcial | Membros adicionais; até +5 para agarrar (somado em Agarrar). |
 | Metamorfo | 🟡 Parcial | Assume formas com características: use o botão Variável. |
 | Morfar | 🟡 Parcial | +20 para se disfarçar (aparece em Enganação). |
 | Mover Objeto | 🟡 Parcial | Move objetos com Força igual à graduação. |
@@ -87,7 +87,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ação em Movimento | 📝 Só lembrete | Mova-se antes e depois da ação padrão. |
 | Agarrar Aprimorado | 🟡 Parcial | Sem vulnerabilidade ao agarrar; a penalidade para escapar é manual |
 | Agarrar Preciso | ✅ Automático | Destreza no agarrar |
-| Agarrar Rápido | 📝 Só lembrete | Depois de um golpe desarmado, use Manobras → Agarrar como ação livre. |
+| Agarrar Rápido | 📝 Só lembrete | Depois de um golpe desarmado, use Agarrar (perícia de Combate Corpo a Corpo) como ação livre. |
 | Ambiente Favorito | 🟡 Parcial | +2 de circunstância no ambiente escolhido (marque na rolagem de perícia; em ataque ou defesa, some à mão). |
 | Arma Improvisada | 📝 Só lembrete | Use Combate Corpo-a-Corpo: Desarmado com armas improvisadas; graduações extras dão +1 de dano. |
 | Armação | 📝 Só lembrete | Transfira o benefício de uma perícia de interação para um aliado por graduação. |
@@ -100,7 +100,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ataque Poderoso | ✅ Automático | Amplia o limite da manobra para 5 |
 | Ataque Preciso | 📝 Só lembrete | Ignore penalidades de cobertura ou camuflagem (uma opção por graduação). |
 | Crítico Aprimorado | ✅ Automático | Escolher o ataque na vantagem |
-| Defesa Aprimorada | ✅ Automático | Botão Manobras → Defender-se |
+| Defesa Aprimorada | ✅ Automático | Botão Vantagens → Defender-se |
 | Derrubar Aprimorado | ✅ Automático | Sem penalidade para derrubar e você escolhe a perícia do alvo. |
 | Desarmar Aprimorado | ✅ Automático | Sem penalidade para desarmar. |
 | Esquiva Fabulosa | 📝 Só lembrete | Você não fica vulnerável quando surpreendido. |
@@ -110,7 +110,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Iniciativa Aprimorada | ✅ Automático | +4 por graduação |
 | Luta no Chão | 📝 Só lembrete | Sem penalidade por lutar caído. |
 | Maestria em Arremesso | 📝 Só lembrete | +1 de dano por graduação com armas arremessadas. |
-| Mira Aprimorada | ✅ Automático | Dobra o bônus de mirar (Manobras → Mirar). |
+| Mira Aprimorada | ✅ Automático | Dobra o bônus de mirar (Mirar, nas perícias de combate). |
 | Prender Arma | 📝 Só lembrete | Ao se defender com sucesso, tente desarmar como reação. |
 | Quebrar Aprimorado | 📝 Só lembrete | Sem penalidade para atingir objetos segurados. |
 | Quebrar Arma | 📝 Só lembrete | Ao se defender com sucesso, ataque a arma como reação. |
@@ -123,7 +123,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Nome | Situação | Observação |
 |---|---|---|
 | Artífice | 📝 Só lembrete | Crie dispositivos mágicos temporários com Especialidade: Magia. |
-| Assustar | ✅ Automático | Botão Manobras |
+| Assustar | ✅ Automático | Perícia Intimidação → Assustar |
 | Atraente | 🟡 Parcial | +2 (+5) em Enganação e Persuasão (marque na rolagem). |
 | Bem Informado | ✅ Automático | Teste para já saber sobre o alvo (uso em Investigação ou Persuasão). |
 | Bem Relacionado | ✅ Automático | Peça favores (uso em Persuasão). |
@@ -133,15 +133,15 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Fascinar | ✅ Automático | Prenda a atenção com a perícia escolhida (uso na perícia). |
 | Faz-Tudo | ✅ Automático | Use qualquer perícia sem treinamento. |
 | Ferramentas Aprimoradas | ✅ Automático | Ignora a penalidade por falta de ferramentas. |
-| Finta Ágil | ✅ Automático | Finte com Acrobacia, se for melhor (Manobras → Fintar). |
+| Finta Ágil | ✅ Automático | Finte com Acrobacia, se for melhor (Enganação → Fintar). |
 | Idiomas | 🟡 Parcial | Idiomas adicionais, dobrando por graduação. |
 | Inimigo Favorito | 🟡 Parcial | +2 em Enganação, Intimidação, Intuição e Percepção contra ele (marque na rolagem). |
 | Inventor | 📝 Só lembrete | Crie invenções com Tecnologia. |
 | Maestria em Perícia | ✅ Automático | Teste de rotina (10) com a perícia escolhida, mesmo sob pressão. |
 | Rastrear | ✅ Automático | Siga rastros (uso em Percepção). |
 | Ritualista | 📝 Só lembrete | Realize rituais com Especialidade: Magia. |
-| Tontear | ✅ Automático | Botão Manobras |
-| Zombar | ✅ Automático | Botão Manobras |
+| Tontear | ✅ Automático | Enganação ou Intimidação → Tontear |
+| Zombar | ✅ Automático | Enganação → Zombar |
 
 ### Sorte
 
@@ -198,4 +198,4 @@ O ataque contra vários alvos conta como um só uso (janela de 5 segundos).
 
 ## Construtor de poderes
 
-Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os construtores (e o botão **Construtor** no topo da janela de um poder ou vantagem edita). O de poderes monta o poder numa janela só: efeito, graduação, traço da Característica Aumentada e extras e falhas, com o custo calculado na hora. A Característica Aumentada é somada direto pela ficha, enquanto o poder estiver ativado.
+Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os construtores (um poder se edita na própria ficha, que agora é o construtor; a vantagem, pelo botão **Construtor** no topo da janela dela). O de poderes monta o poder numa janela só: efeito, graduação, traço da Característica Aumentada e extras e falhas, com o custo calculado na hora. A Característica Aumentada é somada direto pela ficha, enquanto o poder estiver ativado.
