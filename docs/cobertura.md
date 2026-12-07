@@ -238,3 +238,9 @@ A aba **Condições** da ficha mostra as condições ativas com ícone e regra, 
 | Fortitude + Vontade ≤ 2 × NP | ✅ Automático | Pelo valor permanente das defesas. |
 | Aviso ao editar | ✅ Automático | Só em fichas de jogadores (o livro libera os personagens do mestre). |
 | Disparidade acima de 50% entre características | 📝 Mesa | Fica a critério do mestre. |
+
+## Aparência
+
+| Item | Situação | Observação |
+|---|---|---|
+| Tema escuro | ✅ Automático | Preferência de cada usuário nas configurações. As cores vêm de `styles/dark.css`, gerado a partir de `styles/mm.css` por `node tools/tema-escuro.cjs` (rodar de novo quando mm.css mudar). |

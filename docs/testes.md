@@ -182,7 +182,16 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Ficha de jogador: subir algo acima do limite mostra um aviso; ficha só do mestre não avisa.
 - [ ] NP 0 ou vazio: a aba pede para definir o NP.
 
-## 18. Geral
+## 18. Tema escuro
+
+- [ ] Configurações → Configurar → MnM 3e Automated: ligar **Tema escuro nas fichas**; as fichas abertas escurecem na hora, sem recarregar.
+- [ ] Ficha de personagem: todas as abas legíveis (textos, campos, listas, tabelas, Condições, Limites de NP). Nome no topo continua legível sobre a imagem.
+- [ ] Ficha de poder (construtor), de vantagem e de modificador; ficha de veículo e de QG.
+- [ ] Diálogos do sistema (rolagens, modificadores) e mensagens do chat do sistema.
+- [ ] Cores de destaque (vermelho, laranja, verde) continuam visíveis.
+- [ ] Desligar a opção volta tudo ao tema claro. Outro jogador não é afetado.
+
+## 19. Geral
 
 - [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.

@@ -1,0 +1,1686 @@
+/* Gerado por tools/tema-escuro.cjs a partir de styles/mm.css. Não editar à mão. */
+body.mm3-dark div.personnage header.sheet-header > input[type=number] {
+  border: 2px solid #d6dae1;
+}
+body.mm3-dark div.personnage header.sheet-header > input.identite {
+  background: linear-gradient(60deg, #d6dae1 60%, rgba(0, 0, 0, 0) 90%);
+  color: #1f2228;
+  border-bottom: 1px solid #d0d4da;
+}
+body.mm3-dark div.personnage header.sheet-header > input.identite::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage header.sheet-header > input.hero::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage header.sheet-header div.block {
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage header.sheet-header div.block > span {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage header.sheet-header div.block label input {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage div.totalpp {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark div.personnage div.totalpp details span.score,
+body.mm3-dark div.personnage div.totalpp details span.max {
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage div.totalpp details summary::before {
+  border: 1px solid #2b2f36;
+}
+body.mm3-dark div.personnage div.totalpp details summary span.score,
+body.mm3-dark div.personnage div.totalpp details summary span.max {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage div.totalpp details div.line span.score {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage div.totalpp details div.line input {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage div.totalpp details[open] summary {
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.personnage div.totalpp div.btnOC a {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.block,
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.block div.editor,
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications input {
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications div.header:first-of-type {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications div.editor:last-of-type {
+  border-bottom-color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div span.deploy i::before {
+  border: 1px solid #c3c8d0;
+  color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.noAtk {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque a.noAtk.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque > div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque > a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque div.reorderDrop a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque div.reorderDrop div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.attaque div.reorderDrop > span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie a.str {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie a.str.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie > span.separator {
+  border-top: 1px solid #c3c8d0;
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.speed a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner a.resetStrategie {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner a.resetStrategie.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.carac span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp select {
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.subcomp span.score,
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.list span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.subcomp a.add,
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.list a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.subcomp select,
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.comp div.list select {
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.etats {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.etats textarea:last-of-type {
+  border-bottom-color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.points {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.points div:last-of-type {
+  border-left: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.caracteristiques div.inner div.defense > span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.submenu a.filtre {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.submenu a.filtre.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.item-create {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.item-create.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.btnHeader {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs a.btnHeader.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs header.grpSep span.deploy i::before {
+  border: 2px solid #c3c8d0;
+  color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwr {
+  border: 1px solid #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwrAlt {
+  border: 1px solid #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwrheader i {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwreffects {
+  background: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr span.header {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr header span.deploy i::before {
+  border: 2px solid #1f2228;
+  color: #1f2228;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr a.btnHeader {
+  border-top: 2px solid #7d8590;
+  border-left: 2px solid #7d8590;
+  border-right: 2px solid #8a919c;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr select.variantepwr {
+  border-top: 2px solid #7d8590;
+  border-left: 2px solid #7d8590;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.data {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.data.black {
+  background: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.data.black span {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.data a {
+  border: 1px solid #7d8590;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.dataSpecial.black {
+  background: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.dataSpecial.black span {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.dataSpecial.black input {
+  color: #1f2228;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.dataSpecial a {
+  border: 1px solid #7d8590;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div select.link {
+  color: #1f2228;
+  background: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div select.link option {
+  background: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.details {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.mod span.text {
+  color: #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.mod span.text i div.infoExt {
+  border: 1px solid #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.mod.borderLeft {
+  border-left: 1px solid #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.mod.borderRight {
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.descripteurs {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents a.item-create {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents a.item-create.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents span.deploy i::before {
+  border: 1px solid #c3c8d0;
+  color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header a.sendInfos {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header a.sendInfos.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header span.cout {
+  border: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent header span.header {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lTalents div.talent:not(:first-of-type) {
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements a.item-create {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements a.item-create.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements span.deploy i::before {
+  border: 1px solid #c3c8d0;
+  color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent a.sendInfos {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent a.sendInfos.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent header span.cout {
+  border: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent header span.header {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent:not(:first-of-type) {
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.importations div.encart {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.personnage section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.modificateur section.window-content form input.mainName::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.modificateur section.sheet-body div.tab > div.inner {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.details a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.modificateur section.sheet-body div.details a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.modificateur section.sheet-body div.details label.type,
+body.mm3-dark div.modificateur section.sheet-body div.details div.type {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.details label.type select,
+body.mm3-dark div.modificateur section.sheet-body div.details div.type select {
+  color: #d6dae1;
+}
+body.mm3-dark div.modificateur section.sheet-body div.details label.cout,
+body.mm3-dark div.modificateur section.sheet-body div.details div.cout {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.description {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.modificateur section.sheet-body div.description div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.pouvoir section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.pouvoir section.header input::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir section.header select {
+  border-left: 2px solid #d6dae1;
+}
+body.mm3-dark div.pouvoir section.header select::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir input.systemEffect {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir input.systemEffect::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.tab > div.inner {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.special {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.special a.special {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.pouvoir section.sheet-body div.special a.special.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.data {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.data select {
+  color: #d6dae1;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.cout {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.cout span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.cout details summary::before {
+  border: 1px solid #d6dae1;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.descripteurs {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.descripteurs input {
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.descripteurs a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.description {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.description div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details summary > input::placeholder,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details summary > input::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details summary i,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details summary i {
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details summary div.before::before,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details summary div.before::before {
+  border: 2px solid #1f2228;
+  color: #1f2228;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extDetails a.btn,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extDetails a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extDetails a.btn.unselected,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extDetails a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.extras > details section div.extdescription div.editor,
+body.mm3-dark div.pouvoir section.sheet-body div.modificateurs div.defauts > details section div.extdescription div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.talent section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.talent section.window-content form input.mainName::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.talent section.sheet-body div.tab > div.inner {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.talent section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.talent section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.talent section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.talent section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.details a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.talent section.sheet-body div.details a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.talent section.sheet-body div.details div.cout {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.description {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.talent section.sheet-body div.description div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.equipement section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.equipement section.window-content form input.mainName::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.equipement section.sheet-body div.tab > div.inner {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.equipement section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.details div.cout {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.description {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.equipement section.sheet-body div.description div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule header.sheet-header > input::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule div.totalpp {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule div.totalpp details span.score,
+body.mm3-dark div.vehicule div.totalpp details span.max {
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule div.totalpp details summary::before {
+  border: 1px solid #2b2f36;
+}
+body.mm3-dark div.vehicule div.totalpp details summary span.score,
+body.mm3-dark div.vehicule div.totalpp details summary span.max {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.vehicule div.totalpp details div.line span.score {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.vehicule div.totalpp details div.line input {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.vehicule div.totalpp details[open] summary {
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.vehicule div.totalpp div.btnOC a {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque a.noAtk {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque a.noAtk.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque > div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque > a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque div.reorderDrop a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque div.reorderDrop div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.attaque div.reorderDrop > span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.strategie a.str {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.strategie a.str.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.strategie > span.separator {
+  border-top: 1px solid #c3c8d0;
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.speed {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.speed a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div div.speed a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.speed span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div div.speed a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div a.resetStrategie {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div a.resetStrategie.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.informations {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.informations div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.informations div.block div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.details div.inner,
+body.mm3-dark div.vehicule section.sheet-body div.pouvoirs div.inner {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.carac {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.carac a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div.carac a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.carac span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.vehicule section.sheet-body div.taille {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.taille select {
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.vitesse {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.particularite {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.particularite div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir a.item-create {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir a.item-create.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir header.grpSep span.deploy i::before {
+  border: 2px solid #c3c8d0;
+  color: #c3c8d0;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.grpPwr {
+  border: 1px solid #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.grpPwrAlt {
+  border: 1px solid #5f6672;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.pwr div.pwrheader i {
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.pwr span.header {
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.pwr header span.deploy i::before {
+  border: 2px solid #1f2228;
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.data {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.data.black {
+  background: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.data.black span {
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.data a {
+  border: 1px solid #7d8590;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial.black {
+  background: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial.black span {
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial.black input {
+  color: #1f2228;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.dataSpecial a {
+  border: 1px solid #7d8590;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div select.link {
+  color: #1f2228;
+  background: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div select.link option {
+  background: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.details {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.mod span.text {
+  color: #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.mod span.text i div.infoExt {
+  border: 1px solid #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.mod.borderLeft {
+  border-left: 1px solid #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.mod.borderRight {
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.vehicule section.sheet-body div.listpouvoir div.descripteurs {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.qg section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.qg header.sheet-header > input::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.qg div.totalpp {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark div.qg div.totalpp details span.score,
+body.mm3-dark div.qg div.totalpp details span.max {
+  color: #d6dae1;
+}
+body.mm3-dark div.qg div.totalpp details summary::before {
+  border: 1px solid #2b2f36;
+}
+body.mm3-dark div.qg div.totalpp details summary span.score,
+body.mm3-dark div.qg div.totalpp details summary span.max {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.qg div.totalpp details div.line span.score {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.qg div.totalpp details div.line input {
+  border-bottom: 1px solid #d0d4da;
+  background: rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.qg div.totalpp details[open] summary {
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
+}
+body.mm3-dark div.qg div.totalpp div.btnOC a {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body nav.tabs a {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div.options {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.options div.limite span.title {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.options div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.options div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.qg section.sheet-body div.options div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.options div.caracteristique a.btnAbs {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div.options div.caracteristique a.btnAbs.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div.options div.caracteristique span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.options div.accessibility > span {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque a.roll {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque a.roll.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque a.noAtk {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque a.noAtk.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque > div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque > a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque div.reorderDrop a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque div.reorderDrop div.line span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.qg section.sheet-body div div.attaque div.reorderDrop > span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.qg section.sheet-body div div.strategie {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div div.strategie a.str {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div div.strategie a.str.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div div.strategie > span.separator {
+  border-top: 1px solid #c3c8d0;
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div div.strategie input[disabled] {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.qg section.sheet-body div div.speed {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div div.speed a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div div.speed a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div div.speed span.score {
+  border: 1px solid #9a988f;
+}
+body.mm3-dark div.qg section.sheet-body div div.speed a.add {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div a.resetStrategie {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div a.resetStrategie.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div.informations {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.informations div.block {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.informations div.block div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.details div.inner,
+body.mm3-dark div.qg section.sheet-body div.pouvoirs div.inner {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.taille {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.taille select {
+  color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.robustesse {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.particularite {
+  border: 2px solid #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.particularite div.editor {
+  border-top-color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs a.item-create {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs a.item-create.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs header.grpSep span.deploy i::before {
+  border: 2px solid #c3c8d0;
+  color: #c3c8d0;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.grpPwr {
+  border: 1px solid #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.grpPwrAlt {
+  border: 1px solid #5f6672;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.pwr div.pwrheader i {
+  color: #1f2228;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.pwr span.header {
+  color: #1f2228;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.pwr header span.deploy i::before {
+  border: 2px solid #1f2228;
+  color: #1f2228;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.data {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.data.black {
+  background: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.data.black span {
+  color: #1f2228;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.data a {
+  border: 1px solid #7d8590;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial.black {
+  background: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial.black span {
+  color: #1f2228;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial.black input {
+  color: #1f2228;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.dataSpecial a {
+  border: 1px solid #7d8590;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div select.link {
+  color: #1f2228;
+  background: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div select.link option {
+  background: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.details {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.mod span.text {
+  color: #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.mod span.text i div.infoExt {
+  border: 1px solid #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.mod.borderLeft {
+  border-left: 1px solid #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.mod.borderRight {
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark div.qg section.sheet-body div.listpouvoirs div.descripteurs {
+  border-left: 1px solid #d6dae1;
+  border-right: 1px solid #d6dae1;
+}
+body.mm3-dark section.sheet-bottom {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark .mm3-roll {
+  background: #1f2228;
+}
+body.mm3-dark .mm3-roll h4.formula {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark .mm3-roll h4.tgtName {
+  border-bottom: 1px solid #5f6672;
+}
+body.mm3-dark .mm3-roll h4.result {
+  color: #d6dae1;
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-roll h4.attack {
+  color: #d6dae1;
+  border-top: 1px solid #c3c8d0;
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-roll h4.critique {
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-roll div.dice-tooltip {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-roll div.dataAttack div.inner span {
+  color: #d6dae1;
+}
+body.mm3-dark .mm3-roll div.btn {
+  color: #d6dae1;
+  border-top: 1px solid #c3c8d0;
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-roll span.text {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr {
+  background: #1f2228;
+}
+body.mm3-dark .mm3-rollpwr h4.formula {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark .mm3-rollpwr h4.result {
+  color: #d6dae1;
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr h4.header {
+  color: #d6dae1;
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr h4.critique {
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr div.dice-tooltip {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr div.data {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr div.descripteurs {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-rollpwr span.text {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-msgdata {
+  background: #1f2228;
+}
+body.mm3-dark .mm3-msgdata h4.rank {
+  background: #d6dae1;
+  color: #1f2228;
+}
+body.mm3-dark .mm3-msgdata span.text {
+  border-left: 1px solid #c3c8d0;
+  border-right: 1px solid #c3c8d0;
+  border-top: 1px solid #c3c8d0;
+}
+body.mm3-dark .chat-message {
+  background: #1f2228;
+}
+body.mm3-dark div.mm3-dialog section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.mm3-import-all section.window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark div.mm3-import-all section.window-content div.dialog-buttons button {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #c3c8d0;
+}
+body.mm3-dark div.dialog-edit section.window-content {
+  background: #1f2228;
+}
+body.mm3-dark div.dialog-edit section.window-content section.header input::placeholder,
+body.mm3-dark div.dialog-edit section.window-content section.header span::placeholder {
+  color: #1f2228;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body {
+  border: 1px solid #5f6672;
+  border-top-color: #c3c8d0;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.dialog-edit section.window-content section.body a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body select {
+  color: #d6dae1;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat {
+  border: 1px solid #c3c8d0;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat header {
+  background: #d6dae1;
+  color: #2b2f36;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat header i::before {
+  border: 2px solid #1f2228;
+  color: #1f2228;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.innerData {
+  border-bottom: 1px solid #c3c8d0;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.line {
+  border-bottom: 1px solid #d6dae1;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.status span {
+  border: 1px solid #c3c8d0;
+}
+body.mm3-dark div.dialog-edit section.window-content div.dialog-buttons button {
+  border: 1px solid #7d8590;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.tabeffects a.btn {
+  border: 1px solid #7d8590;
+  border-bottom-color: #a3a9b3;
+  border-right: 2px solid #8a919c;
+  color: #d6dae1;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.tabeffects a.btn.unselected {
+  color: #5f6672;
+}
+body.mm3-dark section#actors footer.action-buttons button {
+  border-bottom: 2px solid #a3a9b3;
+  border-color: #7d8590;
+  border-right: 3px solid #8a919c;
+  color: #c3c8d0;
+  background: rgba(30, 33, 40, 0.8);
+}
+body.mm3-dark div.mm3-dialog-delete .window-content {
+  background: #1f2228;
+}
+body.mm3-dark div.mm3-dialog-delete button {
+  border-bottom: 2px solid #a3a9b3 !important;
+  border-color: #7d8590 !important;
+  border-right: 3px solid #8a919c !important;
+  color: #d6dae1;
+}
+body.mm3-dark div.mm3-dialog-mod .window-content {
+  background: #1f2228;
+}
+body.mm3-dark div.mm3-dialog-mod button {
+  border-bottom: 2px solid #a3a9b3 !important;
+  border-color: #7d8590 !important;
+  border-right: 3px solid #8a919c !important;
+  color: #d6dae1;
+}
+
+/* Campos das fichas e janelas do sistema */
+body.mm3-dark .mm3.sheet .window-content,
+body.mm3-dark .mm3-dialog .window-content,
+body.mm3-dark .mm3-dialog-mod .window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark .mm3.sheet input:not([type="checkbox"]):not([type="radio"]),
+body.mm3-dark .mm3.sheet select,
+body.mm3-dark .mm3.sheet textarea {
+  background-color: #2b2f36;
+  color: #d6dae1;
+  border-color: #4a4f58;
+}
+body.mm3-dark .mm3.sheet select option {
+  background: #2b2f36;
+  color: #d6dae1;
+}
+body.mm3-dark .mm3.sheet .editor-content,
+body.mm3-dark .mm3.sheet .prosemirror {
+  color: #d6dae1;
+}
+body.mm3-dark .mm3.sheet a {
+  color: inherit;
+}
+body.mm3-dark .mm3.sheet table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}

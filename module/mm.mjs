@@ -61,6 +61,7 @@ import { canAct, registerConditions } from "./helpers/conditions.mjs";
 import { registerMovimento } from "./helpers/movimento.mjs";
 import { registerTokens } from "./helpers/tokens.mjs";
 import { registerNP } from "./helpers/np.mjs";
+import { registerTema } from "./helpers/tema.mjs";
 import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
 import { registerLibrary } from "./helpers/bibliotheque.mjs";
@@ -147,6 +148,7 @@ Hooks.once('init', async function() {
   registerConditions();
   registerMovimento();
   registerNP();
+  registerTema();
 
   const optDices = game.settings.get("mm3e-automated", "typeroll");
   let dices = optDices;
