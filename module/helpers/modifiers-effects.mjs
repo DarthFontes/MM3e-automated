@@ -5,7 +5,7 @@
  * Cada linha: [id, tipo, fixo, valor, efeitos do catálogo separados por espaço]
  */
 export const EFFECT_MODIFIERS = [
-  ['resistenciaEsquiva', 'extra', false, 0, 'Affliction armadilha sono sufocamento controleMental pasmar'],
+  ['resistenciaEsquiva', 'extra', false, 0, 'Affliction armadilha sono sufocamento controleMental pasmar nulificar'],
   ['concentracaoExtra', 'extra', false, 1, 'Affliction armadilha sono sufocamento controleMental pasmar Enfaiblir nulificar'],
   ['cumulativo', 'extra', false, 1, 'Affliction armadilha sono sufocamento controleMental pasmar leituraMental'],
   ['condicaoExtra', 'extra', false, 1, 'Affliction armadilha sono sufocamento controleMental pasmar'],

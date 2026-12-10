@@ -115,7 +115,7 @@
 - [ ] O custo do poder na ficha bate com o custo mostrado no construtor.
 - [ ] Arrastar modificadores que existiam antes desta versão, sem marcador: devem ser reconhecidos pelo nome.
 
-- [ ] Ficha de poder, efeito **Teleporte**: aparece **Exclusivos deste efeito** com Teleporte Acurado, Portal, Mudar Direção etc., e o custo muda ao marcar.
+- [ ] Ficha de poder, efeito **Teleporte**: aparece **Exclusivos deste efeito** com Acurado (Teleporte), Portal, Mudar a Direção, Giro etc., e o custo muda ao marcar.
 - [ ] Trocar o efeito para **Aflição**: a lista passa a mostrar Cumulativo, Progressivo, Condição Extra, Grau Limitado; os do Teleporte são desmarcados.
 - [ ] Fechar e reabrir o poder: os exclusivos marcados continuam marcados, com o mesmo valor.
 - [ ] Efeito sem exclusivos (ex.: Dano): a seção não aparece.
