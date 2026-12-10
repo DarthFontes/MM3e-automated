@@ -103,19 +103,29 @@ export function costOf(base, rank, mods) {
   return {label:label, fixed:fixed, total:Math.max(ranksCost+fixed, 1)};
 }
 
-function modRows(type, state) {
-  return MODIFIERS.filter(m => m.type === type).map(m => {
-    const checked = m.id in state.mods;
-    const value = checked ? state.mods[m.id] : m.value;
+// Exclusivo aparece no seu efeito; marcado, continua visível para não se perder
+const appliesTo = (mod, effect) => !!mod.effects?.includes(effect);
 
-    return `<label class="mm3-mod" title="${esc(modDesc(m.id))}" style="display:flex;align-items:center;gap:4px">
-      <input type="checkbox" data-mod="${m.id}" ${checked ? 'checked' : ''} style="flex:0 0 auto" />
-      <span style="flex:1">${esc(modName(m.id))}${m.auto ? ' <i class="fas fa-bolt" title="auto"></i>' : ''}</span>
-      <input type="number" data-value="${m.id}" value="${value}" style="flex:0 0 42px;width:42px" />
-      <span style="flex:0 0 30px;font-size:0.8em">${m.fixe ? t('Fixo') : t('PorGrad')}</span>
-    </label>`;
-  }).join('');
+function modRow(m, state, label=modName(m.id)) {
+  const checked = m.id in state.mods;
+  const value = checked ? state.mods[m.id] : m.value;
+  const visible = !m.effects || checked || appliesTo(m, state.effect);
+
+  return `<label class="mm3-mod" ${m.effects ? `data-specific="${m.id}"` : ''} title="${esc(modDesc(m.id))}" style="display:${visible ? 'flex' : 'none'};align-items:center;gap:4px">
+    <input type="checkbox" data-mod="${m.id}" ${checked ? 'checked' : ''} style="flex:0 0 auto" />
+    <span style="flex:1">${esc(label)}${m.auto ? ' <i class="fas fa-bolt" title="auto"></i>' : ''}</span>
+    <input type="number" data-value="${m.id}" value="${value}" style="flex:0 0 42px;width:42px" />
+    <span style="flex:0 0 30px;font-size:0.8em">${m.fixe ? t('Fixo') : t('PorGrad')}</span>
+  </label>`;
 }
+
+const modRows = (type, state) => MODIFIERS.filter(m => m.type === type && !m.effects).map(m => modRow(m, state)).join('');
+
+// Extras e depois falhas exclusivos; as falhas são identificadas no nome
+const specificRows = state => MODIFIERS.filter(m => m.effects)
+  .sort((a, b) => (a.type === 'defaut')-(b.type === 'defaut'))
+  .map(m => modRow(m, state, m.type === 'defaut' ? `${modName(m.id)} (${t('Falha')})` : modName(m.id)))
+  .join('');
 
 const options = (list, selected) => Object.entries(list).map(([id, label]) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(label)}</option>`).join('');
 
@@ -137,6 +147,10 @@ function content(state, sheet=false) {
     <div class="form-group"><label>${t('Graduacao')}</label><input type="number" data-field="rank" min="1" value="${state.rank}" /></div>
     <div class="form-group"><label>${t('CustoBase')}</label><input type="number" data-field="base" value="${state.base}" /></div>
     <p style="font-size:0.85em">${t('Ajuda')}</p>
+    <div class="specific" style="${MODIFIERS.some(m => appliesTo(m, state.effect) || (m.effects && m.id in state.mods)) ? '' : 'display:none'}">
+      <h3>${t('Exclusivos')}</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:200px;overflow:auto">${specificRows(state)}</div>
+    </div>
     <h3>${t('Extras')}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:230px;overflow:auto">${modRows('extra', state)}</div>
     <div class="area-opts" style="${'area' in state.mods ? '' : 'display:none'}">
@@ -180,6 +194,18 @@ function refresh(html, reserve=null) {
   const fixed = cost.fixed ? ` ${cost.fixed > 0 ? '+' : ''}${cost.fixed}` : '';
 
   html.find('.mm3-construtor .trait').toggle(state.effect === AUGMENTE);
+
+  let specific = false;
+
+  html.find('.mm3-construtor label[data-specific]').each((i, el) => {
+    const id = el.dataset.specific;
+    const visible = id in state.mods || appliesTo(MODIFIERS.find(m => m.id === id), state.effect);
+
+    el.style.display = visible ? 'flex' : 'none';
+    specific ||= visible;
+  });
+
+  html.find('.mm3-construtor .specific').toggle(specific);
   html.find('.mm3-construtor .area-opts').toggle('area' in state.mods);
   html.find('.mm3-construtor p.area-size').text(`${game.i18n.localize('MM3.AREA.Tamanho')}: ${areaText(state.forma, state.mods.area || 1)}`);
   html.find('.mm3-construtor p.cost').text(t('Custo', {label:cost.label, fixed:fixed, total:cost.total}));
@@ -207,6 +233,12 @@ function bindBuilder(html, reserve, onChange=null) {
 
     if(field === 'effect') {
       const entry = entryById(ev.currentTarget.value);
+      const effect = ev.currentTarget.value;
+
+      // Os exclusivos do efeito anterior são desmarcados
+      box.find('label[data-specific] input[data-mod]:checked').each((i, el) => {
+        if(!appliesTo(MODIFIERS.find(m => m.id === el.dataset.mod), effect)) el.checked = false;
+      });
 
       if(entry) box.find('[data-field="base"]').val(entry.id === AUGMENTE ? traitCost(box.find('[data-field="trait"]').val() ?? '') : entry.cout);
     }

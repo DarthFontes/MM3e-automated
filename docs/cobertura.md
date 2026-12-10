@@ -196,6 +196,10 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 
 O ataque contra vários alvos conta como um só uso (janela de 5 segundos).
 
+### Exclusivos de cada efeito
+
+89 extras e falhas que só existem em um efeito (ou poucos) aparecem no construtor quando o efeito é escolhido. O custo é calculado sozinho; a regra em si aparece como lembrete no chat (📝 Mesa). Os que valem igual para qualquer efeito (Área, Seletivo, Sutil, Limitado, Inconstante...) continuam nas listas gerais.
+
 ## Construtor de poderes
 
 Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os construtores (um poder se edita na própria ficha, que agora é o construtor; a vantagem, pelo botão **Construtor** no topo da janela dela). O de poderes monta o poder numa janela só: efeito, graduação, traço da Característica Aumentada e extras e falhas, com o custo calculado na hora. A Característica Aumentada é somada direto pela ficha, enquanto o poder estiver ativado.

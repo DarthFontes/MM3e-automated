@@ -7,6 +7,8 @@
  *  - fixo=false : pontos por graduação do efeito.
  *  - auto       : true quando o sistema aplica o efeito mecânico sozinho.
  */
+import { EFFECT_MODIFIERS } from "./modifiers-effects.mjs";
+
 const SCOPE = 'mm3e-automated';
 
 export const MODIFIERS = [
@@ -73,7 +75,9 @@ export const MODIFIERS = [
   ['removivel', 'defaut', false, 1],
   ['resistivel', 'defaut', false, 1],
   ['retroalimentacao', 'defaut', false, 1],
-].map(([id, type, fixe, value, auto]) => ({id, type, fixe, value, auto:!!auto}));
+].map(([id, type, fixe, value, auto]) => ({id, type, fixe, value, auto:!!auto}))
+  // Os exclusivos de um efeito têm a lista `effects`
+  .concat(EFFECT_MODIFIERS);
 
 export const MODIFIER_IDS = MODIFIERS.map(m => m.id);
 

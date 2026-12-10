@@ -115,6 +115,12 @@
 - [ ] O custo do poder na ficha bate com o custo mostrado no construtor.
 - [ ] Arrastar modificadores que existiam antes desta versão, sem marcador: devem ser reconhecidos pelo nome.
 
+- [ ] Ficha de poder, efeito **Teleporte**: aparece **Exclusivos deste efeito** com Teleporte Acurado, Portal, Mudar Direção etc., e o custo muda ao marcar.
+- [ ] Trocar o efeito para **Aflição**: a lista passa a mostrar Cumulativo, Progressivo, Condição Extra, Grau Limitado; os do Teleporte são desmarcados.
+- [ ] Fechar e reabrir o poder: os exclusivos marcados continuam marcados, com o mesmo valor.
+- [ ] Efeito sem exclusivos (ex.: Dano): a seção não aparece.
+- [ ] Usar um ataque com um exclusivo (ex.: Aflição Progressiva): o lembrete aparece no chat.
+
 ## 13. Efeitos em área
 
 - [ ] No construtor, marcar o extra Área: aparecem Forma, Defesa e o tamanho (Explosão +1 = raio de 8 m; Área +2 = 15 m).
