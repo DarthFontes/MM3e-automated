@@ -1,4 +1,4 @@
-| Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto || Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo || Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não || Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |# Cobertura da automação
+# Cobertura da automação
 
 Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testado dentro do Foundry ainda.**
 
@@ -34,19 +34,19 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Controle Mental | ✅ Automático | Resistido por Vontade, sem teste de ataque. |
 | Crescimento | ✅ Automático | Sem velocidade e tamanho |
 | Criar | 📝 Só lembrete | Cria objetos sólidos com Resistência igual à graduação. |
-| Cura | ✅ Automático |  |
+| Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |
 | Dano | ✅ Automático | Cria o ataque |
 | Deflexão | ✅ Automático | Role a defesa por um aliado ou por você (mínimo 11 no dado). |
 | Duplicação | ✅ Automático | Cria uma cópia do personagem (exige permissão de criar atores). |
 | Encolhimento | ✅ Automático | Sem velocidade e tamanho |
-| Enfraquecer | ✅ Automático |  |
+| Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não |
 | Escavação | ✅ Automático | Linha de deslocamento |
 | Forma Alternativa | 🟡 Parcial | Use o botão Variável para montar os efeitos da forma e trocá-la. |
 | Golpe | ✅ Automático | Dano corpo-a-corpo somado à Força. |
 | Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
 | Imitar | 🟡 Parcial | Reserva de graduação x 5 pelo botão Variável para copiar o alvo. |
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
-| Imunidade | 🟡 Parcial |  |
+| Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo |
 | Intangibilidade | 📝 Só lembrete | Forma menos sólida. |
 | Invisibilidade | 📝 Só lembrete | Camuflagem visual. |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
@@ -65,7 +65,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Raio | ✅ Automático | Dano à distância |
 | Rajada Mental | ✅ Automático | Dano resistido por Vontade, sem teste de ataque. |
 | Rapidez | 📝 Só lembrete | Tarefas de rotina mais rápidas. |
-| Regeneração | ✅ Automático |  |
+| Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | A distância máxima não é exibida |
 | Sentidos | 📝 Só lembrete | Sentidos aprimorados ou adicionais. |
 | Sentido Remoto | 📝 Só lembrete | Percebe à distância; os alvos podem notar. |
@@ -198,7 +198,22 @@ O ataque contra vários alvos conta como um só uso (janela de 5 segundos).
 
 ### Exclusivos de cada efeito
 
-89 extras e falhas que só existem em um efeito (ou poucos) aparecem no construtor quando o efeito é escolhido. O custo é calculado sozinho; a regra em si aparece como lembrete no chat (📝 Mesa). Os que valem igual para qualquer efeito (Área, Seletivo, Sutil, Limitado, Inconstante...) continuam nas listas gerais.
+89 extras e falhas que só existem em um efeito (ou poucos) aparecem no construtor quando o efeito é escolhido. O custo é calculado sozinho. Os 20 abaixo também têm a regra aplicada pelo sistema; os demais aparecem como lembrete no chat (📝 Mesa).
+
+| Efeito | Aplicados sozinhos |
+|---|---|
+| Aflição | Condição Extra, Cumulativo, Progressivo, Grau Limitado, Recuperação Instantânea, Resistência Alternativa (+0) |
+| Enfraquecer | Progressivo |
+| Cura | Estabilizar, Energizante, Empático, Ressurreição, Restaurador |
+| Imunidade | Limitado à Metade do Efeito |
+| Voo | Aquático |
+| Encolhimento | Força Normal |
+| Invocar / Duplicação | Ativo, Heróico, Controlado, Capangas Múltiplos, Horda |
+| Mover Objeto | Dano |
+| Leitura Mental | Cumulativo |
+
+O Removível desconta 1 (ou 2) a cada 5 pontos do custo final.
+ Os que valem igual para qualquer efeito (Área, Seletivo, Sutil, Limitado, Inconstante...) continuam nas listas gerais.
 
 ## Construtor de poderes
 

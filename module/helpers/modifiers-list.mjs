@@ -40,10 +40,10 @@ export const MODIFIERS = [
   ['indireto', 'extra', true, 1],
   ['ligado', 'extra', true, 0],
   ['multiataque', 'extra', false, 1],
-  ['penetrante', 'extra', false, 1],
+  ['penetrante', 'extra', true, 1],
   ['preciso', 'extra', true, 1],
   ['reacao', 'extra', true, 1],
-  ['resistenciaAlternativa', 'extra', true, 1],
+  ['resistenciaAlternativa', 'extra', false, 0],
   ['reversivel', 'extra', true, 1],
   ['ricochetear', 'extra', true, 1],
   ['seletivo', 'extra', false, 1],
@@ -72,7 +72,8 @@ export const MODIFIERS = [
   ['peculiaridade', 'defaut', true, 1],
   ['perceptivel', 'defaut', true, 1],
   ['permanente', 'defaut', true, 1],
-  ['removivel', 'defaut', false, 1],
+  // Removível vale o número de pontos descontados a cada 5 do custo final (1, ou 2 se Facilmente Removível)
+  ['removivel', 'defaut', true, 1, true],
   ['resistivel', 'defaut', false, 1],
   ['retroalimentacao', 'defaut', false, 1],
 ].map(([id, type, fixe, value, auto]) => ({id, type, fixe, value, auto:!!auto}))
@@ -113,5 +114,19 @@ export function modsOf(item) {
 
   return result;
 }
+
+// Valor de custo do modificador no poder, ou null quando o poder não o tem
+export function modValue(item, id) {
+  for(const group of ['extras', 'defauts']) {
+    for(const mod of Object.values(item?.system?.[group] ?? {})) {
+      if(modOfEntry(mod)?.id === id) return Number(mod.data?.cout?.value) || 0;
+    }
+  }
+
+  return null;
+}
+
+// Removível: desconto aplicado ao custo final, arredondando os blocos de 5 para cima
+export const removableCost = (total, per5) => per5 ? Math.max(total-per5*Math.ceil(total/5), 1) : total;
 
 export const modFlag = (document) => document.getFlag?.(SCOPE, 'mod') ?? '';

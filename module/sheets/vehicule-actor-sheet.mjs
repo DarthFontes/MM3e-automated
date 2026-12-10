@@ -200,7 +200,7 @@ export class VehiculeActorSheet extends ActorSheet {
       type: type,
       data: data,
       img: {
-        "equipement": "systems/mm3e-automated/assets/icons/equipment.svg",
+        "equipement": "systems/mm3e-automated/assets/icons/equipement.svg",
         "modificateur": "systems/mm3e-automated/assets/icons/modificateur.svg",
         "pouvoir": "systems/mm3e-automated/assets/icons/pouvoir.svg",
         "qg": "systems/mm3e-automated/assets/icons/qg.svg",

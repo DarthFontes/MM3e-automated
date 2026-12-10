@@ -4,6 +4,7 @@
  */
 import { ADVANTAGES } from "./advantages-list.mjs";
 import { POWERS } from "./powers-list.mjs";
+import { modValue } from "./modifiers-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 
@@ -63,8 +64,10 @@ function composeChanges(item, id) {
 
   if(!compose || item.type !== compose.type) return [];
 
+  const keeps = id === 'retrecissement' && modValue(item, 'forcaNormal') !== null ? ['system.caracteristique.force', 'system.competence.intimidation'] : [];
+
   return Object.entries(compose.mods(Number(item.system.cout?.rang) || 0))
-    .filter(([path, value]) => value !== 0)
+    .filter(([path, value]) => value !== 0 && !keeps.includes(path))
     .map(([path, value]) => ({key:`${path}.bonuses`, mode:2, priority:null, value:String(value)}));
 }
 

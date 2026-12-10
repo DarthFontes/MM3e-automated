@@ -8,7 +8,7 @@ import { grabBonus } from "./powers.mjs";
 import { penalty, proneMod } from "./conditions.mjs";
 
 const CLOSE = {type:'combatcontact'};
-import { heal, rollHealing } from "./sante.mjs";
+import { heal, rollHealing, healOptions } from "./sante.mjs";
 
 const SCOPE = 'mm3e-automated';
 const SOCKET = 'system.mm3e-automated';
@@ -154,11 +154,13 @@ async function cure(actor, item) {
 
   if(target.type !== 'personnage') return ui.notifications.warn(t('SansCible'));
 
-  const degres = await rollHealing(actor, item, target);
+  const {degres, total} = await rollHealing(actor, item, target);
+  const options = {...healOptions(actor, item), total:total};
 
-  if(!degres) return;
-  if(target.isOwner) await heal(target, degres);
-  else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'heal', target:target.uuid, degres:degres});
+  // Estabilizar não depende do teste
+  if(!degres && !(options.estabilizar && hasStatus(target, 'dying'))) return;
+  if(target.isOwner) await heal(target, degres, options);
+  else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'heal', target:target.uuid, degres:degres, options:options});
   else ui.notifications.warn(t('SansMJ'));
 }
 
@@ -276,7 +278,7 @@ export function registerManoeuvres() {
       const target = await fromUuid(data.target);
 
       if(!target) return;
-      if(data.action === 'heal') await heal(target, data.degres);
+      if(data.action === 'heal') await heal(target, data.degres, data.options);
       else if(data.action === 'remove') await removeFrom(target, data.statuses);
       else if(data.statuses) await addStatuses(target, data.statuses, data.source);
     });

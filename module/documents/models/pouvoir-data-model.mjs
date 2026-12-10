@@ -1,4 +1,5 @@
 import { isSurcharge } from '../../helpers/common-model-management.mjs';
+import { modOfEntry, removableCost } from '../../helpers/modifiers-list.mjs';
 
 export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
@@ -53,6 +54,7 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
         const defauts = this.defauts;
         let modfixe = 0;
         let modrang = 0;
+        let per5 = 0;
 
         for(let e in extras) {
             // Une entrée incomplète (sans coût) ne compte pas.
@@ -67,13 +69,17 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
             const dataD = defauts[d]?.data?.cout;
 
             if(!dataD) continue;
-            if(dataD.fixe) modfixe -= dataD.value;
+
+            // Removível não é por graduação: desconta do custo final
+            if(modOfEntry(defauts[d])?.id === 'removivel') per5 += dataD.value;
+            else if(dataD.fixe) modfixe -= dataD.value;
             else if(!dataD.fixe) modrang -= dataD.value;
         }
 
         return {
             fixe:modfixe,
             rang:modrang,
+            per5:per5,
         }
     }
 
@@ -141,7 +147,7 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
             coutRang = cout.rang*coutParRang;
         }
 
-        trueTotal = Math.max(coutRang+cout.divers+cout.modfixe, 1);
+        trueTotal = removableCost(Math.max(coutRang+cout.divers+cout.modfixe, 1), this.extraCost.per5);
 
         if(this.special === 'standard') total = trueTotal;
         else if(this.special === 'alternatif') total = 1;

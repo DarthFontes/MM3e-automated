@@ -66,7 +66,6 @@ import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
 import { registerLibrary } from "./helpers/bibliotheque.mjs";
 import { registerManoeuvres } from "./helpers/manoeuvres.mjs";
-import { registerHealth } from "./helpers/sante.mjs";
 import { registerVariable } from "./helpers/variable.mjs";
 import { registerAdvantages } from "./helpers/advantages.mjs";
 import { registerPowers } from "./helpers/powers.mjs";
@@ -139,7 +138,6 @@ Hooks.once('init', async function() {
   registerRecovery();
   registerLibrary();
   registerManoeuvres();
-  registerHealth();
   registerVariable();
   registerAdvantages();
   registerPowers();
@@ -650,7 +648,7 @@ Hooks.on('renderActorDirectory', async function () {
     const whatMenu = game.settings.get("mm3e-automated", "menu");
 
     const html = `
-      <label for="import-portfolio" ${addHtml}>${game.i18n.localize('MM3.IMPORTATIONS.ChoisirPortfolio')}</label>
+      <label for="import-portfolio" ${addHtml}>${game.i18n.localize('MM3.IMPORTATIONS.ChoosePortfolio')}</label>
       <input type="file" id="import-portfolio" name="import-portfolio" class="import-all" accept="text/xml">
     `;
 
@@ -667,7 +665,7 @@ Hooks.on('renderActorDirectory', async function () {
       content:html,
       buttons: {
         one: {
-         label: game.i18n.localize('MM3.IMPORTATIONS.Importer'),
+         label: game.i18n.localize('MM3.IMPORTATIONS.Import'),
          callback: async (html) => {
             try {
               const target = html.find('#import-portfolio')[0].files[0];

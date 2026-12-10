@@ -121,6 +121,34 @@
 - [ ] Efeito sem exclusivos (ex.: Dano): a seção não aparece.
 - [ ] Usar um ataque com um exclusivo (ex.: Aflição Progressiva): o lembrete aparece no chat.
 
+### Custos corrigidos
+
+- [ ] **Removível** (valor 1) num poder de 20 PP: o custo cai para 16. Valor 2 (Facilmente Removível): cai para 12. A ficha mostra o mesmo número do construtor.
+- [ ] **Penetrante** com valor 3: soma 3 pontos no total, não por graduação.
+- [ ] **Resistência Alternativa**: começa em +0 por graduação; mudar para 1 soma 1 por graduação.
+
+### Exclusivos automatizados (têm o ícone de raio no construtor)
+
+- [ ] Aflição com **Condição Extra**: a aba Automação mostra uma segunda condição por grau, e o alvo recebe as duas.
+- [ ] Aflição **Cumulativa**: dois acertos de 1º grau deixam o alvo no 2º grau.
+- [ ] Aflição **Progressiva**: falhar na recuperação sobe um grau; no 3º grau os testes param.
+- [ ] **Grau Limitado**: falhar por muito não passa do 2º grau.
+- [ ] **Recuperação Instantânea**: a condição sai sozinha no fim do turno do alvo.
+- [ ] **Resistência Alternativa (+0)**: o primeiro teste é de Esquiva; o de recuperação é o do poder.
+- [ ] Enfraquecer **Progressivo**: perde mais a cada turno até passar no teste, e só então começa a recuperar.
+- [ ] Cura com **Estabilizar**: tira Moribundo mesmo com o teste falhando.
+- [ ] Cura **Energizante**: tira Fatigado/Exausto e quem cura passa a sofrer.
+- [ ] Cura **Empática**: quem cura recebe as condições removidas.
+- [ ] Cura com **Ressurreição** em alvo Morto: com 20 ou mais volta Incapacitado.
+- [ ] Cura **Restauradora**: devolve pontos tirados por Enfraquecer.
+- [ ] Imunidade **Limitada à Metade do Efeito**: o alvo testa contra uma CD menor, com aviso no chat.
+- [ ] Voo **Aquático**: aparece uma segunda linha de natação (graduação −2).
+- [ ] Encolhimento com **Força Normal**: Força e Intimidação não caem.
+- [ ] Invocar: o capanga nasce Tonto; com **Ativo** ou **Heróico**, não; com **Controlado**, nasce Controlado.
+- [ ] Invocar com **Capangas Múltiplos** e **Horda**: cria todos de uma vez e o invocador fica Vulnerável.
+- [ ] Mover Objeto com **Dano**: cria um ataque à distância.
+- [ ] Leitura Mental **Cumulativa**: sucessos repetidos no mesmo alvo somam graus.
+
 ## 13. Efeitos em área
 
 - [ ] No construtor, marcar o extra Área: aparecem Forma, Defesa e o tamanho (Explosão +1 = raio de 8 m; Área +2 = 15 m).

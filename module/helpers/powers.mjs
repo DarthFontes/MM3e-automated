@@ -2,7 +2,8 @@
  * Bouton "Poderes" : jets et calculs propres aux effets qui ne sont ni une attaque,
  * ni un bonus, ni un déplacement. Les effets narratifs affichent un rappel.
  */
-import { getDices } from "./common.mjs";
+import { getDices, setStatus } from "./common.mjs";
+import { modValue } from "./modifiers-list.mjs";
 import { POWERS } from "./powers-list.mjs";
 import { listTraits, healingPowers, needsTime, passMinute } from "./sante.mjs";
 
@@ -73,19 +74,47 @@ async function summon(actor, item, duplicate) {
 
   if(!game.user.can('ACTOR_CREATE')) return ui.notifications.warn(t('SansDroit'));
 
-  const data = duplicate ? actor.toObject() : {type:'personnage', ownership:actor.ownership};
+  const has = id => modValue(item, id) !== null;
+  // Capangas Múltiplos: cada aplicação (2 pontos por graduação) dobra a quantidade
+  const max = 2**Math.floor((modValue(item, 'multiplosLacaios') ?? 0)/2);
+  // Horda invoca todos de uma vez; sem ela, um por uso
+  const horde = has('horda') && max > 1;
+  const count = horde ? Math.min(max, 16) : 1;
+  const statuses = [...(has('ativo') || has('heroico') ? [] : ['dazed']), ...(has('controlados') ? ['controlled'] : [])];
+  const lines = [];
+  let first = null;
 
-  delete data._id;
-  data.name = `${actor.name} (${item.name})`;
+  for(let n = 1;n <= count;n++) {
+    const data = duplicate ? actor.toObject() : {type:'personnage', ownership:actor.ownership};
 
-  // La copie n'a pas le pouvoir de duplication.
-  if(duplicate) data.items = data.items.filter(i => i._id !== item.id);
-  else data.system = {pp:{base:rank*15}};
+    delete data._id;
+    data.name = `${actor.name} (${item.name})${count > 1 ? ` ${n}` : ''}`;
 
-  const created = await Actor.create(data);
+    // La copie n'a pas le pouvoir de duplication.
+    if(duplicate) data.items = data.items.filter(i => i._id !== item.id);
+    else data.system = {pp:{base:rank*15}};
 
-  await say(actor, item.name, [t('Cree', {name:esc(created.name), points:rank*15, rank:rank})]);
-  created.sheet.render(true);
+    const created = await Actor.create(data);
+
+    for(const status of statuses) await setStatus(created, status);
+
+    first ??= created;
+    lines.push(t('Cree', {name:esc(created.name), points:rank*15, rank:rank}));
+  }
+
+  if(statuses.length) lines.push(t('LacaioEstados', {list:statuses.map(s => game.i18n.localize(CONFIG.statusEffects.find(e => e.id === s)?.name ?? s)).join(', ')}));
+  if(max > 1) lines.push(t('LacaioMaximo', {max:max}));
+
+  if(horde) {
+    const {addStatuses} = await import("./manoeuvres.mjs");
+    const combatant = game.combat?.combatants.find(c => c.actor?.id === actor.id);
+
+    await addStatuses(actor, ['vulnerability'], combatant?.uuid);
+    lines.push(t('HordaVulneravel'));
+  }
+
+  await say(actor, item.name, lines);
+  first.sheet.render(true);
 }
 
 const ACTIONS = {
@@ -104,9 +133,21 @@ const ACTIONS = {
 
     const a = await d20(rankOf(item));
     const d = await d20(target.system.defense?.volonte?.total ?? 0);
-    const degre = a.total >= d.total ? Math.floor((a.total-d.total)/5)+1 : 0;
+    let degre = a.total >= d.total ? Math.floor((a.total-d.total)/5)+1 : 0;
+    const lines = [`${a.total} / ${d.total} (${esc(target.name)})`];
 
-    await say(actor, item.name, [`${a.total} / ${d.total} (${esc(target.name)})`, t(`Lecture${Math.min(degre, 4)}`)], [a, d]);
+    // Cumulativo: os graus de sucesso se somam contra o mesmo alvo
+    if(modValue(item, 'cumulativo') !== null) {
+      const contacts = actor.getFlag(SCOPE, 'leitura') ?? {};
+
+      if(degre) {
+        degre += contacts[target.id] ?? 0;
+        await actor.setFlag(SCOPE, 'leitura', {...contacts, [target.id]:degre});
+        lines.push(t('LeituraSoma', {degre:degre}));
+      }
+    }
+
+    await say(actor, item.name, [...lines, t(`Lecture${Math.min(degre, 4)}`)], [a, d]);
   },
   nulificar:async (actor, item) => {
     const target = needTarget();

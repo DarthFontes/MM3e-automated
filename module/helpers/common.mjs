@@ -1,11 +1,11 @@
 import { critThreshold } from "./manoeuvres.mjs";
 import { listDeplacements, syncDeplacement } from "./deplacements.mjs";
-import { loadAfflictionContext, recordAffliction } from "./afflictions.mjs";
+import { loadAfflictionContext, recordAffliction, recordWeaken, afflictionDegree } from "./afflictions.mjs";
 import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs";
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
-import { applyWeaken, listTraits, listImmunites, getImmunite, isImmune, immuneCritical, sayImmune } from "./sante.mjs";
+import { applyWeaken, listTraits, listImmunites, getImmunite, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf } from "./sante.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
@@ -2163,6 +2163,16 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   const byDodge = (data?.atk?.area?.defesa ?? 'esquive') === 'esquive';
 
   score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' && byDodge ? areaBonus(actor) : 0);
+
+  // Imunidade Limitada à Metade: a CD é calculada com metade da graduação
+  const kind = data?.typeAtk;
+
+  if((kind === 'dmg' || kind === 'affliction') && isHalfImmune(actor, kind, data.atk.save[kind].type, data.atk.descripteur)) {
+    const base = Number(data.atk.save[kind].defense) || 0;
+
+    vs = base+Math.floor((Number(vs)-base)/2);
+    await sayHalf(actor);
+  }
   const optDices = getDices();
   const isStacked = isStackedDmg();
   const alt = dataKey?.alt ?? false;
@@ -2261,33 +2271,38 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     }
 
     if(typeAtk === 'affliction' && dataAtk.weaken) {
-      await applyWeaken(actor, dataAtk.weaken, margeBrut, vs-Number(dataAtk.save.affliction.defense));
+      const max = vs-Number(dataAtk.save.affliction.defense);
+
+      await applyWeaken(actor, dataAtk.weaken, margeBrut, max);
+
+      if(dataAtk.exc?.progressivo) await recordWeaken(actor, dataAtk, vs, max);
     } else if(typeAtk === 'affliction') {
       let valueDmg = 0;
       let status = [];
+      const degre = marge ? afflictionDegree(actor, dataAtk, marge) : marge;
 
-      if(marge >= 1 && marge <= dataAtk.repeat.affliction.length) {
-        status = dataAtk.repeat.affliction[marge-1].status;
+      if(degre >= 1 && degre <= dataAtk.repeat.affliction.length) {
+        status = dataAtk.repeat.affliction[degre-1].status;
 
         if(isStacked) {
-          for(let n = 0;n < marge;n++) {
+          for(let n = 0;n < degre;n++) {
             valueDmg += dataAtk.repeat.affliction?.[n]?.value ?? 0;
           }
-        } else valueDmg = dataAtk.repeat.affliction[marge-1].value;
+        } else valueDmg = dataAtk.repeat.affliction[degre-1].value;
 
-      } else if(marge > dataAtk.repeat.affliction.length) {
+      } else if(degre > dataAtk.repeat.affliction.length) {
         valueDmg = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].value;
         status = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].status;
 
         if(isStacked) {
-          for(let n = 0;n < marge;n++) {
+          for(let n = 0;n < degre;n++) {
             valueDmg += dataAtk.repeat.affliction?.[n]?.value ?? 0;
           }
         } else valueDmg = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].value
       }
 
       // Certains effets (Piège) ne se terminent pas par un test automatique
-      if(!dataAtk.noRecover) await recordAffliction(actor, status, vs, dataAtk.save.affliction.type, marge);
+      if(!dataAtk.noRecover && degre) await recordAffliction(actor, dataAtk, status, vs, degre);
 
       for(let s of status) {
         let status = await setStatus(actor, s, false);

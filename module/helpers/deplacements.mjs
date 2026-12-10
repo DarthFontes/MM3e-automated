@@ -3,6 +3,7 @@
  * au personnage, retirée quand il est désactivé ou supprimé.
  */
 import { speedCalc } from "./common.mjs";
+import { modValue } from "./modifiers-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 
@@ -24,11 +25,19 @@ export async function syncDeplacement(item, removed=false) {
 
   if(item.type !== 'pouvoir' || actor?.type !== 'personnage') return;
 
-  const key = `pwr${item.id}`;
-  const list = actor.system.vitesse.list;
-  const current = list[key];
   // La Super-vitesse donne aussi la vitesse terrestre correspondante.
-  const mode = MODES[item.getFlag(SCOPE, 'deplacement') || (item.getFlag(SCOPE, 'preset') === 'supervelocidade' ? 'vitesse' : '')];
+  const id = item.getFlag(SCOPE, 'deplacement') || (item.getFlag(SCOPE, 'preset') === 'supervelocidade' ? 'vitesse' : '');
+  const rank = Number(item.system.cout?.rang) || 0;
+  const mode = MODES[id];
+  const aquatic = id === 'vol' && modValue(item, 'aquatico') !== null;
+
+  await syncLine(item, `pwr${item.id}`, mode, rank, removed);
+  await syncLine(item, `pwr${item.id}aq`, aquatic ? MODES.natation : null, rank, removed);
+}
+
+async function syncLine(item, key, mode, rank, removed) {
+  const actor = item.parent;
+  const current = actor.system.vitesse.list[key];
 
   if(removed || !mode || !item.system.activate) {
     if(!current) return;
@@ -41,7 +50,7 @@ export async function syncDeplacement(item, removed=false) {
     return;
   }
 
-  const rang = mode.rang(Number(item.system.cout.rang) || 0);
+  const rang = mode.rang(rank);
   const label = `${item.name} (${game.i18n.localize(mode.label)})`;
 
   if(current && current.rang === rang && current.label === label) return;

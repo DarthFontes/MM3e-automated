@@ -2,6 +2,7 @@
  * Affaiblir, Guérison, Régénération et Immunité (Livre de base).
  */
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
+import { modValue } from "./modifiers-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.SANTE.${key}`, data) : game.i18n.localize(`MM3.SANTE.${key}`);
@@ -63,12 +64,14 @@ export async function applyWeaken(actor, trait, difference, max) {
   await say(actor, t('Affaiblir'), [t('Perte', {trait:traitLabel(trait), points:entry.points})]);
 }
 
-async function restoreWeaken(actor, points) {
+export async function restoreWeaken(actor, points) {
   const list = actor.getFlag(SCOPE, 'affaibli') ?? [];
 
   if(!list.length) return;
 
-  const next = list.map(e => ({trait:e.trait, points:e.points-points})).filter(e => e.points > 0);
+  // Enquanto um Enfraquecer Progressivo continua, o traço não volta
+  const held = (actor.getFlag(SCOPE, 'afflictions') ?? []).map(a => a.weaken).filter(Boolean);
+  const next = list.map(e => ({trait:e.trait, points:held.includes(e.trait) ? e.points : e.points-points})).filter(e => e.points > 0);
 
   await actor.setFlag(SCOPE, 'affaibli', next);
 
@@ -80,14 +83,16 @@ async function restoreWeaken(actor, points) {
 // Du plus grave au moins grave
 const ETATS = ['dying', 'neutralized', 'chanceling', 'dazed'];
 
-// Retire une condition de dégâts ; renvoie son nom, ou null s'il n'y en a plus
+const statusName = id => game.i18n.localize(CONFIG.statusEffects.find(s => s.id === id)?.name ?? id);
+
+// Retire une condition de dégâts ; renvoie {name, status}, ou null s'il n'y en a plus
 async function removeWorst(actor) {
   const status = ETATS.find(s => hasStatus(actor, s));
 
   if(status) {
     await deleteStatus(actor, status);
 
-    return game.i18n.localize(CONFIG.statusEffects.find(s => s.id === status)?.name ?? status);
+    return {name:statusName(status), status:status};
   }
 
   return removePenalty(actor);
@@ -100,25 +105,100 @@ async function removePenalty(actor) {
     if(value > 0) {
       await actor.update({[`system.${key}`]:value-1});
 
-      return t('Penalite');
+      return {name:t('Penalite'), status:null};
     }
   }
 
   return null;
 }
 
-export async function heal(actor, degres) {
+/**
+ * Extras e falhas da Cura que mudam o resultado, lidos do poder.
+ * O objeto viaja pelo socket quando o mestre aplica a cura.
+ */
+export function healOptions(healer, item) {
+  const has = id => modValue(item, id) !== null;
+
+  return {
+    healer:healer.uuid,
+    estabilizar:has('estabilizar'),
+    energizante:has('energizante'),
+    ressurreicao:has('ressurreicao'),
+    empatico:has('empatico'),
+    restaurador:has('restaurador') ? Number(item.system.cout?.rang) || 0 : 0,
+  };
+}
+
+// Quem cura fica com a condição (Empático; Energizante sempre passa a fadiga)
+async function takeOver(healer, removed) {
+  for(const {status} of removed) {
+    if(status) await setStatus(healer, status);
+    else await healer.update({'system.blessure':(Number(healer.system.blessure) || 0)+1});
+  }
+}
+
+export async function heal(actor, degres, options={}) {
+  const healer = options.healer ? await fromUuid(options.healer) : null;
+  const other = healer && healer.uuid !== actor.uuid ? healer : null;
+  const lines = [];
   const removed = [];
+  const fatigue = [];
 
-  for(let n = 0;n < degres;n++) {
-    const name = await removeWorst(actor);
+  // Ressurreição: CD 20, e o morto volta incapacitado
+  if(options.ressurreicao && hasStatus(actor, 'dead')) {
+    if(options.total >= 20) {
+      await deleteStatus(actor, 'dead');
+      await setStatus(actor, 'neutralized');
+      lines.push(t('Ressuscitado'));
+    } else lines.push(t('RessurreicaoFalhou'));
 
-    if(!name) break;
-
-    removed.push(name);
+    return say(actor, t('Guerison'), lines);
   }
 
-  await say(actor, t('Guerison'), [removed.length ? t('Retire', {list:removed.join(', ')}) : t('Rien')]);
+  // Estabilizar: sucesso automático em quem está morrendo
+  if(options.estabilizar && hasStatus(actor, 'dying')) {
+    await deleteStatus(actor, 'dying');
+    lines.push(t('Estabilizado'));
+  }
+
+  for(let n = 0;n < degres;n++) {
+    const found = await removeWorst(actor);
+
+    if(!found) break;
+
+    removed.push(found);
+  }
+
+  // Energizante: um grau tira fatigado, dois tiram exausto
+  if(options.energizante) {
+    const status = hasStatus(actor, 'exhausted') && degres >= 2 ? 'exhausted' : (hasStatus(actor, 'tired') && degres >= 1 ? 'tired' : null);
+
+    if(status) {
+      await deleteStatus(actor, status);
+      fatigue.push({name:statusName(status), status:status});
+    }
+  }
+
+  const all = [...removed, ...fatigue];
+
+  if(all.length) lines.push(t('Retire', {list:all.map(r => r.name).join(', ')}));
+
+  if(other) {
+    const taken = [...(options.empatico ? removed : []), ...fatigue];
+
+    if(taken.length) {
+      await takeOver(other, taken);
+      lines.push(t('Empatico', {name:other.name, list:taken.map(r => r.name).join(', ')}));
+    }
+  }
+
+  // Restaurador: devolve pontos tirados por Enfraquecer
+  if(options.restaurador && degres > 0 && (actor.getFlag(SCOPE, 'affaibli') ?? []).length) {
+    await restoreWeaken(actor, options.restaurador);
+    lines.push(t('Restaurado', {points:options.restaurador}));
+  }
+
+  await say(actor, t('Guerison'), lines.length ? lines : [t('Rien')]);
 }
 
 // Jet de Guérison : DD 10, une condition par degré de réussite
@@ -131,7 +211,7 @@ export async function rollHealing(actor, item, target) {
 
   await say(actor, `${item.name} → ${target.name}`, [`<b>${roll.total}</b> / 10`]);
 
-  return degres;
+  return {degres:degres, total:roll.total};
 }
 
 const powersWith = (actor, preset) => actor.items.filter(i => i.type === 'pouvoir' && i.getFlag(SCOPE, 'preset') === preset);
@@ -163,11 +243,11 @@ async function regenerate(actor, rounds) {
   const removed = [];
 
   while(total >= 10) {
-    const name = await removePenalty(actor) ?? await removeWorst(actor);
+    const found = await removePenalty(actor) ?? await removeWorst(actor);
 
-    if(!name) break;
+    if(!found) break;
 
-    removed.push(name);
+    removed.push(found.name);
     total -= 10;
   }
 
@@ -190,18 +270,6 @@ export async function passMinute(actor) {
 
 export const needsTime = actor => !!(actor.getFlag(SCOPE, 'affaibli') ?? []).length || (regeneration(actor) > 0 && injured(actor));
 
-export function registerHealth() {
-  Hooks.on('updateCombat', async (combat, changed, options) => {
-    if(game.users.activeGM?.id !== game.user.id) return;
-    if(!('turn' in changed) && !('round' in changed)) return;
-    if(options.direction !== 1) return;
-
-    const previous = combat.combatants.get(combat.previous?.combatantId);
-
-    if(previous?.actor) await endTurn(previous.actor);
-  });
-}
-
 /* ---------- Immunité ---------- */
 
 const IMMUNITES = ['critiques', 'vigueur', 'volonte', 'robustesse', 'descripteurDegats', 'descripteurTout'];
@@ -212,21 +280,30 @@ export const getImmunite = item => foundry.utils.mergeObject({type:'', descripte
 
 const normalise = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
-const immunities = actor => actor?.items ? powersWith(actor, 'immunite').filter(isOn).map(getImmunite) : [];
+const immunities = actor => actor?.items ? powersWith(actor, 'immunite').filter(isOn).map(i => ({...getImmunite(i), half:modValue(i, 'metadeEfeito') !== null})) : [];
 
 export const immuneCritical = actor => immunities(actor).some(i => i.type === 'critiques');
 
 // typeAtk : 'dmg' ou 'affliction' ; save : défense utilisée pour résister
-export function isImmune(actor, typeAtk, save, descripteur) {
+export const isImmune = (actor, typeAtk, save, descripteur) => matching(actor, typeAtk, save, descripteur).some(i => !i.half);
+
+// Limitado à Metade do Efeito: a graduação cai pela metade antes de calcular a CD
+export const isHalfImmune = (actor, typeAtk, save, descripteur) => matching(actor, typeAtk, save, descripteur).some(i => i.half);
+
+function matching(actor, typeAtk, save, descripteur) {
   const wanted = normalise(descripteur);
 
-  return immunities(actor).some(i => {
+  return immunities(actor).filter(i => {
     if(['vigueur', 'volonte', 'robustesse'].includes(i.type)) return i.type === save;
 
     if(!wanted || normalise(i.descripteur) !== wanted) return false;
 
     return i.type === 'descripteurTout' || (i.type === 'descripteurDegats' && typeAtk === 'dmg');
   });
+}
+
+export async function sayHalf(actor) {
+  await say(actor, t('Immunite'), [t('Metade', {name:actor.name})]);
 }
 
 export async function sayImmune(actor) {

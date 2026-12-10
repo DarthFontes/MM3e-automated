@@ -2,8 +2,8 @@
  * Attaques automatiques : un pouvoir peut créer sur son personnage une attaque
  * liée, avec une compétence de combat (rang 0) qui porte le même nom.
  */
-import { attackData, getConfig } from "./afflictions.mjs";
-import { modsOf, modOfEntry } from "./modifiers-list.mjs";
+import { attackData, getConfig, exclusives } from "./afflictions.mjs";
+import { modsOf, modOfEntry, modValue } from "./modifiers-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 
@@ -30,6 +30,9 @@ const MODELES = {
 export function modeleOf(item) {
   const key = item.getFlag(SCOPE, 'attaque') ?? '';
   const mods = modsOf(item).map(m => m.id);
+
+  // Mover Objeto com o extra Dano ataca à distância
+  if(!key && modValue(item, 'danoso') !== null) return 'degats-distance';
 
   if(key.endsWith('-contact') && mods.includes('distanciaAumentada')) return key.replace(/-contact$/, '-distance');
   if(key.endsWith('-distance') && mods.includes('alcanceReduzido')) return key.replace(/-distance$/, '-contact');
@@ -75,6 +78,19 @@ function saveData(item, modele) {
   const config = getWeaken(item);
 
   return {save:config.save, weaken:config.trait, repeat:[0, 1, 2, 3].map(() => ({value:0, status:[]}))};
+}
+
+// Dados da resistência já com os extras: Resistência por Esquiva troca só o primeiro teste
+function afflictionData(item, modele) {
+  const data = saveData(item, modele);
+  const exc = exclusives(item);
+
+  if(exc.esquiva && data.save !== 'esquive') {
+    exc.recuperar = data.save;
+    data.save = 'esquive';
+  }
+
+  return {...data, exc:exc};
 }
 
 // Les créations sont mises à la file pour ne pas écraser les mêmes clés.
@@ -149,11 +165,12 @@ async function build(item) {
   if(modele.fixed?.noRecover) atk.noRecover = true;
 
   if(modele.isAffliction) {
-    const data = saveData(item, modele);
+    const data = afflictionData(item, modele);
 
     atk.save.affliction.type = data.save;
     atk.repeat.affliction = data.repeat;
     atk.weaken = data.weaken;
+    atk.exc = data.exc;
   }
 
   await actor.update({
@@ -176,8 +193,9 @@ async function updateExisting(item, modele) {
   };
 
   if(modele.isAffliction) {
-    const data = saveData(item, modele);
+    const data = afflictionData(item, modele);
 
+    update[`system.attaque.${key}.exc`] = data.exc;
     update[`system.attaque.${key}.weaken`] = data.weaken;
     update[`system.attaque.${key}.save.affliction.type`] = data.save;
     update[`system.attaque.${key}.repeat.affliction`] = data.repeat;

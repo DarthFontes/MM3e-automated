@@ -4,6 +4,13 @@
  *
  * Cada linha: [id, tipo, fixo, valor, efeitos do catálogo separados por espaço]
  */
+// Os que têm a regra aplicada pelo sistema; os demais viram lembrete no chat
+const AUTOMATED = [
+  'resistenciaEsquiva', 'cumulativo', 'condicaoExtra', 'progressivo', 'recuperacaoInstantanea', 'grauLimitado',
+  'estabilizar', 'energizante', 'ressurreicao', 'empatico', 'restaurador', 'metadeEfeito', 'aquatico', 'forcaNormal',
+  'ativo', 'controlados', 'heroico', 'horda', 'multiplosLacaios', 'danoso',
+];
+
 export const EFFECT_MODIFIERS = [
   ['resistenciaEsquiva', 'extra', false, 0, 'Affliction armadilha sono sufocamento controleMental pasmar nulificar'],
   ['concentracaoExtra', 'extra', false, 1, 'Affliction armadilha sono sufocamento controleMental pasmar Enfaiblir nulificar'],
@@ -94,4 +101,4 @@ export const EFFECT_MODIFIERS = [
   ['reconfigLivre', 'extra', false, 2, 'Variavel imitar metamorfo formaAlternativa'],
   ['reconfigReacao', 'extra', false, 3, 'Variavel imitar metamorfo formaAlternativa'],
   ['lento', 'defaut', false, 1, 'Variavel imitar metamorfo formaAlternativa'],
-].map(([id, type, fixe, value, effects]) => ({id, type, fixe, value, auto:false, effects:effects.split(' ')}));
+].map(([id, type, fixe, value, effects]) => ({id, type, fixe, value, auto:AUTOMATED.includes(id), effects:effects.split(' ')}));

@@ -9,7 +9,7 @@ import { WITH_SKILL } from "./advantages.mjs";
 import { applyPreset, enhancedPaths } from "./presets.mjs";
 import { syncAttaque } from "./attaques.mjs";
 import { syncDeplacement } from "./deplacements.mjs";
-import { MODIFIERS, modOfEntry } from "./modifiers-list.mjs";
+import { MODIFIERS, modOfEntry, removableCost } from "./modifiers-list.mjs";
 import { reserveFor } from "./variable.mjs";
 import { listFormas, listAreaDefesas, areaText } from "./area.mjs";
 
@@ -75,6 +75,7 @@ function stateOf(item) {
 export function costOf(base, rank, mods) {
   let perRank = base;
   let fixed = 0;
+  let per5 = 0;
 
   for(const [id, value] of Object.entries(mods)) {
     const mod = MODIFIERS.find(m => m.id === id);
@@ -83,7 +84,8 @@ export function costOf(base, rank, mods) {
 
     const sign = mod.type === 'extra' ? 1 : -1;
 
-    if(mod.fixe) fixed += sign*value;
+    if(id === 'removivel') per5 += value;
+    else if(mod.fixe) fixed += sign*value;
     else perRank += sign*value;
   }
 
@@ -100,7 +102,11 @@ export function costOf(base, rank, mods) {
     label = t('ParGrads', {value:div});
   }
 
-  return {label:label, fixed:fixed, total:Math.max(ranksCost+fixed, 1)};
+  const full = Math.max(ranksCost+fixed, 1);
+  const total = removableCost(full, per5);
+
+  // O desconto do Removível aparece junto dos custos fixos
+  return {label:label, fixed:fixed-(full-total), total:total};
 }
 
 // Exclusivo aparece no seu efeito; marcado, continua visível para não se perder
@@ -115,7 +121,7 @@ function modRow(m, state, label=modName(m.id)) {
     <input type="checkbox" data-mod="${m.id}" ${checked ? 'checked' : ''} style="flex:0 0 auto" />
     <span style="flex:1">${esc(label)}${m.auto ? ' <i class="fas fa-bolt" title="auto"></i>' : ''}</span>
     <input type="number" data-value="${m.id}" value="${value}" style="flex:0 0 42px;width:42px" />
-    <span style="flex:0 0 30px;font-size:0.8em">${m.fixe ? t('Fixo') : t('PorGrad')}</span>
+    <span style="flex:0 0 30px;font-size:0.8em">${m.id === 'removivel' ? t('Por5') : (m.fixe ? t('Fixo') : t('PorGrad'))}</span>
   </label>`;
 }
 

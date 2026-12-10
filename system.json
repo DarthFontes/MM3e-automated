@@ -74,6 +74,5 @@
   "url": "#{URL}#",
   "manifest": "#{MANIFEST}#",
   "download": "#{DOWNLOAD}#",
-  "changelog": "https://raw.githubusercontent.com/Zakarik/foundry-knight/main/changelog.md",
-  "readme": "https://raw.githubusercontent.com/Zakarik/foundry-mm3/main/readme.md"
+  "readme": "https://github.com/DarthFontes/MM3e-automated#readme"
 }
