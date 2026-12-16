@@ -86,7 +86,7 @@ jobs:
             `# The files that will be included.` \
             system.json                          \
             README.md                            \
-            changelog.md                         \
+            Changelog.md                         \
             assets/                              \
             lang/                                \
             module/                              \
