@@ -49,6 +49,12 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
         return this.parent;
     }
 
+    // O extra Efeito Alternativo transforma o poder em um efeito alternativo do arranjo.
+    // Efeitos permanentes não podem ser alternativos (e o extra então não conta).
+    get hasAlternativeExtra() {
+        return Object.values(this.extras ?? {}).some(e => modOfEntry(e)?.id === 'efeitoAlternativo');
+    }
+
     get extraCost() {
         const extras = this.extras;
         const defauts = this.defauts;
@@ -61,6 +67,8 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
             const dataE = extras[e]?.data?.cout;
 
             if(!dataE) continue;
+            // O custo do arranjo vem do campo special (1 alternativo, 2 dinâmico)
+            if(modOfEntry(extras[e])?.id === 'efeitoAlternativo') continue;
             if(dataE.fixe) modfixe += dataE.value;
             else if(!dataE.fixe) modrang += dataE.value;
         }
@@ -320,6 +328,8 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_sanitize() {
+        if(this.special === 'standard' && this.duree !== 'permanent' && this.hasAlternativeExtra) this.special = 'alternatif';
+
         const variantes = this.listEffectsVariantes;
         const effects = this.effects;
 

@@ -127,6 +127,15 @@
 - [ ] **Penetrante** com valor 3: soma 3 pontos no total, não por graduação.
 - [ ] **Resistência Alternativa**: começa em +0 por graduação; mudar para 1 soma 1 por graduação.
 
+### Efeito Alternativo
+
+- [ ] Marcar o extra **Efeito Alternativo** num poder: o poder vira Alternativo (1 PP no total, o custo real aparece como teórico) sem somar o ponto duas vezes.
+- [ ] Escolher o poder principal no seletor da ficha: só aceita se o custo do alternativo não passar o do principal.
+- [ ] Ligar um alternativo desliga o principal e os outros alternativos do mesmo arranjo.
+- [ ] Mudar o seletor para Dinâmico: custa 2 PP e o extra continua marcado.
+- [ ] Poder de duração permanente com o extra: não vira alternativo e o extra não soma custo.
+- [ ] Desmarcar o extra: o poder volta a ser padrão.
+
 ### Exclusivos automatizados (têm o ícone de raio no construtor)
 
 - [ ] Aflição com **Condição Extra**: a aba Automação mostra uma segunda condição por grau, e o alvo recebe as duas.

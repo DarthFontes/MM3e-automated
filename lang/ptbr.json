@@ -672,7 +672,7 @@
       "distanciaAumentada":{"Nom":"Distância Aumentada","Desc":"Perto vira à distância (+1 por graduação); à distância vira percepção (+2). Num ataque de perto, o sistema troca para ataque à distância."},
       "dividido":{"Nom":"Dividido","Desc":"O efeito pode ser dividido em efeitos menores."},
       "duracaoAumentada":{"Nom":"Duração Aumentada","Desc":"Aumenta a duração do efeito."},
-      "efeitoAlternativo":{"Nom":"Efeito Alternativo","Desc":"Substitui um efeito por outro no poder (use o Efeito Alternativo da ficha)."},
+      "efeitoAlternativo":{"Nom":"Efeito Alternativo","Desc":"Troca um efeito por outro em um arranjo: marca o poder como Efeito Alternativo (1 PP, escolha o poder principal na ficha). Não vale para duração permanente."},
       "efeitoSecundario":{"Nom":"Efeito Secundário","Desc":"Um efeito instantâneo funciona uma segunda vez no alvo."},
       "impenetravel":{"Nom":"Impenetrável","Desc":"A resistência ignora efeitos com metade ou menos das graduações dela."},
       "inato":{"Nom":"Inato","Desc":"O efeito não pode ser Nulificado."},

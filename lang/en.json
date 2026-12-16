@@ -672,7 +672,7 @@
       "distanciaAumentada":{"Nom":"Increased Range (rank)","Desc":"Close becomes ranged (+1 per rank); ranged becomes perception (+2). On a close attack the system switches to a ranged attack."},
       "dividido":{"Nom":"Split","Desc":"The effect can be split into several smaller ones."},
       "duracaoAumentada":{"Nom":"Increased Duration","Desc":"Increases the effect's duration."},
-      "efeitoAlternativo":{"Nom":"Alternate Effect","Desc":"Swaps one effect for another in a power."},
+      "efeitoAlternativo":{"Nom":"Alternate Effect","Desc":"Swaps one effect for another in an array: flags the power as an Alternate Effect (1 PP, pick the primary power on the sheet). Not for permanent duration."},
       "efeitoSecundario":{"Nom":"Secondary Effect","Desc":"An instant effect works a second time on the target."},
       "impenetravel":{"Nom":"Impervious","Desc":"A save ignores effects of half its rank or less."},
       "inato":{"Nom":"Innate","Desc":"The effect cannot be Nullified."},
