@@ -321,6 +321,15 @@ body.mm3-dark div.personnage div.totalpp details[open] summary {
   border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
 }
 
+/* Chat: letras brancas (a faixa de graduação continua clara, com texto escuro) */
+body.mm3-dark .chat-message,
+body.mm3-dark .chat-message :not(h4.rank):not(h4.rank *):not(h4.formula):not(h4.formula *) {
+  color: #fff;
+}
+body.mm3-dark .chat-message a {
+  color: #ffd75e;
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);
