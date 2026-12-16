@@ -167,6 +167,12 @@ export async function applyPreset(item, id) {
 
   const update = {[`flags.${SCOPE}.preset`]:active ? id : '', [`flags.${SCOPE}.compose`]:composed};
 
+  // A vantagem Equipamento concede os pontos de equipamento da ficha
+  if(item.type === 'talent') {
+    if(id === 'equipamento') update['system.equipement'] = true;
+    else if(item.getFlag(SCOPE, 'preset') === 'equipamento') update['system.equipement'] = false;
+  }
+
   if(item.type === 'pouvoir' && active && !item.system.listEffectsVariantes?.e0) {
     update['system.listEffectsVariantes.e0'] = item.name;
   }

@@ -164,7 +164,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | De Pé | ✅ Automático | Levante-se como ação livre, sem teste. |
 | Destemido | ✅ Automático | Imune a medo: Intimidação em combate não funciona. |
 | Duro de Matar | ✅ Automático | Estabiliza sozinho na rodada seguinte. |
-| Equipamento | ✅ Automático | Pontos calculados pelo sistema original; marcar a opção na vantagem |
+| Equipamento | ✅ Automático | Existe no construtor e na biblioteca; já marca a opção de equipamento e soma 5 pontos por graduação |
 | Esforço Extraordinário | 🟡 Parcial | Dois benefícios no esforço extra; o custo é cobrado no seu próximo turno. |
 | Interpor-se | 📝 Só lembrete | Uma vez por rodada, receba um ataque no lugar de um aliado. |
 | Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |

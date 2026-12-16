@@ -252,3 +252,10 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - Área: o alcance máximo de uma área à distância não é conferido; o tamanho do Moldável não é desenhado. Um token conta como dentro quando o centro de alguma casa que ele ocupa está na área. A marcação no mapa fica até ser apagada (ou até o mesmo personagem usar outra área).
 - Ação, alcance e duração vêm do efeito e se ajustam na coluna da esquerda da ficha do poder.
 - "Automático" na tabela de cobertura significa que a mecânica principal roda sozinha; detalhes finos ainda ficam por conta da mesa.
+
+### Vantagem Equipamento
+
+- [ ] Construtor de vantagens: escolher **Equipamento** com graduação 3; na ficha, o máximo de pontos de equipamento passa a 15.
+- [ ] Trocar essa vantagem por outra: a opção de equipamento é desmarcada e os pontos somem.
+- [ ] Botão Vantagens → Equipamento: o chat mostra os pontos (5 por graduação).
+- [ ] Importar a biblioteca: a vantagem Equipamento aparece uma única vez.

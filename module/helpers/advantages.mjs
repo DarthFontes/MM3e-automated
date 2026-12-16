@@ -170,6 +170,7 @@ const ACTIONS = {
   },
   dePe:async actor => deleteStatus(actor, 'prone'),
   capanga:async actor => say(actor, t('capanga.Nom'), [t('Points', {value:rankOf(actor, 'capanga')*15})]),
+  equipamento:async actor => say(actor, t('equipamento.Nom'), [t('PontosEquip', {value:rankOf(actor, 'equipamento')*5})]),
   parceiro:async actor => say(actor, t('parceiro.Nom'), [t('Points', {value:rankOf(actor, 'parceiro')*5})]),
   idiomas:async actor => say(actor, t('idiomas.Nom'), [t('Langues', {value:2**Math.max(0, rankOf(actor, 'idiomas')-1)})]),
 };

@@ -6,6 +6,6 @@ export const ADVANTAGES = [
   'artifice', 'atraente', 'bemInformado', 'bemRelacionado', 'contatos', 'empatiaAnimais', 'esconderVista', 'fascinar',
   'fazTudo', 'ferramentas', 'fintaAgil', 'idiomas', 'inimigoFavorito', 'inventor', 'maestriaPericia', 'rastrear', 'ritualista',
   'esforcoSupremo', 'inspirar', 'lideranca', 'sorte', 'sortePrincipiante', 'tomarIniciativa',
-  'avaliacao', 'beneficio', 'capanga', 'dePe', 'destemido', 'duroDeMatar', 'esforcoExtraordinario', 'interpor',
+  'avaliacao', 'beneficio', 'capanga', 'dePe', 'destemido', 'duroDeMatar', 'equipamento', 'esforcoExtraordinario', 'interpor',
   'memoriaEidetica', 'parceiro', 'segundaChance', 'toleranciaMaior', 'trabalhoEquipe', 'transe',
 ];
