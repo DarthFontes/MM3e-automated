@@ -68,7 +68,7 @@ export const EQUIPMENT = [
   {"id":"microfoneEscondido","cat":"geral","cout":1},
   {"id":"microfoneParabolico","cat":"geral","cout":1},
   {"id":"miniRastreador","cat":"geral","cout":1},
-  {"id":"oculosNoturnos","cat":"geral","cout":1},
+  {"id":"oculosNoturnos","cat":"geral","cout":1,"sentidos":{"escuro":true}},
   {"id":"mergulho","cat":"geral","cout":1},
   {"id":"extintor","cat":"geral","cout":1},
   {"id":"gps","cat":"geral","cout":1},

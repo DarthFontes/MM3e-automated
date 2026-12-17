@@ -69,6 +69,14 @@
         <input type="text" class="immunite" data-key="descripteur" value="{{item.immunite.descripteur}}" />
     </label>
 {{/if}}
+{{#if item.sentidos}}
+    {{#each item.sentidos}}
+    <label class="presetBonus">
+        <span>{{localize label}} ({{cost}})</span>
+        <input type="checkbox" class="sentido" data-key="{{id}}" {{#if checked}}checked{{/if}} />
+    </label>
+    {{/each}}
+{{/if}}
 {{#if item.affliction}}
     <label class="presetBonus">
         <span>{{localize 'MM3.AFFLICTION.Resistance'}}</span>

@@ -12,7 +12,7 @@ import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import { proneMod, defenseless, canAct } from "./conditions.mjs";
-import { attackCover, coverOf, canTarget } from "./cover.mjs";
+import { attackCover, coverOf, canTarget, SENSES } from "./cover.mjs";
 import {
   editAtk,
 } from "./editAtk.mjs";
@@ -3897,6 +3897,9 @@ export function loadEffectsContext(context) {
     saves:{vigueur:game.i18n.localize('MM3.DEFENSE.Vigueur'), volonte:game.i18n.localize('MM3.DEFENSE.Volonte')},
   } : null;
   context.item.immunite = context.item.getFlag('mm3e-automated', 'preset') === 'immunite' ? {...getImmunite(context.item), types:listImmunites()} : null;
+  context.item.sentidos = context.item.getFlag('mm3e-automated', 'preset') === 'sentidos'
+    ? Object.entries(SENSES).map(([id, cost]) => ({id:id, cost:cost, label:`MM3.SENTIDOS.${id}`, checked:!!context.item.getFlag('mm3e-automated', 'sentidos')?.[id]}))
+    : null;
   context.item.listArea = {non:game.i18n.localize('MM3.ATKAUTO.Non'), oui:game.i18n.localize('MM3.ATKAUTO.Oui')};
   context.item.listFormas = listFormas();
   context.item.listAreaDefesas = listAreaDefesas();
@@ -3952,6 +3955,14 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
 
     await item.setFlag('mm3e-automated', `enfaiblir.${target.data('key')}`, target.val());
     await syncAttaque(item);
+  });
+
+  html.find('.sentido').change(async ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const target = $(ev.currentTarget);
+
+    await item.setFlag('mm3e-automated', `sentidos.${target.data('key')}`, target.prop('checked'));
   });
 
   html.find('.immunite').change(async ev => {

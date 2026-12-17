@@ -57,7 +57,7 @@ export const POUVOIRS = [
   {id:'nulificar', type:'generaux', cout:1, params:active, preset:'nulificar'},
   {id:'poderCarga', type:'generaux', cout:1, params:active, preset:'poderCarga'},
   {id:'rapidez', type:'generaux', cout:1, params:active, preset:'rapidez'},
-  {id:'sentidos', type:'generaux', cout:1, params:active, preset:'sentidos'},
+  {id:'sentidos', type:'generaux', cout:1, params:permanent, preset:'sentidos'},
   {id:'sentidoRemoto', type:'generaux', cout:1, params:active, preset:'sentidoRemoto'},
   {id:'teleporte', type:'generaux', cout:2, params:active, preset:'teleporte'},
   {id:'transformacao', type:'generaux', cout:2, params:active, preset:'transformacao'},
@@ -153,7 +153,7 @@ async function createEquipment(entry, folder) {
 
   const flags = {};
 
-  for(const key of ['arma', 'armadura', 'escudo']) if(entry[key]) flags[key] = entry[key];
+  for(const key of ['arma', 'armadura', 'escudo', 'sentidos']) if(entry[key]) flags[key] = entry[key];
 
   await Item.create({
     name:name,

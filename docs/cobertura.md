@@ -9,7 +9,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
-| Efeitos de poder | 35 | 11 | 15 | 61 |
+| Efeitos de poder | 35 | 12 | 14 | 61 |
 | Vantagens | 41 | 13 | 20 | 74 |
 
 ## Efeitos de poder
@@ -23,7 +23,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
 | Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
 | Campo de Força | ✅ Automático | +1 de Resistência por graduação enquanto ativo. |
-| Camuflagem | ✅ Automático | Ligada e com graduação 2 ou mais: -5 (Parcial: -2) para quem ataca. O sentido afetado não é conferido |
+| Camuflagem | ✅ Automático | Ligada e com graduação 2 ou mais: -5 (Parcial: -2) para quem ataca. O sentido do atacante é conferido pelo efeito Sentidos |
 | Característica | 📝 Só lembrete | Uma capacidade menor por graduação. |
 | Característica Aumentada | ✅ Automático | Habilidades, defesas e perícias simples |
 | Compreender | 📝 Só lembrete | Entende idiomas, animais, máquinas e outros. |
@@ -67,7 +67,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Rapidez | 📝 Só lembrete | Tarefas de rotina mais rápidas. |
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | A distância máxima não é exibida |
-| Sentidos | 📝 Só lembrete | Sentidos aprimorados ou adicionais. |
+| Sentidos | 🟡 Parcial | Marque no poder o sentido acurado não visual, visão contra camuflagem, infravisão ou visão no escuro: o ataque passa a ignorar a camuflagem correspondente. Os demais sentidos ficam com a mesa. |
 | Sentido Remoto | 📝 Só lembrete | Percebe à distância; os alvos podem notar. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |

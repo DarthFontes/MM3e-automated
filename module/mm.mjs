@@ -553,6 +553,20 @@ Hooks.once('init', async function() {
     label:'MM3.STATUS.CamuflagemTotal',
     img:"icons/svg/invisible.svg",
     origin:'status'
+  },
+  {
+    id:'darkPartial',
+    name:'MM3.STATUS.EscuridaoParcial',
+    label:'MM3.STATUS.EscuridaoParcial',
+    img:"icons/svg/sun.svg",
+    origin:'status'
+  },
+  {
+    id:'darkTotal',
+    name:'MM3.STATUS.EscuridaoTotal',
+    label:'MM3.STATUS.EscuridaoTotal',
+    img:"icons/svg/blind.svg",
+    origin:'status'
   }];
 
   CONFIG.specialStatusEffects = {

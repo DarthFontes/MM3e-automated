@@ -14,9 +14,30 @@ const range = atk => atk?.type === 'combatcontact' ? 'contact' : (atk?.type === 
 
 export const coverOf = actor => on(actor, 'coverTotal') ? TOTAL : (on(actor, 'coverPartial') ? PARTIAL : 0);
 
+// Sentidos que superam camuflagem (graduações do efeito Sentidos entre parênteses)
+export const SENSES = {acurado:2, contra:2, infravisao:1, escuro:2};
+
+// O que o personagem tem marcado nos poderes de Sentidos e no equipamento
+export function sensesOf(actor) {
+  const senses = {};
+
+  for(const item of actor?.items ?? []) {
+    const power = item.type === 'pouvoir' && item.getFlag(SCOPE, 'preset') === 'sentidos';
+
+    if(!power && item.type !== 'equipement') continue;
+
+    for(const [id, has] of Object.entries(item.getFlag(SCOPE, 'sentidos') ?? {})) if(has) senses[id] = true;
+  }
+
+  return senses;
+}
+
 // Invisibilidade e Camuflagem ligadas contam contra a visão
-function fromPowers(actor) {
+function fromPowers(actor, senses) {
   let best = 0;
+
+  // Visão que Contra-Ataca Camuflagem ignora os poderes, não a escuridão nem a névoa.
+  if(senses.contra) return 0;
 
   for(const item of actor?.items ?? []) {
     if(item.type !== 'pouvoir' || !item.system.activate) continue;
@@ -24,8 +45,14 @@ function fromPowers(actor) {
     const preset = item.getFlag(SCOPE, 'preset');
 
     if(preset !== 'camuflagem' && preset !== 'invisibilidade') continue;
+
+    const rank = Number(item.system.cout.rang);
+
     // Camuflagem como Ataque é imposta aos outros; um sentido visual custa 2 graduações.
-    if(preset === 'camuflagem' && (modValue(item, 'ataque') !== null || Number(item.system.cout.rang) < 2)) continue;
+    if(preset === 'camuflagem' && (modValue(item, 'ataque') !== null || rank < 2)) continue;
+
+    // Infravisão é outro sentido visual: só não vê quem se esconde de todos eles.
+    if(senses.infravisao && rank < (preset === 'invisibilidade' ? 2 : 4)) continue;
 
     best = Math.max(best, modValue(item, 'parcial') === null ? TOTAL : PARTIAL);
   }
@@ -34,9 +61,18 @@ function fromPowers(actor) {
 }
 
 export function concealmentOf(target, attacker) {
-  if(on(attacker, 'blind') || on(attacker, 'insensitive') || on(target, 'concealTotal')) return TOTAL;
+  if(on(attacker, 'insensitive')) return TOTAL;
 
-  return Math.max(on(target, 'concealPartial') ? PARTIAL : 0, fromPowers(target));
+  const senses = sensesOf(attacker);
+
+  // Um sentido acurado que não é a visão aponta o alvo apesar de cegueira, escuridão e invisibilidade.
+  if(senses.acurado) return 0;
+  if(on(attacker, 'blind')) return TOTAL;
+
+  const level = (partial, total) => on(target, total) ? TOTAL : (on(target, partial) ? PARTIAL : 0);
+  const dark = senses.escuro || senses.infravisao ? 0 : level('darkPartial', 'darkTotal');
+
+  return Math.max(level('concealPartial', 'concealTotal'), dark, fromPowers(target, senses));
 }
 
 // Ataque Preciso: cada graduação ignora um tipo (cobertura ou camuflagem) em um alcance.
