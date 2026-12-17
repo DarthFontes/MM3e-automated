@@ -125,6 +125,10 @@ export class PersonnageActorSheet extends ActorSheet {
       let linksFilter = [];
 
       if(value) {
+        const {canSwitchArray} = await import("../helpers/rules.mjs");
+
+        if(!await canSwitchArray(this.actor, item)) return;
+
         linksFilter = this.actor.items.filter(itm =>
           (itm.system.link === link && itm._id !== id && link !== '' && (item.system.special === 'alternatif' || itm.system.special === 'alternatif')) ||
           (itm._id === item.system.link && item.system.special === 'alternatif') ||

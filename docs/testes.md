@@ -281,3 +281,12 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] No início do próximo turno o Mestre é perguntado sobre o ponto heroico; sem gastar, o personagem fica Fatigado (depois Exausto, depois Incapacitado).
 - [ ] Usar de novo antes de pagar: pergunta se quer encerrar e pagar (é assim fora de combate).
 - [ ] Com **Esforço Extraordinário**: aparece o segundo benefício e o custo vira Exausto.
+
+## Regras básicas
+
+- [ ] A ficha tem o botão **Regras** com Queda, Teste de equipe e Contra-atacar.
+- [ ] Queda graduação 3: Dano 10, CD 25, com botão de Resistência que aplica ferimento na falha.
+- [ ] Teste de equipe com dois alvos: cada um rola contra CD 10; o próximo teste do líder soma o modificador e o seguinte não.
+- [ ] Contra-atacar escolhendo o poder do alvo e vencendo: o poder do alvo desliga (também quando o jogador não é dono do alvo).
+- [ ] Em combate, trocar de Efeito Alternativo duas vezes no mesmo turno: pede confirmação. No turno seguinte, não pede.
+- [ ] Atacante Desatento: -5 no ataque.

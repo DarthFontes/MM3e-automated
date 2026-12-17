@@ -34,7 +34,7 @@ const say = (actor, title, lines, rolls) => ChatMessage.create({
 
 // Inspiration reçue : s'applique à tous les jets
 // Inspirar e as penalidades de Prejudicado / Desabilitado, em todos os testes
-export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0)+(Number(actor?.getFlag?.(SCOPE, 'esforcoBonus')) || 0)+penalty(actor);
+export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0)+(Number(actor?.getFlag?.(SCOPE, 'esforcoBonus')) || 0)+(Number(actor?.getFlag?.(SCOPE, 'equipe')) || 0)+penalty(actor);
 
 export async function attackBonus(actor) {
   const aim = Number(actor?.getFlag?.(SCOPE, 'mira')) || 0;

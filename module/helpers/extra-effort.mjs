@@ -144,6 +144,9 @@ export function registerExtraEffort() {
 
     const actor = ChatMessage.getSpeakerActor(message.speaker);
 
-    if(actor?.getFlag(SCOPE, 'esforcoBonus')) await actor.unsetFlag(SCOPE, 'esforcoBonus');
+    // O bônus de Teste de Equipe também vale para um teste só
+    for(const flag of ['esforcoBonus', 'equipe']) {
+      if(actor?.getFlag(SCOPE, flag)) await actor.unsetFlag(SCOPE, flag);
+    }
   });
 }

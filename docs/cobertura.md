@@ -229,7 +229,7 @@ Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os constr
 | Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Morto | ✅ Automático | Rolar uma ação pede confirmação (defesas rolam livres). |
 | Tonto, Compelido, Controlado | 🟡 Parcial | Aviso das ações limitadas; o limite não é contado. |
 | Moribundo | ✅ Automático | Fortitude CD 15 ao ganhar a condição e a cada rodada no turno dele; estabiliza com 2 graus, morre com 3 graus de falha somados. |
-| Impedido, Imóvel, Cego, Surdo, Desatento | 📝 Só lembrete | Aparecem na aba Condições; movimento e sentidos ficam com a mesa. |
+| Impedido, Imóvel, Cego, Desatento | ✅ Automático | Impedido e Imóvel limitam o movimento; Cego e Desatento dão -5 nos ataques. Surdo é só lembrete |
 | Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
 
 A aba **Condições** da ficha mostra as condições ativas com ícone e regra, um resumo do que vale agora e permite aplicar ou retirar condições.
@@ -267,3 +267,12 @@ A aba **Condições** da ficha mostra as condições ativas com ícone e regra, 
 ## Esforço extra
 
 Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos sozinhos; Ação, Façanha, Salvamento e Tentar novamente só avisam no chat. A fadiga é cobrada no início do próximo turno.
+
+## Regras básicas (botão Regras da ficha)
+
+| Regra | Situação | Observação |
+|---|---|---|
+| Queda | ✅ Automático | Calcula o Dano e gera o salvamento de Resistência; Queda Segura fica por conta da mesa |
+| Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
+| Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
+| Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |

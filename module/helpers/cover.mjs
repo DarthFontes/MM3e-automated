@@ -33,7 +33,7 @@ function fromPowers(actor) {
 }
 
 export function concealmentOf(target, attacker) {
-  if(on(attacker, 'blind') || on(target, 'concealTotal')) return TOTAL;
+  if(on(attacker, 'blind') || on(attacker, 'insensitive') || on(target, 'concealTotal')) return TOTAL;
 
   return Math.max(on(target, 'concealPartial') ? PARTIAL : 0, fromPowers(target));
 }
