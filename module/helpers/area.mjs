@@ -25,7 +25,7 @@ export const AREA_DEFESAS = ['esquive', 'vigueur', 'robustesse', 'volonte', 'nen
 
 // Graduação de distância -> metros (tabela de medidas do livro)
 const METRES = {'-1':4, 0:8, 1:15, 2:30, 3:60, 4:120, 5:250, 6:500, 7:1000, 8:2000, 9:4000, 10:8000};
-const metres = rank => METRES[rank] ?? 8*Math.pow(2, rank);
+export const metres = rank => METRES[rank] ?? 8*Math.pow(2, rank);
 
 // Largura da Linha e abertura do Cone (comprimento = largura na ponta)
 const LINE_WIDTH = 1.5;
@@ -90,7 +90,7 @@ export function areaSettings(actor, atk) {
 /* ---------- Grid ---------- */
 
 // Pixels por metro, conforme a unidade da cena
-function pxPerMetre() {
+export function pxPerMetre() {
   const dims = canvas.dimensions;
   const perUnit = dims.distancePixels ?? (dims.size/dims.distance);
   const units = String(canvas.scene?.grid?.units ?? canvas.scene?.gridUnits ?? 'm').toLowerCase();
@@ -257,16 +257,16 @@ function flash(shape) {
 }
 
 // Marcação no mapa: Região (v14) ou modelo de medida (v13). A anterior do mesmo ator é apagada.
-async function mark(shape, actor, forma) {
+export async function mark(shape, actor, forma, key='area') {
   const scene = canvas.scene;
   const useRegion = (game.release?.generation ?? 13) >= 14 || !CONFIG.MeasuredTemplate;
   const type = useRegion ? 'Region' : 'MeasuredTemplate';
   const collection = useRegion ? scene.regions : scene.templates;
-  const flags = {[SCOPE]:{area:actor.id}};
+  const flags = {[SCOPE]:{[key]:actor.id}};
   const name = `${actor.name} — ${loc(forma)}`;
 
   try {
-    const old = (collection?.contents ?? []).filter(d => d.getFlag?.(SCOPE, 'area') === actor.id && d.isOwner).map(d => d.id);
+    const old = (collection?.contents ?? []).filter(d => d.getFlag?.(SCOPE, key) === actor.id && d.isOwner).map(d => d.id);
 
     if(old.length) await scene.deleteEmbeddedDocuments(type, old);
   } catch(err) { console.warn(err); }

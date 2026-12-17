@@ -1,3 +1,5 @@
+import { intangibleCheck } from "./power-effects.mjs";
+import { MOVES } from "./power-effects.mjs";
 import { isObject, objectDefense, objectToughness } from "./bases.mjs";
 import { extrasOf, multiBonus, impervious, sayImpervious, afterEffect } from "./attack-extras.mjs";
 import { critThreshold } from "./manoeuvres.mjs";
@@ -2185,6 +2187,13 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     if(armour.ignored) return;
 
     vs = armour.vs;
+
+    const phase = await intangibleCheck(actor, data.atk, kind, vs);
+
+    if(phase.note) await sayImpervious(actor, phase.note);
+    if(phase.ignored) return;
+
+    vs = phase.vs;
   }
   const optDices = getDices();
   const isStacked = isStackedDmg();
@@ -3900,6 +3909,9 @@ export function loadEffectsContext(context) {
   context.item.sentidos = context.item.getFlag('mm3e-automated', 'preset') === 'sentidos'
     ? Object.entries(SENSES).map(([id, cost]) => ({id:id, cost:cost, label:`MM3.SENTIDOS.${id}`, checked:!!context.item.getFlag('mm3e-automated', 'sentidos')?.[id]}))
     : null;
+  context.item.movimentos = context.item.getFlag('mm3e-automated', 'preset') === 'movimento'
+    ? MOVES.map(id => ({id:id, label:`MM3.EFEITOS.Mov_${id}`, value:Number(context.item.getFlag('mm3e-automated', 'movimentos')?.[id]) || 0}))
+    : null;
   context.item.listArea = {non:game.i18n.localize('MM3.ATKAUTO.Non'), oui:game.i18n.localize('MM3.ATKAUTO.Oui')};
   context.item.listFormas = listFormas();
   context.item.listAreaDefesas = listAreaDefesas();
@@ -3955,6 +3967,14 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
 
     await item.setFlag('mm3e-automated', `enfaiblir.${target.data('key')}`, target.val());
     await syncAttaque(item);
+  });
+
+  html.find('.movopt').change(async ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const target = $(ev.currentTarget);
+
+    await item.setFlag('mm3e-automated', `movimentos.${target.data('key')}`, Math.max(0, Number(target.val()) || 0));
   });
 
   html.find('.sentido').change(async ev => {

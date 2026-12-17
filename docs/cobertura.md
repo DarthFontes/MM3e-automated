@@ -9,7 +9,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
-| Efeitos de poder | 35 | 12 | 14 | 61 |
+| Efeitos de poder | 43 | 14 | 4 | 61 |
 | Vantagens | 41 | 13 | 20 | 74 |
 
 ## Efeitos de poder
@@ -19,7 +19,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Absorção de Energia | 🟡 Parcial | Ao ser atingido, ganhe temporariamente uma característica (Usar). Perde 1 por turno. |
 | Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
 | Alongamento | 🟡 Parcial | Estica o corpo; +1 por graduação para agarrar (somado em Agarrar). |
-| Ambiente | 📝 Só lembrete | Altera o ambiente em um raio. |
+| Ambiente | ✅ Automático | Impedir movimento, visibilidade e luz aplicados na área, que segue o token. Calor e frio são lembrete. |
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
 | Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
 | Campo de Força | ✅ Automático | +1 de Resistência por graduação enquanto ativo. |
@@ -29,11 +29,11 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Compreender | 📝 Só lembrete | Entende idiomas, animais, máquinas e outros. |
 | Comunicação | 📝 Só lembrete | Comunica-se à distância. |
 | Controle da Sorte | ✅ Automático | Dê um ponto heroico seu ao alvo marcado. |
-| Controle de Elemento | 📝 Só lembrete | Move e molda um elemento; use como Mover Objeto limitado. |
+| Controle de Elemento | ✅ Automático | Massa e alcance; teste oposto de Força contra o alvo marcado. |
 | Controle de Energia | ✅ Automático | Rajada de energia à distância. |
 | Controle Mental | ✅ Automático | Resistido por Vontade, sem teste de ataque. |
 | Crescimento | ✅ Automático | Sem velocidade e tamanho |
-| Criar | 📝 Só lembrete | Cria objetos sólidos com Resistência igual à graduação. |
+| Criar | ✅ Automático | Coloca na cena um objeto atacável com Resistência (e Impenetrável). Cobertura e aprisionamento ficam com a mesa. |
 | Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |
 | Dano | ✅ Automático | Cria o ataque |
 | Deflexão | ✅ Automático | Role a defesa por um aliado ou por você (mínimo 11 no dado). |
@@ -47,7 +47,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Imitar | 🟡 Parcial | Reserva de graduação x 5 pelo botão Variável para copiar o alvo. |
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
 | Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo |
-| Intangibilidade | 📝 Só lembrete | Forma menos sólida. |
+| Intangibilidade | ✅ Automático | Ligar e desligar a forma; dano físico não atinge (pergunta se é energia nas formas 2 e 3). Falta de Força fica com a mesa. |
 | Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
 | Leitura Mental | ✅ Automático | Teste oposto por Vontade contra o alvo marcado. |
@@ -56,24 +56,24 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Metamorfo | 🟡 Parcial | Assume formas com características: use o botão Variável. |
 | Morfar | 🟡 Parcial | +20 para se disfarçar (aparece em Enganação). |
 | Mover Objeto | 🟡 Parcial | Move objetos com Força igual à graduação. |
-| Movimento | 📝 Só lembrete | Formas especiais de se mover, uma por graduação. |
+| Movimento | 🟡 Parcial | Queda Segura e Deslizar aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
 | Natação | ✅ Automático | Linha de deslocamento |
 | Nulificar | 🟡 Parcial | Teste oposto para desligar um efeito do alvo. |
 | Pasmar | ✅ Automático | Sobrecarrega um sentido do alvo. |
-| Poder de Carga | 📝 Só lembrete | +1 de Força por graduação apenas para carga. |
+| Poder de Carga | ✅ Automático | Mostra a carga máxima com o bônus. |
 | Proteção | ✅ Automático | Bônus em Resistência |
 | Raio | ✅ Automático | Dano à distância |
 | Rajada Mental | ✅ Automático | Dano resistido por Vontade, sem teste de ataque. |
-| Rapidez | 📝 Só lembrete | Tarefas de rotina mais rápidas. |
+| Rapidez | ✅ Automático | Calcula o tempo da tarefa de rotina. |
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | A distância máxima não é exibida |
 | Sentidos | 🟡 Parcial | Marque no poder o sentido acurado não visual, visão contra camuflagem, infravisão ou visão no escuro: o ataque passa a ignorar a camuflagem correspondente. Os demais sentidos ficam com a mesa. |
-| Sentido Remoto | 📝 Só lembrete | Percebe à distância; os alvos podem notar. |
+| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe. A visão em si não é deslocada. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |
 | Supervelocidade | 🟡 Parcial | +4 de iniciativa por graduação e velocidade enquanto ativo. |
-| Teleporte | 📝 Só lembrete | Move-se instantaneamente. |
-| Transformação | 📝 Só lembrete | Transforma objetos tocados. |
+| Teleporte | ✅ Automático | Clique no destino dentro do alcance; estendido deixa tonto e vulnerável. Portal e passageiros ficam com a mesa. |
+| Transformação | ✅ Automático | Limite de massa e teste de Esquiva para itens segurados. |
 | Variável | ✅ Automático | Botão Configurações na linha do poder: menu (montado no construtor, com a reserva) e montagem na hora, com limite da reserva; limites de NP não são conferidos |
 | Velocidade | ✅ Automático | Linha de deslocamento |
 | Voo | ✅ Automático | Linha de deslocamento |

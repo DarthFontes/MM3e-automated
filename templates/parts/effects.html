@@ -77,6 +77,14 @@
     </label>
     {{/each}}
 {{/if}}
+{{#if item.movimentos}}
+    {{#each item.movimentos}}
+    <label class="presetBonus">
+        <span>{{localize label}}</span>
+        <input type="number" class="movopt" data-key="{{id}}" value="{{value}}" min="0" max="3" />
+    </label>
+    {{/each}}
+{{/if}}
 {{#if item.affliction}}
     <label class="presetBonus">
         <span>{{localize 'MM3.AFFLICTION.Resistance'}}</span>

@@ -2,6 +2,7 @@
  * Usages des compétences (Livre de base) : au clic sur une compétence, on choisit
  * entre le jet habituel et un de ses usages, avec DD, résultat et états.
  */
+import { ambientFor } from "./ambient.mjs";
 import { getDices, rollStd } from "./common.mjs";
 import { OPPOSED, opposed, removeFrom, addStatuses, hasTalent, runAction } from "./manoeuvres.mjs";
 import { morphBonus } from "./powers.mjs";
@@ -367,6 +368,9 @@ function fields(actor, use) {
 }
 
 export function openSkill(actor, what, name, total, dataKey={}) {
+  // Ambiente com pouca visibilidade
+  if(what === 'perception') total = Number(total)+ambientFor(actor).perception;
+
   const uses = available(actor, what);
   const label = use => use.manoeuvre || use.action ? game.i18n.localize(`MM3.MANOEUVRE.${use.manoeuvre ?? use.action}`) : t(`${use.id}.Nom`);
   const rank = what === 'expertise' ? null : actor.system.competence?.[what]?.rang;

@@ -29,7 +29,7 @@ const traitCost = path => path.startsWith('system.caracteristique.') ? 2 : (path
 const traitLabel = path => game.i18n.localize(CONFIG.MM3.listmods[path] ?? path);
 
 // Efeitos que ainda pedem escolhas na aba Modificadores do poder
-const needsSetup = entry => /^(affliction|enfaiblir)/.test(entry?.attaque ?? '') || ['immunite', 'sentidos', 'variavel'].includes(entry?.preset);
+const needsSetup = entry => /^(affliction|enfaiblir)/.test(entry?.attaque ?? '') || ['immunite', 'movimento', 'sentidos', 'variavel'].includes(entry?.preset);
 
 // Efeito do catálogo correspondente a um poder já existente
 function stateOf(item) {

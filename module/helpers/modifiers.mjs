@@ -88,7 +88,7 @@ async function run(actor, atk) {
   }
 
   // Lembretes dos demais modificadores (uma vez por ataque)
-  const done = new Set(['acurado', 'impreciso', 'area', 'cansativo', 'distracao', 'inconstante', 'multiataque', 'penetrante', 'efeitoSecundario', 'contagioso', 'indireto', 'seletivo']);
+  const done = new Set(['acurado', 'impreciso', 'area', 'cansativo', 'distracao', 'inconstante', 'multiataque', 'penetrante', 'efeitoSecundario', 'contagioso', 'indireto', 'seletivo', 'afetaIntangivel']);
 
   for(const mod of list) {
     if(done.has(mod.id)) continue;

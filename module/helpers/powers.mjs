@@ -2,6 +2,7 @@
  * Bouton "Poderes" : jets et calculs propres aux effets qui ne sont ni une attaque,
  * ni un bonus, ni un déplacement. Les effets narratifs affichent un rappel.
  */
+import { EFFECT_ACTIONS } from "./power-effects.mjs";
 import { getDices, setStatus } from "./common.mjs";
 import { modValue } from "./modifiers-list.mjs";
 import { POWERS } from "./powers-list.mjs";
@@ -210,17 +211,14 @@ const ACTIONS = {
   },
   duplicacao:(actor, item) => summon(actor, item, true),
   invocar:(actor, item) => summon(actor, item, false),
-  teleporte:info('TeleporteInfo'),
   comunicacao:info('PorteeInfo'),
-  sentidoRemoto:info('SentidoInfo'),
-  ambiente:info('AmbienteInfo'),
-  criar:info('CriarInfo'),
   imortalidade:async (actor, item) => say(actor, item.name, [t('Retour', {rank:Math.max(0, 19-rankOf(item))})]),
   moverObjeto:info('MoverInfo'),
-  rapidez:info('RapidezInfo'),
   alongamento:info('AlongamentoInfo'),
-  poderCarga:info('CargaInfo'),
 };
+
+// Lido na hora do clique: os módulos se importam em círculo
+const actionOf = id => ACTIONS[id] ?? EFFECT_ACTIONS[id];
 
 const manoeuvre = key => game.i18n.localize(`MM3.MANOEUVRE.${key}`);
 
@@ -237,7 +235,7 @@ export function openPowers(actor) {
     const id = presetOf(item);
 
     return `<li style="margin-bottom:8px"><b>${esc(item.name)}</b> (${rankOf(item)}) — ${t(`${id}.Desc`)}
-      <button type="button" data-id="${item.id}" style="width:auto">${t(ACTIONS[id] ? 'Utiliser' : 'Montrer')}</button></li>`;
+      <button type="button" data-id="${item.id}" style="width:auto">${t(actionOf(id) ? 'Utiliser' : 'Montrer')}</button></li>`;
   }).join('')+healthRows(actor);
 
   const dialog = new Dialog({
@@ -270,7 +268,7 @@ export function openPowers(actor) {
 
         const id = presetOf(item);
 
-        if(ACTIONS[id]) await ACTIONS[id](actor, item);
+        if(actionOf(id)) await actionOf(id)(actor, item);
         else await say(actor, item.name, [t(`${id}.Desc`)]);
       });
     },

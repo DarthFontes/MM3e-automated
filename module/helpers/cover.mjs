@@ -2,6 +2,7 @@
  * Cobertura e camuflagem (Livro Básico): parcial -2, total -5 no teste de ataque.
  * A cobertura também soma o mesmo valor à Esquiva contra efeitos de área.
  */
+import { ambientFor } from "./ambient.mjs";
 import { modValue } from "./modifiers-list.mjs";
 import { extrasOf } from "./attack-extras.mjs";
 
@@ -70,7 +71,11 @@ export function concealmentOf(target, attacker) {
   if(on(attacker, 'blind')) return TOTAL;
 
   const level = (partial, total) => on(target, total) ? TOTAL : (on(target, partial) ? PARTIAL : 0);
-  const dark = senses.escuro || senses.infravisao ? 0 : level('darkPartial', 'darkTotal');
+  // Luz do efeito Ambiente: 1 ponto reduz um passo, 2 acabam com a escuridão
+  const light = ambientFor(target).light;
+  const shadow = level('darkPartial', 'darkTotal');
+  const lit = light >= 2 ? 0 : (light === 1 ? (shadow === TOTAL ? PARTIAL : 0) : shadow);
+  const dark = senses.escuro || senses.infravisao ? 0 : lit;
 
   return Math.max(level('concealPartial', 'concealTotal'), dark, fromPowers(target, senses));
 }

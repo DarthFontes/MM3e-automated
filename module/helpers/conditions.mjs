@@ -25,7 +25,10 @@ export function proneMod(attacker, target, atk) {
   const type = atk?.type;
   let mod = 0;
 
-  if(type === 'combatcontact' && on(attacker, 'prone')) mod -= 5;
+  // Deslizar (efeito Movimento): ataca caído sem penalidade
+  const slides = [...attacker?.items ?? []].some(i => i.type === 'pouvoir' && i.system.activate && Number(i.getFlag('mm3e-automated', 'movimentos')?.deslizar) > 0);
+
+  if(type === 'combatcontact' && on(attacker, 'prone') && !slides) mod -= 5;
   if(target && on(target, 'prone') && (type === 'combatcontact' || type === 'combatdistance')) mod += type === 'combatcontact' ? 5 : -5;
 
   return mod;

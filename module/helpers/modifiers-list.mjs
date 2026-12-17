@@ -15,7 +15,7 @@ export const MODIFIERS = [
   // Extras
   ['acurado', 'extra', true, 1, true],
   ['afetaCorporeo', 'extra', true, 1],
-  ['afetaIntangivel', 'extra', true, 1],
+  ['afetaIntangivel', 'extra', true, 1, true],
   ['afetaObjetos', 'extra', false, 1],
   ['afetaOutros', 'extra', false, 1],
   ['afetaTangivel', 'extra', true, 1],

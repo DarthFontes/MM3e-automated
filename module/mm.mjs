@@ -1,4 +1,5 @@
 // Import document classes.
+import { registerPowerEffects } from "./helpers/power-effects.mjs";
 import { MM3Actor } from "./documents/actor.mjs";
 import { MM3Item } from "./documents/item.mjs";
 
@@ -141,6 +142,7 @@ Hooks.once('init', async function() {
   registerTokens();
   registerRecovery();
   registerAttackExtras();
+  registerPowerEffects();
   registerLibrary();
   registerManoeuvres();
   registerVariable();
@@ -566,6 +568,13 @@ Hooks.once('init', async function() {
     name:'MM3.STATUS.EscuridaoTotal',
     label:'MM3.STATUS.EscuridaoTotal',
     img:"icons/svg/blind.svg",
+    origin:'status'
+  },
+  {
+    id:'intangivel',
+    name:'MM3.STATUS.Intangivel',
+    label:'MM3.STATUS.Intangivel',
+    img:"icons/svg/stoned.svg",
     origin:'status'
   }];
 

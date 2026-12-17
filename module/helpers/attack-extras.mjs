@@ -22,6 +22,7 @@ export function extrasOf(actor, atk) {
     contagious:has('contagioso'),
     indirect:has('indireto'),
     selective:has('seletivo'),
+    intangible:mods.filter(m => m.id === 'afetaIntangivel').reduce((acc, m) => acc+m.rank, 0),
   };
 }
 

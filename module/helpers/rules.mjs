@@ -2,6 +2,7 @@
  * Regras básicas do Livro Básico no botão "Regras" da ficha:
  * queda, teste de equipe e contra-ataque.
  */
+import { moveRank } from "./power-effects.mjs";
 import { getDices } from "./common.mjs";
 import { has, rollBonus, spendHeroPoint } from "./advantages.mjs";
 
@@ -31,7 +32,8 @@ async function fall(actor) {
 
   if(!picked) return;
 
-  const damage = fallDamage(picked.rank, picked.caught);
+  // Queda Segura (efeito Movimento)
+  const damage = moveRank(actor, 'queda') ? 0 : fallDamage(picked.rank, picked.caught);
 
   if(!damage) return say(actor, t('Queda'), [t('SemDano')]);
 

@@ -9,6 +9,7 @@
  * ou andar com uma condição que impede o movimento só gera aviso.
  * O rastreador de combate mostra o quanto já foi andado.
  */
+import { ambientFor } from "./ambient.mjs";
 import { on } from "./conditions.mjs";
 import { speedCalc } from "./common.mjs";
 
@@ -37,10 +38,12 @@ export function speedOf(actor) {
   // Esforço extra: +1 de velocidade
   const extra = Number(actor.getFlag?.(SCOPE, 'esforco')?.velocidade) || 0;
 
-  if(extra && !game.settings.get(SCOPE, 'speedcalculate')) return Math.max(0, Number(speedCalc((Number(speed.rang) || 0)+extra)) || 0);
-  if(game.settings.get(SCOPE, 'speedcalculate')) return Math.max(0, Number(speedCalc((Number(speed.rang) || 0)+extra)) || 0);
+  // Ambiente que impede o movimento: graduações de velocidade a menos
+  const slow = ambientFor(actor).slow;
 
-  return Math.max(0, Number(String(speed.round ?? 0).replace(',', '.')) || 0);
+  if(game.settings.get(SCOPE, 'speedcalculate') || extra) return Math.max(0, Number(speedCalc((Number(speed.rang) || 0)+extra-slow)) || 0);
+
+  return Math.max(0, Number(String(speed.round ?? 0).replace(',', '.')) || 0)/2**slow;
 }
 
 // Limites do turno: {action, max, stopped, label}
