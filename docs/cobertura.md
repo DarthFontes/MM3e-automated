@@ -10,7 +10,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
 | Efeitos de poder | 43 | 14 | 4 | 61 |
-| Vantagens | 55 | 13 | 6 | 74 |
+| Vantagens | 58 | 13 | 3 | 74 |
 
 ## Efeitos de poder
 
@@ -122,7 +122,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | Nome | Situação | Observação |
 |---|---|---|
-| Artífice | 📝 Só lembrete | Crie dispositivos mágicos temporários com Especialidade: Magia. |
+| Artífice | ✅ Automático | Como o Inventor, com Especialidade: Magia. |
 | Assustar | ✅ Automático | Perícia Intimidação → Assustar |
 | Atraente | 🟡 Parcial | +2 (+5) em Enganação e Persuasão (marque na rolagem). |
 | Bem Informado | ✅ Automático | Teste para já saber sobre o alvo (uso em Investigação ou Persuasão). |
@@ -136,10 +136,10 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Finta Ágil | ✅ Automático | Finte com Acrobacia, se for melhor (Enganação → Fintar). |
 | Idiomas | 🟡 Parcial | Idiomas adicionais, dobrando por graduação. |
 | Inimigo Favorito | 🟡 Parcial | +2 em Enganação, Intimidação, Intuição e Percepção contra ele (marque na rolagem). |
-| Inventor | 📝 Só lembrete | Crie invenções com Tecnologia. |
+| Inventor | ✅ Automático | Botão Vantagens: projeto, construção, improviso, uso por cena e compra como poder. |
 | Maestria em Perícia | ✅ Automático | Teste de rotina (10) com a perícia escolhida, mesmo sob pressão. |
 | Rastrear | ✅ Automático | Siga rastros (uso em Percepção). |
-| Ritualista | 📝 Só lembrete | Realize rituais com Especialidade: Magia. |
+| Ritualista | ✅ Automático | Como o Inventor, com Especialidade: Magia e os tempos de ritual. |
 | Tontear | ✅ Automático | Enganação ou Intimidação → Tontear |
 | Zombar | ✅ Automático | Enganação → Zombar |
 

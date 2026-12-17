@@ -912,7 +912,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
 
             return !!parent && !!this.items.get(parent);
         };
-        const pouvoir = this.items.filter(item => item.type === 'pouvoir' && !inVariable(item)).reduce((acc, item) => {
+        const pouvoir = this.items.filter(item => item.type === 'pouvoir' && !inVariable(item) && !item.flags?.['mm3e-automated']?.invencao).reduce((acc, item) => {
             const coutToAdd = (item.system.special === 'dynamique' || item.system.special === 'alternatif')
                 ? item.system.cout.total
                 : item.system.cout.totalTheorique;

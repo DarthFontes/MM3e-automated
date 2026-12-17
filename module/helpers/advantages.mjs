@@ -169,6 +169,9 @@ const ACTIONS = {
     await openExtraEffort(actor);
   },
   dePe:async actor => deleteStatus(actor, 'prone'),
+inventor:async actor => (await import("./inventions.mjs")).openInventions(actor, 'inventor'),
+  artifice:async actor => (await import("./inventions.mjs")).openInventions(actor, 'artifice'),
+  ritualista:async actor => (await import("./inventions.mjs")).openInventions(actor, 'ritualista'),
   armaImprovisada:async actor => (await import("./talents-combat.mjs")).improvisedWeapon(actor),
   arremesso:async actor => (await import("./talents-combat.mjs")).improvisedThrow(actor),
   capanga:async actor => say(actor, t('capanga.Nom'), [t('Points', {value:rankOf(actor, 'capanga')*15})]),
