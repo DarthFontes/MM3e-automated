@@ -28,8 +28,14 @@ export function proneMod(attacker, target, atk) {
   // Deslizar (efeito Movimento): ataca caído sem penalidade
   const slides = [...attacker?.items ?? []].some(i => i.type === 'pouvoir' && i.system.activate && Number(i.getFlag('mm3e-automated', 'movimentos')?.deslizar) > 0);
 
-  if(type === 'combatcontact' && on(attacker, 'prone') && !slides) mod -= 5;
-  if(target && on(target, 'prone') && (type === 'combatcontact' || type === 'combatdistance')) mod += type === 'combatcontact' ? 5 : -5;
+  // Luta no Chão: sem o −5 de quem está caído e sem o +5 de quem o ataca de perto
+  const ground = who => [...who?.items ?? []].some(i => i.type === 'talent' && i.getFlag('mm3e-automated', 'preset') === 'lutaNoChao');
+
+  if(type === 'combatcontact' && on(attacker, 'prone') && !slides && !ground(attacker)) mod -= 5;
+  if(target && on(target, 'prone')) {
+    if(type === 'combatcontact' && !ground(target)) mod += 5;
+    if(type === 'combatdistance') mod -= 5;
+  }
 
   return mod;
 }

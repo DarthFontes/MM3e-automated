@@ -1,0 +1,414 @@
+/**
+ * Vantagens de combate do Livro Básico: botões no chat (Agarrar Rápido, Ataque Dominó,
+ * Interpor-se, Redirecionar, Prender Arma, Quebrar Arma), Estrangular, a manobra
+ * quebrar, armas improvisadas, arremesso e Armação.
+ */
+import { getDices, hasStatus, rollAtkTgt } from "./common.mjs";
+import { has, rankOf } from "./advantages.mjs";
+import { grab, disarm, addStatuses, critThreshold } from "./manoeuvres.mjs";
+import { postSave } from "./attack-extras.mjs";
+import { attackCover } from "./cover.mjs";
+import { proneMod, penalty, on } from "./conditions.mjs";
+import { speedOf } from "./movimento.mjs";
+import { isObject, objectDefense } from "./bases.mjs";
+
+const SCOPE = 'mm3e-automated';
+const t = (key, data) => data ? game.i18n.format(`MM3.TALENTO.${key}`, data) : game.i18n.localize(`MM3.TALENTO.${key}`);
+const esc = text => foundry.utils.escapeHTML(String(text ?? ''));
+
+// Armas do equipamento que são arremessadas (itens antigos não têm a marca: vale o nome)
+const THROWN = ['azagaia', 'boleadeira', 'bumerangue', 'shuriken'];
+
+const say = (actor, title, lines, rolls) => ChatMessage.create({
+  speaker:ChatMessage.getSpeaker({actor:actor}),
+  content:`<h3>${title}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
+  ...(rolls ? {rolls:rolls, sound:CONFIG.sounds.dice} : {}),
+});
+
+async function roll(score) {
+  const dices = getDices();
+  const r = new Roll(`${dices.dices} + ${Number(score) || 0}`);
+  await r.evaluate();
+
+  return {total:r.total, die:r.total-(Number(score) || 0), roll:r};
+}
+
+const sceneToken = actor => canvas.scene?.tokens.find(tk => tk.actor?.uuid === actor?.uuid) ?? null;
+const targeted = () => game.user.targets.first()?.document ?? null;
+
+// Espaço entre as bordas dos dois tokens, em pixels
+function gap(a, b) {
+  const size = canvas.grid.size;
+  const axis = (p, s) => Math.max(0, Math.max(a[p], b[p])-Math.min(a[p]+a[s]*size, b[p]+b[s]*size));
+
+  return Math.max(axis('x', 'width'), axis('y', 'height'));
+}
+
+const adjacent = (a, b) => !!a && !!b && gap(a, b) < canvas.grid.size/2;
+
+/* ---------- Maestria em Arremesso ---------- */
+
+export function thrownBonus(actor, atk) {
+  const rank = rankOf(actor, 'arremesso');
+
+  if(!rank || atk?.type !== 'combatdistance') return 0;
+
+  const item = actor.items?.get?.(atk.auto);
+
+  if(item?.type !== 'equipement') return 0;
+
+  const marked = (item.getFlag(SCOPE, 'arma') ?? []).some(w => w.thrown);
+
+  return marked || THROWN.some(id => item.name === game.i18n.localize(`MM3.EQUIP.${id}.Nom`)) ? rank : 0;
+}
+
+/* ---------- Ataques improvisados ---------- */
+
+const skillsOf = (actor, type) => {
+  const list = Object.values(actor.system.competence?.[type]?.list ?? {});
+  const base = type === 'combatcontact' ? 'combativite' : 'dexterite';
+  const out = list.map(s => ({label:s.label, total:s.total ?? 0}));
+
+  out.push({label:game.i18n.localize(CONFIG.MM3.competences[base]), total:actor.system.competence?.[base]?.total ?? 0});
+
+  return out;
+};
+
+// Ataque montado na hora: a arma é um objeto qualquer
+async function improvise(actor, {type, name, bonus}) {
+  const target = targeted();
+
+  if(!target) return ui.notifications.warn(t('Marque'));
+
+  const skills = skillsOf(actor, type);
+  // Arma Improvisada usa a perícia Desarmado
+  const unarmed = Math.max(0, skills.findIndex(s => /desarm|unarm|mains nues|disarm/i.test(s.label)));
+  const choice = await Dialog.prompt({
+    title:name,
+    content:`<div class="form-group"><label>${t('Pericia')}</label><select name="skill">${skills.map((s, i) => `<option value="${i}" ${i === unarmed ? 'selected' : ''}>${esc(s.label)} (${s.total})</option>`).join('')}</select></div>`,
+    callback:html => Number(html.find('select[name=skill]').val()),
+    rejectClose:false,
+  });
+
+  if(choice === null || choice === undefined) return;
+
+  const effect = (Number(actor.system.caracteristique?.force?.total) || 0)+bonus;
+  const atk = foundry.utils.mergeObject(foundry.utils.deepClone(CONFIG.MM3.StdAtk), {
+    _id:foundry.utils.randomID(),
+    label:name,
+    type:type,
+    isDmg:true,
+    isAffliction:false,
+    critique:20,
+    effet:effect,
+    links:{skill:'', pwr:'', ability:''},
+  });
+
+  atk.save.dmg.effet = effect;
+
+  await rollAtkTgt(actor, `${name} (${t('Dano', {value:effect})})`, skills[choice].total, {attaque:atk, strategie:{attaque:0, effet:0}}, target.id);
+}
+
+export const improvisedWeapon = actor => improvise(actor, {type:'combatcontact', name:t('Improvisada'), bonus:rankOf(actor, 'armaImprovisada')-1});
+export const improvisedThrow = actor => improvise(actor, {type:'combatdistance', name:t('Arremesso'), bonus:rankOf(actor, 'arremesso')});
+
+/* ---------- Ataque repetido contra outro alvo ---------- */
+
+// Mesmo bônus e mesmo efeito do primeiro; só as circunstâncias do novo alvo mudam
+async function strikeAgain(data, token, label) {
+  const attacker = await fromUuid(data.actor);
+  const target = token.actor;
+
+  if(!attacker || !target) return;
+
+  const atk = JSON.parse(data.atk);
+  const str = JSON.parse(data.str);
+  const distance = atk.type === 'combatdistance';
+  const object = isObject(target);
+  const defense = object ? objectDefense(target) : Number(distance ? target.system.ddesquive : target.system.ddparade);
+  const result = await roll(data.score+proneMod(attacker, target, atk)+attackCover(attacker, target, atk).mod);
+  const critical = result.die >= critThreshold(attacker, atk);
+  const hit = result.die !== 1 && (critical || result.total >= defense);
+
+  await say(attacker, label, [`${esc(token.name)}: <b>${result.total}</b> / ${defense}`, t(hit ? 'Acertou' : 'Errou')], [result.roll]);
+
+  if(!hit) return;
+
+  const linked = !(atk.links.pwr === '' && atk.links.ability === '');
+  const btn = [['dmg', atk.isDmg], ['affliction', atk.isAffliction]]
+    .filter(([kind, used]) => used && (!object || atk.save[kind].type === 'robustesse'))
+    .map(([kind]) => ({typeAtk:kind, saveType:atk.save[kind].type, vs:Number(linked ? atk.effet : atk.save[kind].effet)+Number(str.effet)+Number(atk.save[kind].defense)}));
+
+  await postSave(attacker, {name:label, btn:btn, atk:data.atk, str:data.str, target:token.id});
+}
+
+/* ---------- Botões nas mensagens de ataque ---------- */
+
+async function quickGrab(data) {
+  const actor = await fromUuid(data.actor);
+  const target = canvas.scene.tokens.find(tk => tk.id === data.target)?.actor;
+
+  if(actor && target) await grab(actor, target, 0, true);
+}
+
+async function domino(data) {
+  const next = targeted();
+
+  if(!next || next.id === data.target) return ui.notifications.warn(t('Marque'));
+
+  const previous = canvas.scene.tokens.find(tk => tk.id === data.target);
+  const attacker = await fromUuid(data.actor);
+
+  // Com uma graduação, só capangas adjacentes ao anterior
+  if(rankOf(attacker, 'ataqueDomino') < 2 && previous && !adjacent(previous, next)) return ui.notifications.warn(t('NaoAdjacente'));
+
+  await strikeAgain({...data, target:next.id}, next, t('Domino'));
+}
+
+async function interpose(data, actor) {
+  const combat = game.combat?.started ? `${game.combat.id}.${game.combat.round}` : null;
+
+  if(combat && actor.getFlag(SCOPE, 'interpor') === combat) return ui.notifications.warn(t('UmaPorRodada'));
+
+  const mine = sceneToken(actor);
+  const ally = canvas.scene.tokens.find(tk => tk.id === data.target);
+  const attacker = await fromUuid(data.actor);
+  const speed = speedOf(actor);
+
+  if(!mine || !ally || !attacker) return;
+
+  if(speed && gap(mine, ally)/canvas.dimensions.size*canvas.dimensions.distance > speed) return ui.notifications.warn(t('Longe'));
+  if(combat) await actor.setFlag(SCOPE, 'interpor', combat);
+
+  await say(actor, t('Interpor'), [t('Interposto', {name:esc(actor.name), ally:esc(ally.name)})]);
+  await postSave(attacker, {name:data.name, btn:data.btn, atk:data.atk, str:data.str, target:mine.id});
+}
+
+async function redirect(data) {
+  const next = targeted();
+  const defender = canvas.scene.tokens.find(tk => tk.id === data.target);
+  const attacker = await fromUuid(data.actor);
+
+  if(!next || next.id === data.target) return ui.notifications.warn(t('Marque'));
+  if(!defender?.actor || !attacker) return;
+  if(!adjacent(defender, next)) return ui.notifications.warn(t('NaoAdjacente'));
+
+  const skill = (actor, key) => Number(actor.system.competence?.[key]?.total) || 0;
+  const a = await roll(skill(defender.actor, 'duperie')+penalty(defender.actor));
+  const d = await roll(Math.max(skill(attacker, 'duperie'), skill(attacker, 'perspicacite'))+penalty(attacker));
+  const success = a.total >= d.total;
+
+  await say(defender.actor, t('Redirecionar'), [`<b>${a.total}</b> / <b>${d.total}</b>`, t(success ? 'Ludibriou' : 'NaoLudibriou')], [a.roll, d.roll]);
+
+  if(success) await strikeAgain(data, next, t('Redirecionar'));
+}
+
+const defending = title => Dialog.confirm({title:title, content:`<p>${t('Defendendo')}</p>`});
+
+const bestClose = actor => Math.max(...skillsOf(actor, 'combatcontact').map(s => s.total));
+
+async function disarmBack(data) {
+  const defender = canvas.scene.tokens.find(tk => tk.id === data.target)?.actor;
+  const attacker = await fromUuid(data.actor);
+
+  if(!defender || !attacker || !await defending(t('PrenderArma'))) return;
+
+  await disarm(defender, attacker, bestClose(defender), Number(defender.system.caracteristique?.force?.total) || 0);
+}
+
+async function breakBack(data) {
+  const defender = canvas.scene.tokens.find(tk => tk.id === data.target)?.actor;
+  const attacker = await fromUuid(data.actor);
+
+  if(!defender || !attacker || !await defending(t('QuebrarArma'))) return;
+
+  await smash(defender, attacker, bestClose(defender));
+}
+
+/* ---------- Quebrar (objeto segurado) ---------- */
+
+export async function smash(actor, target, bonus) {
+  const force = Number(actor.system.caracteristique?.force?.total) || 0;
+  const damage = await Dialog.prompt({
+    title:t('Quebrar'),
+    content:`<div class="form-group"><label>${t('DanoArma')}</label><input type="number" name="damage" value="${force}"/></div>`,
+    callback:html => Number(html.find('input[name=damage]').val()) || 0,
+    rejectClose:false,
+  });
+
+  if(damage === null || damage === undefined) return;
+
+  // Quebrar Aprimorado: sem a penalidade contra objetos segurados
+  const mod = has(actor, 'quebrar') ? 0 : -5;
+  const parade = Number(target.system.ddparade) || 0;
+  const hit = await roll(bonus+mod+penalty(actor)+proneMod(actor, target, {type:'combatcontact'}));
+  const success = hit.die !== 1 && (hit.die === 20 || hit.total >= parade);
+  const lines = [`${esc(actor.name)}: <b>${hit.total}</b> / ${parade}${mod ? ` (${mod})` : ''}`];
+
+  lines.push(success ? t('DanoObjeto', {name:esc(target.name), dc:15+damage}) : t('Errou'));
+
+  await say(actor, t('Quebrar'), lines, [hit.roll]);
+}
+
+/* ---------- Estrangular ---------- */
+
+const held = actor => on(actor, 'restrain') || on(actor, 'tied');
+
+export async function offerChoke(actor, target) {
+  if(!has(actor, 'estrangular')) return;
+
+  await ChatMessage.create({
+    speaker:ChatMessage.getSpeaker({actor:actor}),
+    content:`<p>${t('PodeEstrangular', {name:esc(target.name)})}</p><button type="button" class="btnEstrangular">${t('Estrangular')}</button>`,
+    flags:{[SCOPE]:{estrangular:{actor:actor.uuid, target:target.uuid}}},
+  });
+}
+
+async function startChoke(data) {
+  const actor = await fromUuid(data.actor);
+  const target = await fromUuid(data.target);
+
+  if(!actor?.isOwner || !target) return;
+  if(!game.combat?.started) return ui.notifications.warn(t('SemCombate'));
+
+  const list = (actor.getFlag(SCOPE, 'estrangulando') ?? []).filter(e => e.target !== data.target);
+  // Prende o fôlego por 10 rodadas mais o dobro do Vigor
+  const breath = Math.max(0, 10+2*(Number(target.system.caracteristique?.endurance?.total) || 0));
+
+  await actor.setFlag(SCOPE, 'estrangulando', [...list, {target:data.target, rounds:0, tests:0, breath:breath}]);
+  await say(actor, t('Estrangular'), [t('Sufocando', {name:esc(target.name), rounds:breath})]);
+}
+
+// No fim de cada turno de quem estrangula
+async function onChokeTurn(combat, changed, options) {
+  if(game.users.activeGM?.id !== game.user.id) return;
+  if(!('turn' in changed) && !('round' in changed)) return;
+  if(options.direction !== 1) return;
+
+  const actor = combat.combatants.get(combat.previous?.combatantId)?.actor;
+  const list = actor?.getFlag(SCOPE, 'estrangulando') ?? [];
+
+  if(!list.length) return;
+
+  const next = [];
+
+  for(const entry of list) {
+    const target = await fromUuid(entry.target);
+
+    // Soltou ou escapou
+    if(!target || !held(target)) continue;
+
+    const e = {...entry, rounds:entry.rounds+1};
+
+    next.push(e);
+
+    if(e.rounds <= e.breath) continue;
+
+    if(hasStatus(target, 'neutralized')) {
+      if(!hasStatus(target, 'dying')) {
+        await addStatuses(target, ['dying'], null);
+        await say(target, t('Estrangular'), [t('Moribundo', {name:esc(target.name)})]);
+      }
+
+      continue;
+    }
+
+    const save = await roll((Number(target.system.defense?.vigueur?.total) || 0)+penalty(target));
+    const dc = 10+e.tests;
+    const lines = [`${esc(target.name)}: <b>${save.total}</b> / ${dc}`];
+
+    e.tests += 1;
+
+    if(save.total < dc) {
+      await addStatuses(target, ['neutralized'], null);
+      lines.push(t('Desmaiou'));
+    } else lines.push(t('Aguentou'));
+
+    await say(target, t('Estrangular'), lines, [save.roll]);
+  }
+
+  await actor.setFlag(SCOPE, 'estrangulando', next);
+}
+
+/* ---------- Armação ---------- */
+
+// Quem, além de quem fintou, deve aproveitar: a condição dura até o fim do turno do último aliado
+export async function setUp(actor) {
+  const rank = rankOf(actor, 'armacao');
+  const own = sceneToken(actor);
+
+  if(!rank || !own || !game.combat?.started) return null;
+
+  const allies = game.combat.combatants.filter(c => c.actor && c.actor.uuid !== actor.uuid && c.token?.disposition === own.disposition);
+
+  if(!allies.length) return null;
+
+  const chosen = await Dialog.prompt({
+    title:t('Armacao'),
+    content:`<p>${t('Aliados', {rank:rank})}</p>${allies.map(c => `<p><label><input type="checkbox" value="${c.id}"/> ${esc(c.name)}</label></p>`).join('')}`,
+    callback:html => html.find('input:checked').map((i, el) => el.value).get().slice(0, rank),
+    rejectClose:false,
+  });
+
+  if(!chosen?.length) return null;
+
+  const turns = game.combat.turns;
+  const distance = id => (turns.findIndex(c => c.id === id)-game.combat.turn+turns.length)%turns.length;
+  const picked = allies.filter(c => chosen.includes(c.id)).sort((a, b) => distance(a.id)-distance(b.id));
+
+  return {source:picked.at(-1).actor.uuid, names:picked.map(c => esc(c.name)).join(', ')};
+}
+
+/* ---------- Registro ---------- */
+
+function buttonsFor(data) {
+  const attacker = fromUuidSync(data.actor);
+  const defender = canvas.scene?.tokens.find(tk => tk.id === data.target)?.actor;
+  const list = [];
+
+  if(!attacker || !defender) return list;
+
+  const atk = JSON.parse(data.atk);
+  const item = attacker.items?.get?.(atk.auto);
+  const unarmed = atk.type === 'combatcontact' && !atk.auto && !atk.links?.pwr;
+  const weapon = atk.type === 'combatcontact' && item?.type === 'equipement';
+  const direct = !atk.area?.has;
+
+  if(data.hit) {
+    if(attacker.isOwner && unarmed && has(attacker, 'agarrarRapido')) list.push(['AgarrarRapido', () => quickGrab(data)]);
+    if(attacker.isOwner && direct && has(attacker, 'ataqueDomino')) list.push(['Domino', () => domino(data)]);
+
+    if(direct) {
+      const mine = canvas.scene.tokens.find(tk => tk.actor?.isOwner && tk.id !== data.target && tk.actor.uuid !== data.actor && has(tk.actor, 'interpor'));
+
+      if(mine) list.push(['Interpor', () => interpose(data, mine.actor)]);
+    }
+  } else if(defender.isOwner) {
+    if(direct && has(defender, 'redirecionar')) list.push(['Redirecionar', () => redirect(data)]);
+    if(weapon && has(defender, 'prenderArma')) list.push(['PrenderArma', () => disarmBack(data)]);
+    if(weapon && has(defender, 'quebrarArma')) list.push(['QuebrarArma', () => breakBack(data)]);
+  }
+
+  return list;
+}
+
+export function registerTalents() {
+  Hooks.on('updateCombat', onChokeTurn);
+
+  Hooks.on('renderChatMessage', (message, html) => {
+    const choke = message.flags?.[SCOPE]?.estrangular;
+
+    if(choke) html.find('button.btnEstrangular').click(() => startChoke(choke));
+
+    const data = message.flags?.[SCOPE]?.ataque;
+
+    if(!data) return;
+
+    for(const [key, action] of buttonsFor(data)) {
+      const button = $(`<button type="button">${t(key)}</button>`);
+
+      button.click(action);
+      html.find('.message-content').append(button);
+    }
+  });
+}

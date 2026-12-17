@@ -10,7 +10,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
 | Efeitos de poder | 43 | 14 | 4 | 61 |
-| Vantagens | 41 | 13 | 20 | 74 |
+| Vantagens | 55 | 13 | 6 | 74 |
 
 ## Efeitos de poder
 
@@ -87,15 +87,15 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ação em Movimento | 📝 Só lembrete | Mova-se antes e depois da ação padrão. |
 | Agarrar Aprimorado | 🟡 Parcial | Sem vulnerabilidade ao agarrar; a penalidade para escapar é manual |
 | Agarrar Preciso | ✅ Automático | Destreza no agarrar |
-| Agarrar Rápido | 📝 Só lembrete | Depois de um golpe desarmado, use Agarrar (perícia de Combate Corpo a Corpo) como ação livre. |
+| Agarrar Rápido | ✅ Automático | Botão no chat depois de um golpe desarmado que acerta. |
 | Ambiente Favorito | 🟡 Parcial | +2 de circunstância no ambiente escolhido (marque na rolagem de perícia; em ataque ou defesa, some à mão). |
-| Arma Improvisada | 📝 Só lembrete | Use Combate Corpo-a-Corpo: Desarmado com armas improvisadas; graduações extras dão +1 de dano. |
-| Armação | 📝 Só lembrete | Transfira o benefício de uma perícia de interação para um aliado por graduação. |
+| Arma Improvisada | ✅ Automático | Botão Vantagens: ataque com a perícia Desarmado, Dano = Força + graduações − 1. |
+| Armação | ✅ Automático | Depois de fintar, escolha os aliados que aproveitam. |
 | Ataque à Distância | ✅ Automático | +1 por graduação nas perícias de combate à distância |
 | Ataque Acurado | ✅ Automático | Amplia o limite da manobra para 5 |
 | Ataque Corpo-a-Corpo | ✅ Automático | +1 por graduação nas perícias de combate corpo-a-corpo |
 | Ataque Defensivo | ✅ Automático | Amplia o limite da manobra para 5 |
-| Ataque Dominó | 📝 Só lembrete | Ao incapacitar um capanga, ataque outro adjacente. |
+| Ataque Dominó | ✅ Automático | Botão no chat para repetir o ataque no próximo capanga. |
 | Ataque Imprudente | ✅ Automático | Amplia o limite da manobra para 5 |
 | Ataque Poderoso | ✅ Automático | Amplia o limite da manobra para 5 |
 | Ataque Preciso | ✅ Automático | Botão Vantagens: escolher o que ignorar |
@@ -103,18 +103,18 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Defesa Aprimorada | ✅ Automático | Botão Vantagens → Defender-se |
 | Derrubar Aprimorado | ✅ Automático | Sem penalidade para derrubar e você escolhe a perícia do alvo. |
 | Desarmar Aprimorado | ✅ Automático | Sem penalidade para desarmar. |
-| Esquiva Fabulosa | 📝 Só lembrete | Você não fica vulnerável quando surpreendido. |
-| Estrangular | 📝 Só lembrete | Ao imobilizar um alvo agarrado, ele começa a sufocar. |
+| Esquiva Fabulosa | ✅ Automático | Surpreso não fica vulnerável. |
+| Estrangular | ✅ Automático | Botão depois de agarrar; conta o fôlego e testa a Fortitude. |
 | Evasão | ✅ Automático | +2 (+5 com 2 graduações) em Esquiva contra efeitos de área. |
 | Imobilizar Aprimorado | ✅ Automático | Quem você agarra sofre -5 para escapar. |
 | Iniciativa Aprimorada | ✅ Automático | +4 por graduação |
-| Luta no Chão | 📝 Só lembrete | Sem penalidade por lutar caído. |
-| Maestria em Arremesso | 📝 Só lembrete | +1 de dano por graduação com armas arremessadas. |
+| Luta no Chão | ✅ Automático | Sem −5 caído e sem +5 para quem ataca de perto. |
+| Maestria em Arremesso | ✅ Automático | Dano extra nas armas arremessadas e botão para arremessar objetos. |
 | Mira Aprimorada | ✅ Automático | Dobra o bônus de mirar (Mirar, nas perícias de combate). |
-| Prender Arma | 📝 Só lembrete | Ao se defender com sucesso, tente desarmar como reação. |
-| Quebrar Aprimorado | 📝 Só lembrete | Sem penalidade para atingir objetos segurados. |
-| Quebrar Arma | 📝 Só lembrete | Ao se defender com sucesso, ataque a arma como reação. |
-| Redirecionar | 📝 Só lembrete | Após ludibriar, redirecione um ataque que errou. |
+| Prender Arma | ✅ Automático | Botão no chat quando um ataque com arma erra você. |
+| Quebrar Aprimorado | ✅ Automático | Manobra Quebrar sem a penalidade de −5. |
+| Quebrar Arma | ✅ Automático | Botão no chat quando um ataque com arma erra você. |
+| Redirecionar | ✅ Automático | Botão no chat: teste de Enganação e o ataque vai para outro alvo. |
 | Rolamento Defensivo | ✅ Automático | Respeita vulnerável e sem defesa |
 | Saque Rápido | 📝 Só lembrete | Saque uma arma como ação livre. |
 
@@ -128,7 +128,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Bem Informado | ✅ Automático | Teste para já saber sobre o alvo (uso em Investigação ou Persuasão). |
 | Bem Relacionado | ✅ Automático | Peça favores (uso em Persuasão). |
 | Contatos | ✅ Automático | Obtenha informação em um minuto (uso em Investigação). |
-| Empatia com Animais | 📝 Só lembrete | Use perícias de interação com animais sem a penalidade de -10. |
+| Empatia com Animais | ✅ Automático | Sem a opção de −10 para alvo animal que os demais têm. |
 | Esconder-se à Plena Vista | ✅ Automático | Esconda-se sem distração e sem penalidade. |
 | Fascinar | ✅ Automático | Prenda a atenção com a perícia escolhida (uso na perícia). |
 | Faz-Tudo | ✅ Automático | Use qualquer perícia sem treinamento. |
@@ -166,7 +166,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Duro de Matar | ✅ Automático | Estabiliza sozinho na rodada seguinte. |
 | Equipamento | ✅ Automático | Existe no construtor e na biblioteca; já marca a opção de equipamento e soma 5 pontos por graduação |
 | Esforço Extraordinário | ✅ Automático | Botão Esforço extra: dois benefícios e custo dobrado |
-| Interpor-se | 📝 Só lembrete | Uma vez por rodada, receba um ataque no lugar de um aliado. |
+| Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
 | Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |
 | Parceiro | 🟡 Parcial | Parceiro com 5 pontos por graduação. |
 | Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |

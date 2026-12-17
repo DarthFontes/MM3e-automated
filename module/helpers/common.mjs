@@ -14,6 +14,7 @@ import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import { proneMod, defenseless, canAct } from "./conditions.mjs";
+import { thrownBonus } from "./talents-combat.mjs";
 import { attackCover, coverOf, canTarget, SENSES } from "./cover.mjs";
 import {
   editAtk,
@@ -2005,6 +2006,10 @@ export function setCombinedEffects(token, statusId, active) {
 
           for(let c of changes) {
             const idSE = c.key;
+
+            // Esquiva Fabulosa: surpreso não fica vulnerável
+            if(s === 'surprised' && idSE === 'vulnerability' && token.items?.some(i => i.type === 'talent' && i.getFlag('mm3e-automated', 'preset') === 'esquivaFabulosa')) continue;
+
             const exist = token.statuses.has(idSE);
             const tSE = listStatusEffect.find((se) => se.id === idSE);
 
@@ -2546,6 +2551,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   // Acerto contra alvo Indefeso conta como crítico.
   if(result.hit && !noCrit && defenseless(tokenActor)) result.crit = true;
   let pRoll = {};
+  let attackData = null;
 
   if(result.hit || result.crit) {
     let dSuccess = Math.floor(((roll.total - ddDefense)/5))+1;
@@ -2614,6 +2620,11 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
 
     for(const b of btn) if(b.typeAtk !== 'area') b.vs += bonus;
 
+    // Maestria em Arremesso
+    const thrown = thrownBonus(actor, dataCbt);
+
+    for(const b of btn) if(b.typeAtk === 'dmg') b.vs += thrown;
+
     const atkJson = JSON.stringify({...dataCbt, extras:extras, multiBonus:bonus});
 
     pRoll = {
@@ -2635,7 +2646,9 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     };
 
     await afterEffect(actor, {extras:extras, name:name, btn:btn, atk:atkJson, str:pRoll.dataStr, target:tgt});
+    attackData = {hit:true, atk:atkJson, btn:btn};
   } else {
+    attackData = {hit:false, atk:JSON.stringify({...dataCbt, extras:extras}), btn:[]};
     pRoll = {
       flavor:`${name}`+hidden.note,
       tooltip:await roll.getTooltip(),
@@ -2663,6 +2676,15 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     sound: CONFIG.sounds.dice
   };
   const rMode = game.settings.get("core", "rollMode");
+  // Para os botões das vantagens; a pontuação vai sem as circunstâncias deste alvo
+  rollMsgData.flags = {'mm3e-automated':{ataque:{
+    ...attackData,
+    actor:actor.uuid,
+    target:tgt,
+    name:name,
+    str:JSON.stringify(dataStr),
+    score:total+Number(dataStr.attaque)+mod-proneMod(actor, token?.actor, data.attaque)-hidden.mod,
+  }}};
   const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
 
   await ChatMessage.create(msgData, {

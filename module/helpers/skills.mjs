@@ -130,6 +130,7 @@ const USES = {
     {action:'agarrar'},
     {action:'derrubar'},
     {action:'desarmar'},
+    {action:'quebrar'},
     {action:'mirarPerto'},
   ],
   combatdistance:[
@@ -139,6 +140,7 @@ const USES = {
     {action:'agarrar'},
     {action:'derrubar'},
     {action:'desarmar'},
+    {action:'quebrar'},
     {action:'mirarPerto'},
   ],
   dexterite:[
@@ -165,6 +167,8 @@ function bonuses(actor, what) {
   if(has(actor, 'memoriaEidetica') && what === 'expertise') add('memoriaEidetica', 5);
   if(has(actor, 'toleranciaMaior') && what === 'athletisme') add('toleranciaMaior', 5);
   if(has(actor, 'trabalhoEquipe')) add('trabalhoEquipe', 5);
+  // Animais: -10 nas perícias de interação, a não ser com Empatia com Animais
+  if(!has(actor, 'empatiaAnimais') && ['duperie', 'intimidation', 'persuasion'].includes(what)) list.push({label:game.i18n.localize('MM3.TALENTO.Animal'), value:-10});
   if(what === 'duperie' && morphBonus(actor)) list.push({label:game.i18n.localize('MM3.POWER.morfar.Nom'), value:morphBonus(actor)});
 
   return list;

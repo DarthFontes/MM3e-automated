@@ -6,6 +6,7 @@ import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
 import { has, aim } from "./advantages.mjs";
 import { grabBonus } from "./powers.mjs";
 import { penalty, proneMod } from "./conditions.mjs";
+import { setUp, offerChoke, smash } from "./talents-combat.mjs";
 
 const CLOSE = {type:'combatcontact'};
 import { heal, rollHealing, healOptions } from "./sante.mjs";
@@ -55,7 +56,7 @@ const say = (actor, title, lines) => ChatMessage.create({
 });
 
 // Ajoute les états et mémorise ceux qui doivent disparaître tout seuls.
-export async function addStatuses(target, statuses, source) {
+export async function addStatuses(target, statuses, source, offset=0) {
   const added = [];
 
   for(const status of statuses) {
@@ -68,14 +69,14 @@ export async function addStatuses(target, statuses, source) {
   if(source && added.length && game.combat?.started) {
     const list = target.getFlag(SCOPE, 'temporaires') ?? [];
 
-    await target.setFlag(SCOPE, 'temporaires', [...list, {statuses:added, source:source, round:game.combat.round}]);
+    await target.setFlag(SCOPE, 'temporaires', [...list, {statuses:added, source:source, round:game.combat.round+offset}]);
   }
 }
 
 // Un joueur ne peut pas modifier un adversaire : le MJ actif le fait pour lui.
-export async function applyTo(target, statuses, source) {
-  if(target.isOwner) await addStatuses(target, statuses, source);
-  else if(game.users.activeGM) game.socket.emit(SOCKET, {target:target.uuid, statuses:statuses, source:source});
+export async function applyTo(target, statuses, source, offset=0) {
+  if(target.isOwner) await addStatuses(target, statuses, source, offset);
+  else if(game.users.activeGM) game.socket.emit(SOCKET, {target:target.uuid, statuses:statuses, source:source, offset:offset});
   else ui.notifications.warn(t('SansMJ'));
 }
 
@@ -109,18 +110,24 @@ export async function opposed(actor, target, id, mod=0) {
   if(success) {
     const statuses = manoeuvre.statuses(degre);
 
-    await applyTo(target, statuses, actor.uuid);
+    // Armação: a finta passa para aliados
+    const passed = id === 'fintar' ? await setUp(actor) : null;
+
+    await applyTo(target, statuses, passed?.source ?? actor.uuid, passed ? -1 : 0);
     lines.push(`${t('Reussite')} : ${statuses.map(statusName).join(', ')}`);
+    if(passed) lines.push(`${game.i18n.localize('MM3.TALENTO.Armacao')}: ${passed.names}`);
   } else lines.push(t('Echec'));
 
   await say(actor, t(id), lines);
 }
 
-async function grab(actor, target, bonus) {
+// automatic: Agarrar Rápido, em que o golpe desarmado já serviu de ataque
+export async function grab(actor, target, bonus, automatic=false) {
   const parade = 10+(target.system.defense?.parade?.total ?? 0);
   const hit = await roll(bonus+penalty(actor)+proneMod(actor, target, CLOSE));
-  const touche = hit.die !== 1 && (hit.die >= hit.critique || hit.total >= parade);
-  const lines = [`${actor.name} : <b>${hit.total}</b> / ${parade}`];
+  const touche = automatic || (hit.die !== 1 && (hit.die >= hit.critique || hit.total >= parade));
+  const lines = automatic ? [] : [`${actor.name} : <b>${hit.total}</b> / ${parade}`];
+  let held = false;
 
   if(!touche) lines.push(t('Echec'));
   else {
@@ -143,10 +150,12 @@ async function grab(actor, target, bonus) {
       // Celui qui agrippe est gêné, et vulnérable sans "Saisie améliorée"
       await addStatuses(actor, hasTalent(actor, 'agarrarAprimorado') ? ['decreased'] : ['decreased', 'vulnerability'], null);
       lines.push(`${t('Reussite')} : ${statuses.map(statusName).join(', ')}`);
+      held = true;
     }
   }
 
   await say(actor, t('agarrar'), lines);
+  if(held) await offerChoke(actor, target);
 }
 
 async function cure(actor, item) {
@@ -199,7 +208,7 @@ async function trip(actor, target, bonus) {
   await say(actor, t('derrubar'), lines);
 }
 
-async function disarm(actor, target, bonus, damage) {
+export async function disarm(actor, target, bonus, damage) {
   const lines = [];
 
   if(await strike(actor, target, bonus-(has(actor, 'desarmar') ? 0 : 2), lines)) {
@@ -222,7 +231,7 @@ export async function defend(actor) {
 }
 
 // Manobras de ataque, usadas pelas perícias de combate (e por Luta / Destreza)
-export const COMBAT_ACTIONS = ['agarrar', 'derrubar', 'desarmar', 'mirarPerto', 'mirarLonge'];
+export const COMBAT_ACTIONS = ['agarrar', 'derrubar', 'desarmar', 'quebrar', 'mirarPerto', 'mirarLonge'];
 
 export async function runAction(actor, id, bonus) {
   if(id === 'mirarPerto' || id === 'mirarLonge') return aim(actor, id === 'mirarPerto');
@@ -233,6 +242,7 @@ export async function runAction(actor, id, bonus) {
 
   if(id === 'agarrar') return grab(actor, target, bonus+grabBonus(actor));
   if(id === 'derrubar') return trip(actor, target, bonus);
+  if(id === 'quebrar') return smash(actor, target, bonus);
   if(id === 'desarmar') return disarm(actor, target, bonus, actor.system.caracteristique.force.total);
 }
 
@@ -280,7 +290,7 @@ export function registerManoeuvres() {
       if(!target) return;
       if(data.action === 'heal') await heal(target, data.degres, data.options);
       else if(data.action === 'remove') await removeFrom(target, data.statuses);
-      else if(data.statuses) await addStatuses(target, data.statuses, data.source);
+      else if(data.statuses) await addStatuses(target, data.statuses, data.source, data.offset);
     });
   });
 }
