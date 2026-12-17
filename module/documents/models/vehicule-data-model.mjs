@@ -1,4 +1,5 @@
 import { isSurcharge } from '../../helpers/common-model-management.mjs';
+import { featureCost, vehicleSize } from '../../helpers/bases.mjs';
 
 export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
@@ -72,7 +73,7 @@ export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
                 defense:new NumberField({ initial: 0}),
                 particularite:new NumberField({ initial: 0, min:0}),
                 pouvoir:new NumberField({ initial: 0, min:0}),
-                divers:new NumberField({ initial: 0, min:0}),
+                divers:new NumberField({ initial: 0}),
                 total:new NumberField({ initial: 0, min:0}),
             }),
             attaque:new ObjectField(),
@@ -222,53 +223,8 @@ export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_tailleValue() {
-        let force = 0;
-        let robustesse = 0;
-        let defense = 0;
-        let cout = 0;
-
-        switch(this.taille) {
-            case 'intermediaire':
-            force = 0;
-            robustesse = 5;
-            defense = 0;
-            break;
-
-        case 'grand':
-            force = 4;
-            robustesse = 7;
-            defense = -1;
-            cout = 1;
-            break;
-
-        case 'enorme':
-            force = 8;
-            robustesse = 9;
-            defense = -2;
-            cout = 2;
-            break;
-
-        case 'gigantesque':
-            force = 12;
-            robustesse = 11;
-            defense = -4;
-            cout = 3;
-            break;
-
-        case 'colossal':
-            force = 16;
-            robustesse = 13;
-            defense = -8;
-            cout = 4;
-            break;
-
-        case 'titanesque':
-            force = 20;
-            robustesse = 15;
-            defense = -10;
-            cout = 5;
-            break;
-        }
+        // Livro em português: -2 de Defesa por categoria acima de Médio
+        const {force, robustesse, defense, cout} = vehicleSize(this.taille);
 
         Object.defineProperty(this.caracteristique.force, 'base', {
             value: force,
@@ -336,15 +292,22 @@ export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_cout() {
-        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + ((item.system.special === 'dynamique' && item.system.link !== '') || item.system.special === 'alternatif') ? item.system.cout.total : item.system.cout.totalTheorique, 0);
+        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + (((item.system.special === 'dynamique' && item.system.link !== '') || item.system.special === 'alternatif') ? item.system.cout.total : item.system.cout.totalTheorique), 0);
         let cout = this.cout;
 
         Object.defineProperty(cout, 'pouvoir', {
             value: pouvoir,
         });
 
+        const liste = featureCost(this.actor);
+
+        Object.defineProperty(cout, 'liste', {
+            value: liste,
+            configurable: true,
+        });
+
         Object.defineProperty(cout, 'total', {
-            value: cout.taille+cout.force+cout.vitesse+cout.robustesse+cout.defense+cout.particularite+cout.pouvoir+cout.divers,
+            value: liste+cout.taille+cout.force+cout.vitesse+cout.robustesse+cout.defense+cout.particularite+cout.pouvoir+cout.divers,
         });
     }
 

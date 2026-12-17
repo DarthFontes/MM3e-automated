@@ -1,4 +1,5 @@
 
+import { payBase, isObject } from "../helpers/bases.mjs";
 import toggler from '../helpers/toggler.js';
 import { openConstrutor, openVantagem } from '../helpers/construtor.mjs';
 import { conditionsContext } from '../helpers/conditions.mjs';
@@ -535,6 +536,15 @@ __preparePhisicalDescription(context) {
   }
 
   /** @inheritdoc */
+  // Veículo ou quartel-general arrastado para a ficha: pago com pontos de equipamento
+  async _onDropActor(event, data) {
+    const base = await fromUuid(data.uuid);
+
+    if(this.actor.isOwner && isObject(base)) return payBase(this.actor, base);
+
+    return super._onDropActor(event, data);
+  }
+
   async _onDrop(event) {
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;

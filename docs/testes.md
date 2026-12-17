@@ -300,3 +300,14 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Arrastar **Granada flashbang** ou **Taser**: o salvamento aplica as condições.
 - [ ] Apagar o item: o ataque some junto.
 - [ ] **Cota de malha**: Resistência +3; com Proteção de poder maior, não soma. **Escudo médio**: +2 em Esquiva e Aparar.
+
+## Veículos e quartéis-generais
+
+- [ ] Botão da biblioteca cria as pastas de atores "Veículos" (31) e "Quartéis-Generais" (9)
+- [ ] O custo de cada modelo na ficha é o da tabela do livro (Tanque 65, Carro 8, Base lunar 28)
+- [ ] "Escolher características" lista as opções, soma o custo e mostra os nomes na ficha
+- [ ] Ficha com dois ou mais poderes soma o custo de todos
+- [ ] Atacar um veículo usa a "CD para acertar" da ficha; o botão de Resistência funciona
+- [ ] Atacar um quartel-general não dá erro (CD 10, teste de Resistência)
+- [ ] Arma de veículo rola ataque; arma de área pede Esquiva com CD 10 + Área
+- [ ] Arrastar um veículo para a ficha do personagem pergunta os pontos e cria o equipamento

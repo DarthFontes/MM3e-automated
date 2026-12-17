@@ -1,3 +1,4 @@
+import { isObject, objectDefense, objectToughness } from "./bases.mjs";
 import { critThreshold } from "./manoeuvres.mjs";
 import { listDeplacements, syncDeplacement } from "./deplacements.mjs";
 import { loadAfflictionContext, recordAffliction, recordWeaken, afflictionDegree } from "./afflictions.mjs";
@@ -2464,11 +2465,13 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   const tokenActor = token?.actor ?? {};
   const tokenData = tokenActor?.system ?? {ddparade:0, ddesquive:0};
   const resultDie = roll.total-total-dataStr.attaque;
-  const parade = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.ddparade);
-  const esquive = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.ddesquive);
-  const robustesse = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.defense.robustesse.total)+10;
-  const vigueur = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.defense.vigueur.total)+10;
-  const volonte = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.defense.volonte.total)+10;
+  // Veículos e quartéis-generais são objetos: só fazem teste de Resistência.
+  const objet = isObject(tokenActor);
+  const parade = objet ? objectDefense(tokenActor) : Number(tokenData.ddparade);
+  const esquive = objet ? objectDefense(tokenActor) : Number(tokenData.ddesquive);
+  const robustesse = objet ? objectToughness(tokenActor)+10 : Number(tokenData.defense.robustesse.total)+10;
+  const vigueur = objet ? objectDefense(tokenActor) : Number(tokenData.defense.vigueur.total)+10;
+  const volonte = objet ? objectDefense(tokenActor) : Number(tokenData.defense.volonte.total)+10;
   const sCritique = critThreshold(actor, dataCbt);
   const noCrit = dataCbt.settings.nocrit || immuneCritical(tokenActor);
   const isArea = dataCbt?.area?.has ?? false;
@@ -2524,7 +2527,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
 
     let btn = [];
 
-    if(isArea && tokenActor.type !== 'vehicule') {
+    if(isArea && !objet) {
       btn.push({
         typeAtk:'area',
         target:tgt,
@@ -2532,7 +2535,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
         vs:10+Number(areaBase)+Number(dataCbt.effet)+Number(dataStr.effet),
       });
     } else if(isDmg && isAffliction) {
-      if(tokenActor.type === 'vehicule') {
+      if(objet) {
         if(saveType === 'robustesse') {
           btn.push({
             typeAtk:'dmg',
@@ -2565,14 +2568,14 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
           vs:Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense),
         });
       }
-    } else if(isDmg && (tokenActor.type !== 'vehicule' || (tokenActor.type === 'vehicule' && saveType === 'robustesse'))) {
+    } else if(isDmg && (!objet || saveType === 'robustesse')) {
       btn.push({
         typeAtk:'dmg',
         target:tgt,
         saveType:saveType,
         vs:dataCbt.links.pwr === "" && dataCbt.links.ability === "" ? Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense) : Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense),
       });
-    } else if(isAffliction && (tokenActor.type !== 'vehicule' || (tokenActor.type === 'vehicule' && saveAffliction === 'robustesse'))) {
+    } else if(isAffliction && (!objet || saveAffliction === 'robustesse')) {
       btn.push({
         typeAtk:'affliction',
         target:tgt,

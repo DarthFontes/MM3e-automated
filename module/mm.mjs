@@ -14,6 +14,7 @@ import { EquipementItemSheet } from "./sheets/equipement-item-sheet.mjs";
 // Import model classes.
 import { PersonnageDataModel } from "./documents/models/personnage-data-model.mjs";
 import { VehiculeDataModel } from "./documents/models/vehicule-data-model.mjs";
+import { isObject, objectToughness } from "./helpers/bases.mjs";
 import { QGDataModel } from "./documents/models/qg-data-model.mjs";
 import { PouvoirDataModel } from "./documents/models/pouvoir-data-model.mjs";
 import { TalentDataModel } from "./documents/models/talent-data-model.mjs";
@@ -1300,7 +1301,7 @@ Hooks.on('renderChatMessage', (message, html, data) => {
 
       const tokenActor = token.actor;
       const tokenData = tokenActor.system;
-      const saveScore = tokenActor.type === 'vehicule' ? tokenData.caracteristique[savetype].total : tokenData.defense[savetype].total;
+      const saveScore = isObject(tokenActor) ? objectToughness(tokenActor) : tokenData.defense[savetype].total;
       const name = `${game.i18n.localize(CONFIG.MM3.defenses[savetype])}`;
 
       rollVs(tokenActor, name, saveScore, vs, {typeAtk:typeAtk, atk:dataAtk, str:dataStr, tkn:token}, {alt:hasAlt});

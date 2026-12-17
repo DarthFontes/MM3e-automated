@@ -5,6 +5,7 @@ import { applyPreset } from "./presets.mjs";
 import { ADVANTAGES } from "./advantages.mjs";
 import { createModifiers } from "./modifiers.mjs";
 import { EQUIPMENT } from "./equipment-list.mjs";
+import { createBases } from "./bases.mjs";
 
 const SCOPE = 'mm3e-automated';
 const ICONS = 'systems/mm3e-automated/assets/icons';
@@ -186,6 +187,8 @@ async function createLibrary() {
     categories[entry.cat] ??= await getFolder(game.i18n.localize(`MM3.EQUIP.${entry.cat}`), gear.id);
     total += await createEquipment(entry, categories[entry.cat]);
   }
+
+  total += await createBases();
 
   ui.notifications.info(game.i18n.format('MM3.BIBLIOTHEQUE.Fini', {total:total}));
 }

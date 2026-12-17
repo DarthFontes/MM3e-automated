@@ -113,9 +113,9 @@ MM3.vehicule = {
 }
 
 MM3.tailles = {
-    "titanesque":"MM3.TAILLE.Titanesque",
+    "titanesque":"MM3.TAILLE.Incrivel",
     "colossal":"MM3.TAILLE.Colossal",
-    "gigantesque":"MM3.TAILLE.Gigantesque",
+    "gigantesque":"MM3.TAILLE.Descomunal",
     "enorme":"MM3.TAILLE.Enorme",
     "grand":"MM3.TAILLE.Grand",
     "intermediaire":"MM3.TAILLE.Intermediaire",

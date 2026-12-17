@@ -279,4 +279,4 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 
 ## Equipamento
 
-A biblioteca cria as armas, explosivos, proteções e itens gerais do Livro Básico. Armas geram o ataque sozinhas; armaduras e escudos contam enquanto estão na ficha (só o maior). Coletes limitados a balístico, Multiataque, acessórios e itens gerais ficam por conta da mesa. Veículos e quartéis-generais não entram.
+A biblioteca cria as armas, explosivos, proteções e itens gerais do Livro Básico. Armas geram o ataque sozinhas; armaduras e escudos contam enquanto estão na ficha (só o maior). Coletes limitados a balístico, Multiataque, acessórios e itens gerais ficam por conta da mesa. O mesmo botão cria os 31 veículos e os 9 quartéis-generais prontos (como atores), com as armas dos veículos. As fichas somam as características escolhidas, e arrastar um veículo ou QG para a ficha do personagem lança o custo nos pontos de equipamento. Resistência Impenetrável, Multiataque, Teleguiado e os efeitos das características ficam por conta da mesa.

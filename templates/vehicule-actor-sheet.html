@@ -39,8 +39,12 @@
                 <span class="score">{{systemData.cout.particularite}}</span>
             </div>
             <div class="line">
+                <span class="label">+ {{localize "MM3.BASES.Escolhidas"}}</span>
+                <span class="score">{{systemData.cout.liste}}</span>
+            </div>
+            <div class="line">
                 <span class="label">+ {{localize "MM3.Divers"}}</span>
-                <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" min="0"/>
+                <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}"/>
             </div>
         </details>
 
@@ -98,6 +102,7 @@
                 </div>
 
                 <div class="col">
+                    <p><strong>{{localize "MM3.BASES.CDAcertar"}}: {{hitDC}}</strong></p>
                     <div class="vitesse">
                         <span class="header">{{localize "MM3.Coutvitesse"}}</span>
                         <input type="number" name="system.cout.vitesse" value="{{systemData.cout.vitesse}}" min="0" />
@@ -114,6 +119,8 @@
                     <span class="header">{{localize "MM3.Particularites"}}</span>
                     <span class="label">{{localize "MM3.Cout"}} :</span>
                     <input type="number" name="system.cout.particularite" value="{{systemData.cout.particularite}}" min="0" />
+                    <a class="chooseFeatures"><i class="fa-solid fa-list-check"></i> {{localize "MM3.BASES.Escolher"}}</a>
+                    <ul>{{#each features}}<li data-tooltip="{{desc}}">{{label}}</li>{{/each}}</ul>
                     {{editor systemData.particularite target="system.particularite" button=true owner=owner editable=editable}}
                 </div>
 

@@ -5,6 +5,7 @@ import {
   speedCalc,
   commonHTML,
 } from "../helpers/common.mjs";
+import { featureList, featureListeners, objectDefense } from "../helpers/bases.mjs";
 
 /**
  * @extends {ActorSheet}
@@ -33,6 +34,7 @@ export class QGActorSheet extends ActorSheet {
     this._prepareSpeed(context);
 
     context.systemData = context.data.system;
+    context.features = featureList(this.actor);
     this._prepareList(context);
 
     return context;
@@ -60,6 +62,7 @@ export class QGActorSheet extends ActorSheet {
 
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
+    featureListeners(html, this.actor);
     html.find('.item-create').click(this._onItemCreate.bind(this));
     commonHTML(html, this.actor, {hasItem:true, hasAtk:true, hasPwr:true, hasStr:true, strInput:`div.details div.strategie input`, hasPP:true, ppName:'cout', hasSpd:true, hasRoll:true, hasAdd:true});
   }

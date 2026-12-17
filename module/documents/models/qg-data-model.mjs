@@ -1,4 +1,5 @@
 import { isSurcharge } from '../../helpers/common-model-management.mjs';
+import { featureCost } from '../../helpers/bases.mjs';
 
 export class QGDataModel extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
@@ -58,7 +59,7 @@ export class QGDataModel extends foundry.abstract.TypeDataModel {
                 robustesse:new NumberField({ initial: 0}),
                 particularite:new NumberField({ initial: 0, min:0}),
                 pouvoir:new NumberField({ initial: 0, min:0}),
-                divers:new NumberField({ initial: 0, min:0}),
+                divers:new NumberField({ initial: 0}),
                 total:new NumberField({ initial: 0, min:0}),
             }),
             attaque:new ObjectField(),
@@ -289,20 +290,27 @@ export class QGDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_cout() {
-        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + ((item.system.special === 'dynamique' && item.system.link !== '') || item.system.special === 'alternatif') ? item.system.cout.total : item.system.cout.totalTheorique, 0);
+        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + (((item.system.special === 'dynamique' && item.system.link !== '') || item.system.special === 'alternatif') ? item.system.cout.total : item.system.cout.totalTheorique), 0);
         const robustesse = this.robustesse;
         let cout = this.cout;
 
         Object.defineProperty(cout, 'robustesse', {
-            value: Math.floor(Math.max((robustesse-6), 0)/2),
+            value: Math.ceil(Math.max((robustesse-6), 0)/2),
         });
 
         Object.defineProperty(cout, 'pouvoir', {
             value: pouvoir,
         });
 
+        const liste = featureCost(this.actor);
+
+        Object.defineProperty(cout, 'liste', {
+            value: liste,
+            configurable: true,
+        });
+
         Object.defineProperty(cout, 'total', {
-            value: cout.taille+cout.robustesse+cout.pouvoir+cout.particularite+cout.divers,
+            value: liste+cout.taille+cout.robustesse+cout.pouvoir+cout.particularite+cout.divers,
         });
     }
 
