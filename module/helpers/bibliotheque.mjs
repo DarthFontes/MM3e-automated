@@ -4,6 +4,7 @@
 import { applyPreset } from "./presets.mjs";
 import { ADVANTAGES } from "./advantages.mjs";
 import { createModifiers } from "./modifiers.mjs";
+import { EQUIPMENT } from "./equipment-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 const ICONS = 'systems/mm3e-automated/assets/icons';
@@ -144,6 +145,27 @@ async function createEntry(entry, type, folder) {
   return 1;
 }
 
+async function createEquipment(entry, folder) {
+  const name = game.i18n.localize(`MM3.EQUIP.${entry.id}.Nom`);
+
+  if(game.items.some(i => i.folder?.id === folder.id && i.name === name)) return 0;
+
+  const flags = {};
+
+  for(const key of ['arma', 'armadura', 'escudo']) if(entry[key]) flags[key] = entry[key];
+
+  await Item.create({
+    name:name,
+    type:'equipement',
+    img:`${ICONS}/equipement.svg`,
+    folder:folder.id,
+    system:{description:`<p>${game.i18n.localize(`MM3.EQUIP.${entry.id}.Desc`)}</p>`, cout:entry.cout},
+    flags:{[SCOPE]:flags},
+  });
+
+  return 1;
+}
+
 async function createLibrary() {
   const root = await getFolder(game.i18n.localize('MM3.BIBLIOTHEQUE.Dossier'));
   const powers = await getFolder(game.i18n.localize('MM3.BIBLIOTHEQUE.Pouvoirs'), root.id);
@@ -156,6 +178,14 @@ async function createLibrary() {
   for(const entry of POUVOIRS) total += await createEntry(entry, 'pouvoir', powers);
   for(const id of ADVANTAGES) total += await createEntry({id:id, preset:id}, 'talent', talents);
   for(const entry of TALENTS) total += await createEntry(entry, 'talent', talents);
+
+  const gear = await getFolder(game.i18n.localize('MM3.EQUIP.Dossier'), root.id);
+  const categories = {};
+
+  for(const entry of EQUIPMENT) {
+    categories[entry.cat] ??= await getFolder(game.i18n.localize(`MM3.EQUIP.${entry.cat}`), gear.id);
+    total += await createEquipment(entry, categories[entry.cat]);
+  }
 
   ui.notifications.info(game.i18n.format('MM3.BIBLIOTHEQUE.Fini', {total:total}));
 }

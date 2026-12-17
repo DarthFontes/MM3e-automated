@@ -121,10 +121,61 @@ function removeUpdate(actor, itemId) {
   return update;
 }
 
+// Armas do equipamento: o dano fica gravado no ataque, somando Força quando for o caso.
+async function buildWeapon(item) {
+  const actor = item.actor;
+  const weapons = item.getFlag(SCOPE, 'arma') ?? [];
+
+  if(Object.values(actor.system.attaque ?? {}).some(a => a.auto === item.id)) return;
+
+  for(const weapon of weapons) {
+    const competence = actor.system.competence[weapon.type];
+    const skillId = foundry.utils.randomID();
+    const label = weapon.suffix ? `${item.name} ${weapon.suffix}` : item.name;
+    const skill = foundry.utils.mergeObject(foundry.utils.deepClone(competence.modele), {_id:skillId, label:label, auto:item.id});
+    const affliction = !!weapon.degres;
+    const atk = foundry.utils.mergeObject(foundry.utils.deepClone(CONFIG.MM3.StdAtk), {
+      _id:foundry.utils.randomID(),
+      auto:item.id,
+      label:label,
+      type:weapon.type,
+      isDmg:!affliction,
+      isAffliction:affliction,
+      critique:weapon.crit ?? 20,
+      effet:weapon.rank,
+      links:{skill:skillId, pwr:'', ability:weapon.ability ?? ''},
+    });
+
+    // Com Força, o efeito é a Força mais o dano da arma
+    atk.mod.atk = weapon.bonus ?? 0;
+    if(weapon.ability) atk.mod.eff = weapon.rank;
+    atk.save.dmg.effet = weapon.rank;
+
+    if(affliction) {
+      atk.save.affliction.type = weapon.save;
+      atk.save.affliction.effet = weapon.rank;
+      atk.repeat.affliction = [...weapon.degres, weapon.degres[weapon.degres.length-1]].map(status => ({value:0, status:[...status]}));
+      if(weapon.noRecover) atk.noRecover = true;
+    }
+
+    // Área: não há teste de ataque
+    if(weapon.area) {
+      atk.area.has = true;
+      atk.settings.noatk = true;
+    }
+
+    await actor.update({
+      [`system.competence.${weapon.type}.list.${nextKey(competence.list)}`]:skill,
+      [`system.attaque.${nextKey(actor.system.attaque)}`]:atk,
+    });
+  }
+}
+
 async function build(item) {
   const actor = item.actor;
 
   if(!actor || actor.type !== 'personnage') return;
+  if(item.type === 'equipement') return buildWeapon(item);
 
   // Un pouvoir d'effet Variable n'a son attaque que lorsqu'il est allumé.
   const off = item.getFlag(SCOPE, 'variable')?.parent && !item.system.activate;
@@ -204,8 +255,10 @@ async function updateExisting(item, modele) {
   await item.actor.update(update);
 }
 
+const hasAttack = item => item.type === 'pouvoir' || (item.type === 'equipement' && !!item.getFlag(SCOPE, 'arma'));
+
 export function syncAttaque(item) {
-  if(item.type !== 'pouvoir') return queue;
+  if(!hasAttack(item)) return queue;
 
   queue = queue.then(() => build(item)).catch(err => console.error(err));
 
@@ -215,7 +268,7 @@ export function syncAttaque(item) {
 export function removeAttaque(item) {
   const actor = item.parent;
 
-  if(item.type !== 'pouvoir' || actor?.type !== 'personnage') return queue;
+  if(!hasAttack(item) || actor?.type !== 'personnage') return queue;
 
   queue = queue.then(async () => {
     const update = removeUpdate(actor, item.id);

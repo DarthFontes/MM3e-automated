@@ -791,6 +791,19 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                 }
             }
 
+            // Equipamento: só a maior armadura ou escudo conta, e não soma com a Proteção de poder.
+            const worn = key => Math.max(0, ...[...this.items].filter(i => i.type === 'equipement').map(i => Number(i.getFlag('mm3e-automated', key)) || 0));
+
+            if(d === 'robustesse') {
+                const power = Object.entries(ranks).reduce((acc, [id, value]) => {
+                    const itm = this.items.get(id);
+
+                    return itm?.type === 'pouvoir' ? acc+(Number(itm.system.cout.rang) || 0)*value : acc;
+                }, 0);
+
+                ranksValue += Math.max(0, worn('armadura')-power);
+            } else if(d === 'esquive' || d === 'parade') ranksValue += worn('escudo');
+
             if(d === 'robustesse') {
                 mod -= this.blessure;
 

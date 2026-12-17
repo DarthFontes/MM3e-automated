@@ -290,3 +290,13 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Contra-atacar escolhendo o poder do alvo e vencendo: o poder do alvo desliga (também quando o jogador não é dono do alvo).
 - [ ] Em combate, trocar de Efeito Alternativo duas vezes no mesmo turno: pede confirmação. No turno seguinte, não pede.
 - [ ] Atacante Desatento: -5 no ataque.
+
+## Biblioteca de equipamentos
+
+- [ ] Botão da biblioteca: aparece a pasta **Equipamentos** com cinco subpastas e 76 itens; importar de novo não duplica.
+- [ ] Arrastar a **Espada** para um personagem: surge um ataque com Força + 3, crítico 19-20, e os pontos de equipamento usados sobem 4.
+- [ ] Arrastar **Pistola leve**: ataque à distância com Dano 3.
+- [ ] Arrastar **Lança-foguetes**: dois ataques (Dano 10 no alvo e Dano 7 em área).
+- [ ] Arrastar **Granada flashbang** ou **Taser**: o salvamento aplica as condições.
+- [ ] Apagar o item: o ataque some junto.
+- [ ] **Cota de malha**: Resistência +3; com Proteção de poder maior, não soma. **Escudo médio**: +2 em Esquiva e Aparar.

@@ -276,3 +276,7 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |
+
+## Equipamento
+
+A biblioteca cria as armas, explosivos, proteções e itens gerais do Livro Básico. Armas geram o ataque sozinhas; armaduras e escudos contam enquanto estão na ficha (só o maior). Coletes limitados a balístico, Multiataque, acessórios e itens gerais ficam por conta da mesa. Veículos e quartéis-generais não entram.
