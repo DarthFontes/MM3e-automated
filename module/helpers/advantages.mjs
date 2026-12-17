@@ -6,6 +6,7 @@ import { deleteStatus, setStatus, hasStatus, getDices } from "./common.mjs";
 
 import { ADVANTAGES } from "./advantages-list.mjs";
 import { penalty } from "./conditions.mjs";
+import { choosePrecise } from "./cover.mjs";
 
 const SCOPE = 'mm3e-automated';
 const SOCKET = 'system.mm3e-automated';
@@ -170,6 +171,7 @@ const ACTIONS = {
   },
   dePe:async actor => deleteStatus(actor, 'prone'),
   capanga:async actor => say(actor, t('capanga.Nom'), [t('Points', {value:rankOf(actor, 'capanga')*15})]),
+  ataquePreciso:async actor => choosePrecise(actor, rankOf(actor, 'ataquePreciso')),
   equipamento:async actor => say(actor, t('equipamento.Nom'), [t('PontosEquip', {value:rankOf(actor, 'equipamento')*5})]),
   parceiro:async actor => say(actor, t('parceiro.Nom'), [t('Points', {value:rankOf(actor, 'parceiro')*5})]),
   idiomas:async actor => say(actor, t('idiomas.Nom'), [t('Langues', {value:2**Math.max(0, rankOf(actor, 'idiomas')-1)})]),

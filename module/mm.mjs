@@ -518,6 +518,34 @@ Hooks.once('init', async function() {
     label:'MM3.STATUS.Disabled',
     img:"systems/mm3e-automated/assets/icons/disabled.svg",
     origin:'status'
+  },
+  {
+    id:'coverPartial',
+    name:'MM3.STATUS.CoberturaParcial',
+    label:'MM3.STATUS.CoberturaParcial',
+    img:"icons/svg/shield.svg",
+    origin:'status'
+  },
+  {
+    id:'coverTotal',
+    name:'MM3.STATUS.CoberturaTotal',
+    label:'MM3.STATUS.CoberturaTotal',
+    img:"icons/svg/holy-shield.svg",
+    origin:'status'
+  },
+  {
+    id:'concealPartial',
+    name:'MM3.STATUS.CamuflagemParcial',
+    label:'MM3.STATUS.CamuflagemParcial',
+    img:"icons/svg/cowled.svg",
+    origin:'status'
+  },
+  {
+    id:'concealTotal',
+    name:'MM3.STATUS.CamuflagemTotal',
+    label:'MM3.STATUS.CamuflagemTotal',
+    img:"icons/svg/invisible.svg",
+    origin:'status'
   }];
 
   CONFIG.specialStatusEffects = {

@@ -9,8 +9,8 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
-| Efeitos de poder | 33 | 11 | 17 | 61 |
-| Vantagens | 39 | 14 | 21 | 74 |
+| Efeitos de poder | 35 | 11 | 15 | 61 |
+| Vantagens | 40 | 14 | 20 | 74 |
 
 ## Efeitos de poder
 
@@ -23,7 +23,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
 | Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
 | Campo de Força | ✅ Automático | +1 de Resistência por graduação enquanto ativo. |
-| Camuflagem | 📝 Só lembrete | Camuflagem total contra os sentidos escolhidos. |
+| Camuflagem | ✅ Automático | Ligada e com graduação 2 ou mais: -5 (Parcial: -2) para quem ataca. O sentido afetado não é conferido |
 | Característica | 📝 Só lembrete | Uma capacidade menor por graduação. |
 | Característica Aumentada | ✅ Automático | Habilidades, defesas e perícias simples |
 | Compreender | 📝 Só lembrete | Entende idiomas, animais, máquinas e outros. |
@@ -48,7 +48,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
 | Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo |
 | Intangibilidade | 📝 Só lembrete | Forma menos sólida. |
-| Invisibilidade | 📝 Só lembrete | Camuflagem visual. |
+| Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
 | Leitura Mental | ✅ Automático | Teste oposto por Vontade contra o alvo marcado. |
 | Magia | ✅ Automático | Rajada mágica à distância. |
@@ -98,7 +98,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ataque Dominó | 📝 Só lembrete | Ao incapacitar um capanga, ataque outro adjacente. |
 | Ataque Imprudente | ✅ Automático | Amplia o limite da manobra para 5 |
 | Ataque Poderoso | ✅ Automático | Amplia o limite da manobra para 5 |
-| Ataque Preciso | 📝 Só lembrete | Ignore penalidades de cobertura ou camuflagem (uma opção por graduação). |
+| Ataque Preciso | ✅ Automático | Botão Vantagens: escolher o que ignorar |
 | Crítico Aprimorado | ✅ Automático | Escolher o ataque na vantagem |
 | Defesa Aprimorada | ✅ Automático | Botão Vantagens → Defender-se |
 | Derrubar Aprimorado | ✅ Automático | Sem penalidade para derrubar e você escolhe a perícia do alvo. |

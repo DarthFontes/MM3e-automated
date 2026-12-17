@@ -259,3 +259,15 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Trocar essa vantagem por outra: a opção de equipamento é desmarcada e os pontos somem.
 - [ ] Botão Vantagens → Equipamento: o chat mostra os pontos (5 por graduação).
 - [ ] Importar a biblioteca: a vantagem Equipamento aparece uma única vez.
+
+## Cobertura, camuflagem e invisibilidade
+
+- [ ] No menu de condições do token aparecem Cobertura parcial/total e Camuflagem parcial/total.
+- [ ] Atacar um alvo com Cobertura parcial: -2 no ataque, escrito no nome da rolagem. Total: -5. Cobertura e camuflagem somam.
+- [ ] Alvo com poder **Invisibilidade** ligado: -5 sem marcar nada. Desligar o poder: sem penalidade.
+- [ ] Alvo com **Camuflagem** de graduação 2 ou mais ligada: -5 (com a falha Parcial: -2).
+- [ ] Atacante com a condição Cego: -5.
+- [ ] Alvo caído atacado à distância com cobertura total: -5 no total, não -10.
+- [ ] Área contra um alvo com cobertura: o salvamento de Esquiva ganha +2 ou +5.
+- [ ] Efeito sem teste de ataque e sem área contra alvo com camuflagem total: pede confirmação.
+- [ ] Botão Vantagens → **Ataque Preciso**: escolher as opções (uma por graduação); a penalidade escolhida some. Cobertura total continua valendo.

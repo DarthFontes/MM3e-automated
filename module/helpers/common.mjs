@@ -10,6 +10,7 @@ import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import { proneMod, defenseless, canAct } from "./conditions.mjs";
+import { attackCover, coverOf, canTarget } from "./cover.mjs";
 import {
   editAtk,
 } from "./editAtk.mjs";
@@ -2162,7 +2163,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   // Evasão só vale quando a área é reduzida por Esquiva
   const byDodge = (data?.atk?.area?.defesa ?? 'esquive') === 'esquive';
 
-  score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' && byDodge ? areaBonus(actor) : 0);
+  score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' && byDodge ? areaBonus(actor)+coverOf(actor) : 0);
 
   // Imunidade Limitada à Metade: a CD é calculada com metade da graduação
   const kind = data?.typeAtk;
@@ -2446,7 +2447,8 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   if(!used.ok) return;
 
   // Caído (atacante ou alvo)
-  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque);
+  const hidden = attackCover(actor, token?.actor, data.attaque);
+  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod;
 
   if(alt) {
     ask = await dialogAsk({mod:alt});
@@ -2580,7 +2582,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     }
 
     pRoll = {
-      flavor:name === "" ? " - " : `${name}`,
+      flavor:(name === "" ? " - " : `${name}`)+hidden.note,
       tooltip:await roll.getTooltip(),
       formula:formula,
       result:roll.total,
@@ -2598,7 +2600,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     };
   } else {
     pRoll = {
-      flavor:`${name}`,
+      flavor:`${name}`+hidden.note,
       tooltip:await roll.getTooltip(),
       formula:formula,
       result:roll.total,
@@ -2645,6 +2647,9 @@ export async function rollTgt(actor, name, data, tgt) {
   const saveAffliction = dataCbt.save.affliction.type;
   const saveType = dataCbt.save.dmg.type;
   const areaBase = parseInt(dataCbt?.area?.esquive ?? 0);
+
+  // Área não precisa mirar; os demais efeitos sem ataque precisam.
+  if(!isArea && !await canTarget(actor, actTgt?.actor)) return;
 
   const used = await useModifiers(actor, dataCbt);
 
@@ -2774,7 +2779,8 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
 
   if(!used.ok) return;
 
-  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, null, data.attaque);
+  const hidden = attackCover(actor, null, data.attaque);
+  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, null, data.attaque)+hidden.mod;
 
   if(alt) {
     ask = await dialogAsk({mod:alt});
@@ -2791,7 +2797,7 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
   const resultDie = roll.total-total-dataStr.attaque;
 
   const pRoll = {
-    flavor:name === "" ? " - " : `${name}`,
+    flavor:(name === "" ? " - " : `${name}`)+hidden.note,
     tooltip:await roll.getTooltip(),
     formula:formula,
     result:roll.total,
