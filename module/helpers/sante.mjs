@@ -39,6 +39,9 @@ export function weakened(actor, trait, total) {
 
   if(boost?.trait === trait) total += boost.ranks;
 
+  // Esforço extra: +1 de Força até o próximo turno
+  if(trait === 'caracteristique.force') total += Number(actor?.getFlag(SCOPE, 'esforco')?.forca) || 0;
+
   const entry = (actor?.getFlag(SCOPE, 'affaibli') ?? []).find(e => e.trait === trait);
 
   if(!entry) return total;

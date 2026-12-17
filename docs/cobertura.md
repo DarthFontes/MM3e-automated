@@ -10,7 +10,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
 | Efeitos de poder | 35 | 11 | 15 | 61 |
-| Vantagens | 40 | 14 | 20 | 74 |
+| Vantagens | 41 | 13 | 20 | 74 |
 
 ## Efeitos de poder
 
@@ -165,7 +165,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Destemido | ✅ Automático | Imune a medo: Intimidação em combate não funciona. |
 | Duro de Matar | ✅ Automático | Estabiliza sozinho na rodada seguinte. |
 | Equipamento | ✅ Automático | Existe no construtor e na biblioteca; já marca a opção de equipamento e soma 5 pontos por graduação |
-| Esforço Extraordinário | 🟡 Parcial | Dois benefícios no esforço extra; o custo é cobrado no seu próximo turno. |
+| Esforço Extraordinário | ✅ Automático | Botão Esforço extra: dois benefícios e custo dobrado |
 | Interpor-se | 📝 Só lembrete | Uma vez por rodada, receba um ataque no lugar de um aliado. |
 | Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |
 | Parceiro | 🟡 Parcial | Parceiro com 5 pontos por graduação. |
@@ -263,3 +263,7 @@ A aba **Condições** da ficha mostra as condições ativas com ícone e regra, 
 | Item | Situação | Observação |
 |---|---|---|
 | Tema escuro | ✅ Automático | Preferência de cada usuário nas configurações. As cores vêm de `styles/dark.css`, gerado a partir de `styles/mm.css` por `node tools/tema-escuro.cjs` (rodar de novo quando mm.css mudar). |
+
+## Esforço extra
+
+Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos sozinhos; Ação, Façanha, Salvamento e Tentar novamente só avisam no chat. A fadiga é cobrada no início do próximo turno.

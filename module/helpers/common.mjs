@@ -2856,11 +2856,14 @@ export async function rollPwr(actor, id, dataKey={}) {
     mod = ask?.mod ?? 0;
   }
 
+  // O bônus de esforço extra também vale para testes de poder
+  mod = Number(mod)+(Number(actor.getFlag('mm3e-automated', 'esforcoBonus')) || 0);
+
   const formula = mod === 0 ? `${fDices} + ${rang}` : `${fDices} + ${rang} + ${mod}`;
   const fRoll = mod === 0 ? `${dices} + ${rang}` : `${dices} + ${rang} + ${mod}`;
   const roll = new Roll(fRoll);
   await roll.evaluate();
-  const resultDie = roll.total-rang;
+  const resultDie = roll.total-rang-mod;
 
   const pRoll = {
     flavor:`${name}`,

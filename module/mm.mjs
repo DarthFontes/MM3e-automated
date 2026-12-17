@@ -68,6 +68,7 @@ import { registerLibrary } from "./helpers/bibliotheque.mjs";
 import { registerManoeuvres } from "./helpers/manoeuvres.mjs";
 import { registerVariable } from "./helpers/variable.mjs";
 import { registerAdvantages } from "./helpers/advantages.mjs";
+import { registerExtraEffort } from "./helpers/extra-effort.mjs";
 import { registerPowers } from "./helpers/powers.mjs";
 import { registerModifiers } from "./helpers/modifiers.mjs";
 import { registerConstrutor } from "./helpers/construtor.mjs";
@@ -140,6 +141,7 @@ Hooks.once('init', async function() {
   registerManoeuvres();
   registerVariable();
   registerAdvantages();
+  registerExtraEffort();
   registerPowers();
   registerModifiers();
   registerConstrutor();

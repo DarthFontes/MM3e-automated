@@ -34,7 +34,7 @@ const say = (actor, title, lines, rolls) => ChatMessage.create({
 
 // Inspiration reçue : s'applique à tous les jets
 // Inspirar e as penalidades de Prejudicado / Desabilitado, em todos os testes
-export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0)+penalty(actor);
+export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0)+(Number(actor?.getFlag?.(SCOPE, 'esforcoBonus')) || 0)+penalty(actor);
 
 export async function attackBonus(actor) {
   const aim = Number(actor?.getFlag?.(SCOPE, 'mira')) || 0;
@@ -164,10 +164,9 @@ const ACTIONS = {
     await combatant.update({initiative:highest+1});
   },
   esforcoExtraordinario:async actor => {
-    if(hasStatus(actor, 'exhausted')) return ui.notifications.warn(t('Epuise'));
+    const {openExtraEffort} = await import("./extra-effort.mjs");
 
-    await actor.setFlag(SCOPE, 'esforco', true);
-    await say(actor, t('esforcoExtraordinario.Nom'), [t('EsforcoAviso')]);
+    await openExtraEffort(actor);
   },
   dePe:async actor => deleteStatus(actor, 'prone'),
   capanga:async actor => say(actor, t('capanga.Nom'), [t('Points', {value:rankOf(actor, 'capanga')*15})]),
@@ -241,13 +240,9 @@ async function onTurn(combat, changed, options) {
   }
 
   if(current.getFlag(SCOPE, 'esforco')) {
-    await current.unsetFlag(SCOPE, 'esforco');
+    const {payExtraEffort} = await import("./extra-effort.mjs");
 
-    // Coût doublé : épuisé, ou neutralisé si déjà fatigué
-    const status = hasStatus(current, 'tired') ? 'neutralized' : 'exhausted';
-
-    await setStatus(current, status);
-    await say(current, t('esforcoExtraordinario.Nom'), [t('EsforcoCout', {status:game.i18n.localize(CONFIG.statusEffects.find(e => e.id === status)?.name ?? status)})]);
+    await payExtraEffort(current);
   }
 }
 

@@ -1,3 +1,4 @@
+import { speedCalc } from '../../helpers/common.mjs';
 import { weakened } from "../../helpers/sante.mjs";
 import { isSurcharge } from '../../helpers/common-model-management.mjs';
 import { getFullCarac } from '../../helpers/common.mjs';
@@ -942,8 +943,12 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
     #_vitesse() {
         const find = Object.values(this.vitesse.list).find(itm => itm.selected);
 
+        // Esforço extra: +1 de velocidade até o próximo turno
+        const extra = Number(this.parent.getFlag('mm3e-automated', 'esforco')?.velocidade) || 0;
+        const round = extra ? speedCalc(Number(find.rang)+extra) : find.round;
+
         Object.defineProperty(this.vitesse, 'actuel', {
-            value: game.settings.get("mm3e-automated", "speedcalculate") ? find.rang : find.round,
+            value: game.settings.get("mm3e-automated", "speedcalculate") ? Number(find.rang)+extra : round,
         });
     }
 

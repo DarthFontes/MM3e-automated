@@ -271,3 +271,13 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Área contra um alvo com cobertura: o salvamento de Esquiva ganha +2 ou +5.
 - [ ] Efeito sem teste de ataque e sem área contra alvo com camuflagem total: pede confirmação.
 - [ ] Botão Vantagens → **Ataque Preciso**: escolher as opções (uma por graduação); a penalidade escolhida some. Cobertura total continua valendo.
+
+## Esforço extra
+
+- [ ] A ficha de personagem tem o botão **Esforço extra** no cabeçalho.
+- [ ] Benefício **Bônus +2**: o próximo teste (ataque, perícia, salvamento ou poder) soma 2; o seguinte não.
+- [ ] Benefício **Poder**: a graduação do poder escolhido sobe 1 (e o dano do ataque junto); volta no início do próximo turno. Permanentes e dinâmicos não aparecem na lista.
+- [ ] **Força +1** e **Velocidade +1**: a ficha e a distância de movimento mudam e voltam no turno seguinte.
+- [ ] No início do próximo turno o Mestre é perguntado sobre o ponto heroico; sem gastar, o personagem fica Fatigado (depois Exausto, depois Incapacitado).
+- [ ] Usar de novo antes de pagar: pergunta se quer encerrar e pagar (é assim fora de combate).
+- [ ] Com **Esforço Extraordinário**: aparece o segundo benefício e o custo vira Exausto.
