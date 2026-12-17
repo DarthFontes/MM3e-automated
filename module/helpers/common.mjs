@@ -1,4 +1,5 @@
 import { isObject, objectDefense, objectToughness } from "./bases.mjs";
+import { extrasOf, multiBonus, impervious, sayImpervious, afterEffect } from "./attack-extras.mjs";
 import { critThreshold } from "./manoeuvres.mjs";
 import { listDeplacements, syncDeplacement } from "./deplacements.mjs";
 import { loadAfflictionContext, recordAffliction, recordWeaken, afflictionDegree } from "./afflictions.mjs";
@@ -2164,7 +2165,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   // Evasão só vale quando a área é reduzida por Esquiva
   const byDodge = (data?.atk?.area?.defesa ?? 'esquive') === 'esquive';
 
-  score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' && byDodge ? areaBonus(actor)+coverOf(actor) : 0);
+  score = Number(score)+rollBonus(actor)+(data?.typeAtk === 'area' && byDodge ? areaBonus(actor)+(data?.atk?.extras?.indirect ? 0 : coverOf(actor)) : 0);
 
   // Imunidade Limitada à Metade: a CD é calculada com metade da graduação
   const kind = data?.typeAtk;
@@ -2174,6 +2175,16 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 
     vs = base+Math.floor((Number(vs)-base)/2);
     await sayHalf(actor);
+  }
+
+  // Resistência Impenetrável (e o extra Penetrante)
+  if(kind === 'dmg' || kind === 'affliction') {
+    const armour = impervious(actor, data.atk, kind, vs);
+
+    if(armour.note) await sayImpervious(actor, armour.note);
+    if(armour.ignored) return;
+
+    vs = armour.vs;
   }
   const optDices = getDices();
   const isStacked = isStackedDmg();
@@ -2448,8 +2459,13 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   if(!used.ok) return;
 
   // Caído (atacante ou alvo)
+  const extras = extrasOf(actor, data.attaque);
   const hidden = attackCover(actor, token?.actor, data.attaque);
-  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod;
+  // Multiataque em vários alvos: cada ataque sofre o número de alvos como penalidade
+  const spread = extras.multi && game.user.targets.size > 1 ? game.user.targets.size : 0;
+  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod-spread;
+
+  if(spread) hidden.note += ` (${game.i18n.localize('MM3.EXTRAS.Multiataque')} -${spread})`;
 
   if(alt) {
     ask = await dialogAsk({mod:alt});
@@ -2584,8 +2600,15 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       });
     }
 
+    // Multiataque num só alvo: CD maior conforme os graus de sucesso
+    const bonus = extras.multi && !spread && !isArea ? multiBonus(dSuccess) : 0;
+
+    for(const b of btn) if(b.typeAtk !== 'area') b.vs += bonus;
+
+    const atkJson = JSON.stringify({...dataCbt, extras:extras, multiBonus:bonus});
+
     pRoll = {
-      flavor:(name === "" ? " - " : `${name}`)+hidden.note,
+      flavor:(name === "" ? " - " : `${name}`)+hidden.note+(bonus ? ` (${game.i18n.localize('MM3.EXTRAS.Multiataque')}: ${game.i18n.localize('MM3.ROLL.DD')} +${bonus})` : ''),
       tooltip:await roll.getTooltip(),
       formula:formula,
       result:roll.total,
@@ -2597,10 +2620,12 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       type:traType,
       text:dataCbt.text,
       tgtName:token.actor.name,
-      dataAtk:JSON.stringify(dataCbt),
+      dataAtk:atkJson,
       dataStr:JSON.stringify(dataStr),
       btn:btn,
     };
+
+    await afterEffect(actor, {extras:extras, name:name, btn:btn, atk:atkJson, str:pRoll.dataStr, target:tgt});
   } else {
     pRoll = {
       flavor:`${name}`+hidden.note,
@@ -2652,7 +2677,9 @@ export async function rollTgt(actor, name, data, tgt) {
   const areaBase = parseInt(dataCbt?.area?.esquive ?? 0);
 
   // Área não precisa mirar; os demais efeitos sem ataque precisam.
-  if(!isArea && !await canTarget(actor, actTgt?.actor)) return;
+  const extras = extrasOf(actor, dataCbt);
+
+  if(!isArea && !extras.indirect && !await canTarget(actor, actTgt?.actor)) return;
 
   const used = await useModifiers(actor, dataCbt);
 
@@ -2699,10 +2726,12 @@ export async function rollTgt(actor, name, data, tgt) {
     isSuccess:true,
     text:dataCbt.text,
     tgtName:actTgt.name,
-    dataAtk:JSON.stringify(dataCbt),
+    dataAtk:JSON.stringify({...dataCbt, extras:extras}),
     dataStr:JSON.stringify(dataStr),
     btn:btn
   };
+
+  await afterEffect(actor, {extras:extras, name:name, btn:btn, atk:pRoll.dataAtk, str:pRoll.dataStr, target:tgt});
 
   const rollMsgData = {
     user: game.user.id,

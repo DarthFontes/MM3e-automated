@@ -192,6 +192,12 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 | Inconstante | ✅ Automático | Rola 1d20 antes do ataque; 10 ou menos, o efeito falha. |
 | Cansativo | ✅ Automático | +1 nível de fadiga a cada uso (cansado, exausto, incapacitado). |
 | Distração | ✅ Automático | Fica vulnerável (some no fim do turno seguinte). |
+| Multiataque | ✅ Automático | Um alvo marcado: CD +2 com 2 graus de sucesso, +5 com 3. Vários: cada ataque sofre o número de alvos. Ataque de cobertura fica com a mesa. |
+| Penetrante / Impenetrável | ✅ Automático | Efeito até metade da graduação de Impenetrável não passa; Penetrante atravessa com a própria graduação. |
+| Efeito Secundário | ✅ Automático | Em combate, os botões de resistência voltam no fim do turno do atacante na rodada seguinte. Não acumula. |
+| Contagioso | 🟡 Parcial | Botão no chat: marque quem tocou o alvo e clique. A duração fica com a mesa. |
+| Indireto | 🟡 Parcial | Ignora a cobertura do alvo; o ponto de origem e a surpresa ficam com a mesa. |
+| Seletivo | ✅ Automático | Em efeitos de área, escolhe quem é afetado. |
 | Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. |
 
 O ataque contra vários alvos conta como um só uso (janela de 5 segundos).

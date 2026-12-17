@@ -15,6 +15,7 @@ import { EquipementItemSheet } from "./sheets/equipement-item-sheet.mjs";
 import { PersonnageDataModel } from "./documents/models/personnage-data-model.mjs";
 import { VehiculeDataModel } from "./documents/models/vehicule-data-model.mjs";
 import { isObject, objectToughness } from "./helpers/bases.mjs";
+import { registerAttackExtras } from "./helpers/attack-extras.mjs";
 import { QGDataModel } from "./documents/models/qg-data-model.mjs";
 import { PouvoirDataModel } from "./documents/models/pouvoir-data-model.mjs";
 import { TalentDataModel } from "./documents/models/talent-data-model.mjs";
@@ -139,6 +140,7 @@ Hooks.once('init', async function() {
   RegisterSettings();
   registerTokens();
   registerRecovery();
+  registerAttackExtras();
   registerLibrary();
   registerManoeuvres();
   registerVariable();

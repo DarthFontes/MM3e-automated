@@ -6,6 +6,7 @@
  * Área (acima de +1) sobe a graduação de distância em 1.
  */
 import { modOfEntry } from "./modifiers-list.mjs";
+import { extrasOf, chooseSelective } from "./attack-extras.mjs";
 
 const SCOPE = 'mm3e-automated';
 
@@ -326,7 +327,13 @@ export async function prepareArea(actor, atk, token) {
 
   // A área Perto (e o cone/linha que sai do usuário) não afeta o próprio usuário.
   const exclude = anchor ? own : null;
-  const targets = tokensIn(shape, exclude);
+  let targets = tokensIn(shape, exclude);
+
+  if(extrasOf(actor, atk).selective) {
+    targets = await chooseSelective(targets, own);
+
+    if(!targets) return null;
+  }
 
   setTargets(targets);
   await mark(shape, actor, settings.forma);

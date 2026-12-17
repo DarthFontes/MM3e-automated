@@ -9,6 +9,9 @@ const w = (id, rank, extra={}) => ({id, rank, ...extra});
 
 const metralhadora = w('metralhadora', 6, {multi:true});
 
+// Resistência Impenetrável descrita no texto
+export const IMPERVIOUS = {blindado:8, tanque:12};
+
 export const VEHICLES = [
   v('motocicleta', 'terrestre', 'intermediaire', 1, 6, 'terrestre', 10, 8, 10),
   v('carro', 'terrestre', 'grand', 5, 5, 'terrestre', 8, 8, 8),

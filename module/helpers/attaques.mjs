@@ -143,6 +143,7 @@ async function buildWeapon(item) {
       isAffliction:affliction,
       critique:weapon.crit ?? 20,
       effet:weapon.rank,
+      multi:!!weapon.multi,
       links:{skill:skillId, pwr:'', ability:weapon.ability ?? ''},
     });
 

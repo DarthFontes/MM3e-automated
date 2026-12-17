@@ -3,6 +3,7 @@
  * A cobertura também soma o mesmo valor à Esquiva contra efeitos de área.
  */
 import { modValue } from "./modifiers-list.mjs";
+import { extrasOf } from "./attack-extras.mjs";
 
 const SCOPE = 'mm3e-automated';
 const PARTIAL = 2;
@@ -63,6 +64,9 @@ export function attackCover(attacker, target, atk) {
   // Ataque Preciso não vale contra cobertura total
   if(ignore.cover && cover < TOTAL) cover = 0;
   if(ignore.conceal) conceal = 0;
+
+  // Indireto: vem de outro ponto e ignora a cobertura entre o usuário e o alvo
+  if(extrasOf(attacker, atk).indirect) cover = 0;
 
   // Caído já é cobertura total contra ataques à distância: não soma duas vezes.
   if(range(atk) === 'distance' && on(target, 'prone')) cover = 0;

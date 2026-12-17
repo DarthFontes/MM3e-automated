@@ -2,7 +2,7 @@
  * Veículos e quartéis-generais: custo das características, escolha delas na ficha,
  * modelos prontos e pagamento com os pontos de equipamento do personagem.
  */
-import { VEHICLES, HEADQUARTERS, FEATURES, MODE_COST } from "./vehicle-list.mjs";
+import { VEHICLES, HEADQUARTERS, FEATURES, MODE_COST, IMPERVIOUS } from "./vehicle-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 const ICONS = 'systems/mm3e-automated/assets/icons';
@@ -116,6 +116,7 @@ function weaponData(weapon) {
     attaque:0,
     critique:20,
     effet:weapon.rank,
+    multi:!!weapon.multi,
     text:notes.join(', '),
     links:{skill:'', pwr:'', ability:''},
   });
@@ -179,7 +180,7 @@ export async function createBases() {
 
   for(const entry of VEHICLES) {
     categories[entry.cat] ??= await getFolder(t(`VEICULO.cat.${entry.cat}`), vehicles.id);
-    total += await createActor(t(`VEICULO.${entry.id}`), 'vehicule', categories[entry.cat], vehicleData(entry), {});
+    total += await createActor(t(`VEICULO.${entry.id}`), 'vehicule', categories[entry.cat], vehicleData(entry), IMPERVIOUS[entry.id] ? {impenetravel:IMPERVIOUS[entry.id]} : {});
   }
 
   for(const entry of HEADQUARTERS) {
