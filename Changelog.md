@@ -1,3 +1,16 @@
+## Versão 1.58.1
+### Novidades
+- Visual próprio: ícones, banners, fundos e animações de pausa refeitos em SVG/CSS.
+- Cartões de rolagem do chat redesenhados, com resultado em destaque e etiquetas de sucesso e falha.
+- Janelas de diálogo e abas Condições e Limites com visual novo.
+- Campo Alcance no construtor de poderes.
+
+### Correções
+- O alcance escolhido na ficha do poder não é mais sobrescrito ao editar pelo construtor.
+- Texto legível no editor de ataque do tema escuro; condição Atordoado com o nome correto.
+- Ícone de QG com nome de arquivo corrigido (falhava em Linux/Forge).
+- Textos de tradução revisados.
+
 ## Versão 1.58.0
 ### Novidades
 - Cobertura, camuflagem e invisibilidade aplicadas aos ataques e à Esquiva de área; sentidos especiais superam a camuflagem.
