@@ -1,3 +1,14 @@
+## Versão 1.58.4
+### Novidades
+- Efeito Sentidos completo: todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder.
+- Ultravisão e Visão na Penumbra vencem a luz fraca; Penetra Camuflagem ignora névoa e fumaça; Contra-ataca Ilusão dispensa o teste contra ilusões.
+- Botão Poderes do Sentidos: teste de Percepção com a penalidade de distância (Estendido divide por 10), Sentido de Perigo e Rastrear.
+- Imunidade: a ficha agrupa as opções por custo e só pede o descritor onde o livro exige.
+- Imunidade contra veneno, doença, envelhecimento, sufocamento e suporte vital pelos descritores do ataque; Reflexão e Redirecionar aparecem como aviso.
+
+### Correções
+- A imunidade por descritor agora vale também para os descritores da lista do poder atacante e aceita vários separados por vírgula.
+
 ## Versão 1.58.3
 ### Novidades
 - Menu "Montar" para os efeitos ligados: mostra o que pode ser ligado, bloqueia combinações proibidas e resume o conjunto (custo, ação mais longa e alcance comum).
