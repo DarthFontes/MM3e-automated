@@ -343,10 +343,11 @@ div.mm3-dialog-mod {
         >header:first-of-type:before {
             content:"";
             background:url("../assets/banners/#{$img}_Banner.svg");
-            height: 53px;
+            height: 76px;
             display: block;
             width: 100%;
-            background-size: contain;
+            background-size: cover;
+            background-position: left center;
         }
     }
 }
