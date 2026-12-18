@@ -332,11 +332,7 @@
       "Portfolio": "Importa un portafoglio",
       "ChoosePortfolio": "Scegli il portafoglio di Herolab",
       "Import": "Importa",
-      "PortfolioError": "Errore durante l'importazione del portafoglio, verificare il file",
-      "JabsDescription":"Inserisci il testo di una </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>Build di Jab</a>",
-      "JabsBtn":"Importa PG dalle build di Jab",
-      "JabsValider":"Importa testo dalle build di Jab",
-      "JabsTitle":"Importa tutti i file JSON scaricati in una cartella"
+      "PortfolioError": "Errore durante l'importazione del portafoglio, verificare il file"
     },
     "ACCESSIBILITE":{
       "Label":"Accessibilità",

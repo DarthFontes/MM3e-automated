@@ -333,11 +333,7 @@
       "Import":"Importer",
       "ChoisirPortfolio":"Choisir le Portfolio d'Herolab",
       "Importer":"Importer",
-      "PortfolioError":"Erreur d'importation du Portfolio, vérifiez le fichier",
-      "JabsDescription":"Saisissez un texte simple provenant de l'un des </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>builds de Jab</a>",
-      "JabsBtn":"Importer depuis les builds de Jab",
-      "JabsValider":"Importer le texte depuis les builds de Jab",
-      "JabsTitle":"Importer tous les JSON télécharger dans le dossier"
+      "PortfolioError":"Erreur d'importation du Portfolio, vérifiez le fichier"
     },
     "ACCESSIBILITE":{
       "Label":"Accessibilité",

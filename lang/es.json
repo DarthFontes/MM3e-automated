@@ -331,11 +331,7 @@
       "Portfolio": "Importar un portafolio",
       "ChoosePortfolio": "Elegir Portafolio de Herolab",
       "Import": "Importar",
-      "PortfolioError": "Error al importar el portafolio, verificar archivo",
-      "JabsDescription":"Ingrese texto de una de las </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>builds de Jab</a>",
-      "JabsBtn":"Importar personaje de builds de Jab",
-      "JabsValider":"Importar texto de builds de Jab",
-      "JabsTitle":"Importe todos los archivos JSON descargados a una carpeta"
+      "PortfolioError": "Error al importar el portafolio, verificar archivo"
     },
     "ACCESSIBILITE":{
       "Label":"Accesibilidad",

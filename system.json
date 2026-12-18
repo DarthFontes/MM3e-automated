@@ -1,7 +1,7 @@
 {
   "id": "mm3e-automated",
   "title": "MnM 3e Automated",
-  "description": "Fiche non officielle Mutants & Masterminds 3E",
+  "description": "Sistema não oficial de Mutants & Masterminds 3ª edição, com automação de regras",
   "version": "#{VERSION}#",
   "esmodules": [
     "module/mm.mjs"

@@ -331,11 +331,7 @@
       "Portfolio": "Import a Portfolio",
       "ChoosePortfolio": "Choose the Herolab's Portfolio",
       "Import": "Import",
-      "PortfolioError": "Portfolio import error, check file",
-      "JabsDescription":"Enter plain text from one of Jab's builds found at </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>Jab's builds</a>",
-      "JabsBtn":"Import Character from Jab's Builds",
-      "JabsValider":"Import Text From Jab's Build",
-      "JabsTitle":"Import all downloaded JSON files in a folder"
+      "PortfolioError": "Portfolio import error, check file"
     },
     "ACCESSIBILITE":{
       "Label":"Accessibility",
