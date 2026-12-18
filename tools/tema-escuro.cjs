@@ -234,9 +234,21 @@ body.mm3-dark .mm3.sheet textarea {
   color: #d6dae1;
   border-color: #4a4f58;
 }
-body.mm3-dark .mm3.sheet select option {
-  background: #2b2f36;
+body.mm3-dark .mm3.sheet select option,
+body.mm3-dark .mm3.sheet select optgroup,
+body.mm3-dark .window-app select option,
+body.mm3-dark .window-app select optgroup,
+body.mm3-dark div.dialog-edit select option,
+body.mm3-dark div.dialog-edit select optgroup,
+body.mm3-dark .mm3-dialog select option,
+body.mm3-dark .mm3-dialog-mod select option {
+  background-color: #2b2f36;
   color: #d6dae1;
+}
+body.mm3-dark .window-app select option:checked,
+body.mm3-dark div.dialog-edit select option:checked {
+  background-color: #3a6fb0;
+  color: #fff;
 }
 body.mm3-dark .mm3.sheet .editor-content,
 body.mm3-dark .mm3.sheet .prosemirror {
