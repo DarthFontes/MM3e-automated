@@ -263,6 +263,7 @@ export const RegisterHandlebars = function () {
                     break;
 
                 case 'Stun':
+                case 'stun':
                     result = `MM3.STATUS.Stunned`;
                     break;
 

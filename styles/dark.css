@@ -1667,6 +1667,7 @@ body.mm3-dark div.mm3-import-all section.window-content div.dialog-buttons butto
 }
 body.mm3-dark div.dialog-edit section.window-content {
   background: #1f2228;
+  color: #d6dae1;
 }
 body.mm3-dark div.dialog-edit section.window-content section.header input::placeholder,
 body.mm3-dark div.dialog-edit section.window-content section.header span::placeholder {
