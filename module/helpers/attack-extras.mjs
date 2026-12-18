@@ -171,7 +171,28 @@ export function registerAttackExtras() {
 
       const actor = await fromUuid(data.actor);
 
-      for(const target of targets) await postSave(actor, {...data, target:target});
+      const infected = data.infected ?? [];
+      const fresh = [];
+
+      for(const target of targets) {
+        const token = canvas.scene?.tokens.get(target);
+
+        if(infected.includes(target)) {
+          ui.notifications.warn(t('JaContagiado', {name:token?.name ?? ''}));
+          continue;
+        }
+
+        fresh.push(target);
+        await postSave(actor, {...data, target:target});
+      }
+
+      if(!fresh.length) return;
+
+      const all = [...infected, ...fresh];
+      const names = all.map(id => esc(canvas.scene?.tokens.get(id)?.name)).join(', ');
+
+      // O mestre guarda a lista; quem clica pode não ter permissão de editar a mensagem
+      if(message.isOwner) await message.update({content:`${message.content.replace(/<p class="mm3-infected">.*?<\/p>/, '')}<p class="mm3-infected">${t('Contagiados', {list:names})}</p>`, [`flags.${SCOPE}.contagio.infected`]:all});
     });
   });
 }

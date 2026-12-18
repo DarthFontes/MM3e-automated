@@ -111,6 +111,31 @@ async function setInspired(target, data) {
   else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'inspire', target:target.uuid, data:data});
 }
 
+// Capanga e Parceiro: um personagem independente, criado uma vez e atualizado quando a graduação muda
+async function companion(actor, preset, multiplier) {
+  const rank = rankOf(actor, preset);
+  const points = rank*multiplier;
+  const rule = t(preset === 'capanga' ? 'CapangaRegra' : 'ParceiroRegra');
+  const data = {rank:rank, mult:multiplier, points:points};
+  const existing = game.actors.get(actor.getFlag(SCOPE, 'seguidores')?.[preset]);
+
+  if(existing) {
+    await existing.update({'system.pp.base':points});
+    await say(actor, t(`${preset}.Nom`), [t('SeguidorAtualizado', {...data, name:esc(existing.name)}), rule]);
+    existing.sheet.render(true);
+
+    return;
+  }
+
+  if(!game.user.can('ACTOR_CREATE')) return ui.notifications.warn(t('SeguidorSem'));
+
+  const created = await Actor.create({name:`${actor.name} (${t(`${preset}.Nom`)})`, type:'personnage', ownership:actor.ownership, system:{pp:{base:points}}});
+
+  await actor.setFlag(SCOPE, 'seguidores', {...(actor.getFlag(SCOPE, 'seguidores') ?? {}), [preset]:created.id});
+  await say(actor, t(`${preset}.Nom`), [t('SeguidorCriado', {...data, name:esc(created.name)}), rule]);
+  created.sheet.render(true);
+}
+
 const ACTIONS = {
   inspirar:async actor => {
     const allies = targets(actor);
@@ -174,10 +199,10 @@ inventor:async actor => (await import("./inventions.mjs")).openInventions(actor,
   ritualista:async actor => (await import("./inventions.mjs")).openInventions(actor, 'ritualista'),
   armaImprovisada:async actor => (await import("./talents-combat.mjs")).improvisedWeapon(actor),
   arremesso:async actor => (await import("./talents-combat.mjs")).improvisedThrow(actor),
-  capanga:async actor => say(actor, t('capanga.Nom'), [t('Points', {value:rankOf(actor, 'capanga')*15})]),
+  capanga:async actor => companion(actor, 'capanga', 15),
   ataquePreciso:async actor => choosePrecise(actor, rankOf(actor, 'ataquePreciso')),
   equipamento:async actor => say(actor, t('equipamento.Nom'), [t('PontosEquip', {value:rankOf(actor, 'equipamento')*5})]),
-  parceiro:async actor => say(actor, t('parceiro.Nom'), [t('Points', {value:rankOf(actor, 'parceiro')*5})]),
+  parceiro:async actor => companion(actor, 'parceiro', 5),
   idiomas:async actor => say(actor, t('idiomas.Nom'), [t('Langues', {value:2**Math.max(0, rankOf(actor, 'idiomas')-1)})]),
 };
 

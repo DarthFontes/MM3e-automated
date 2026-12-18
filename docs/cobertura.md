@@ -85,7 +85,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Nome | Situação | Observação |
 |---|---|---|
 | Ação em Movimento | 📝 Só lembrete | Mova-se antes e depois da ação padrão. |
-| Agarrar Aprimorado | 🟡 Parcial | Sem vulnerabilidade ao agarrar; a penalidade para escapar é manual |
+| Agarrar Aprimorado | ✅ Automático | Sem vulnerabilidade ao agarrar; o agarrado sofre Prejudicado. |
 | Agarrar Preciso | ✅ Automático | Destreza no agarrar |
 | Agarrar Rápido | ✅ Automático | Botão no chat depois de um golpe desarmado que acerta. |
 | Ambiente Favorito | 🟡 Parcial | +2 de circunstância no ambiente escolhido (marque na rolagem de perícia; em ataque ou defesa, some à mão). |
@@ -160,7 +160,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 |---|---|---|
 | Avaliação | 🟡 Parcial | Avalie os bônus de combate do alvo (uso em Intuição). |
 | Benefício | 📝 Só lembrete | Gratificação definida com o Mestre. |
-| Capanga | 🟡 Parcial | Capanga com 15 pontos por graduação. |
+| Capanga | ✅ Automático | Botão Vantagens cria o personagem com 15 pontos por graduação e o atualiza quando a graduação muda. |
 | De Pé | ✅ Automático | Levante-se como ação livre, sem teste. |
 | Destemido | ✅ Automático | Imune a medo: Intimidação em combate não funciona. |
 | Duro de Matar | ✅ Automático | Estabiliza sozinho na rodada seguinte. |
@@ -168,7 +168,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Esforço Extraordinário | ✅ Automático | Botão Esforço extra: dois benefícios e custo dobrado |
 | Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
 | Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |
-| Parceiro | 🟡 Parcial | Parceiro com 5 pontos por graduação. |
+| Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
 | Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |
 | Tolerância Maior | 🟡 Parcial | +5 contra fadiga, fôlego, fome, calor e frio (marque em Atletismo; em salvamentos, some à mão). |
 | Trabalho em Equipe | 🟡 Parcial | +5 ao ajudar em testes de equipe (marque na rolagem). |
@@ -195,8 +195,8 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 | Multiataque | ✅ Automático | Um alvo marcado: CD +2 com 2 graus de sucesso, +5 com 3. Vários: cada ataque sofre o número de alvos. Ataque de cobertura fica com a mesa. |
 | Penetrante / Impenetrável | ✅ Automático | Efeito até metade da graduação de Impenetrável não passa; Penetrante atravessa com a própria graduação. |
 | Efeito Secundário | ✅ Automático | Em combate, os botões de resistência voltam no fim do turno do atacante na rodada seguinte. Não acumula. |
-| Contagioso | 🟡 Parcial | Botão no chat: marque quem tocou o alvo e clique. A duração fica com a mesa. |
-| Indireto | 🟡 Parcial | Ignora a cobertura do alvo; o ponto de origem e a surpresa ficam com a mesa. |
+| Contagioso | ✅ Automático | Botão no chat: marque quem tocou o alvo e clique. A lista de contagiados fica na mensagem e ninguém é contagiado duas vezes. A duração fica com a mesa. |
+| Indireto | ✅ Automático | Ignora a cobertura do alvo e avisa no ataque; o ponto de origem e a surpresa ficam com a mesa. |
 | Seletivo | ✅ Automático | Em efeitos de área, escolhe quem é afetado. |
 | Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. |
 

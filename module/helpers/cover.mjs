@@ -107,13 +107,16 @@ export function attackCover(attacker, target, atk) {
   if(ignore.conceal) conceal = 0;
 
   // Indireto: vem de outro ponto e ignora a cobertura entre o usuário e o alvo
-  if(extrasOf(attacker, atk).indirect) cover = 0;
+  const indirect = extrasOf(attacker, atk).indirect && cover > 0;
+
+  if(indirect) cover = 0;
 
   // Caído já é cobertura total contra ataques à distância: não soma duas vezes.
   if(range(atk) === 'distance' && on(target, 'prone')) cover = 0;
 
   const notes = [];
 
+  if(indirect) notes.push(t('Indireto'));
   if(cover) notes.push(`${t('Cobertura')} -${cover}`);
   if(conceal) notes.push(`${t('Camuflagem')} -${conceal}`);
 
