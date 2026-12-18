@@ -35,8 +35,9 @@ body.mm3-dark div.personnage section.sheet-body div.informations div.complicatio
 body.mm3-dark div.personnage section.sheet-body div.informations div.complications div.header:first-of-type {
   border-top-color: #d6dae1;
 }
-body.mm3-dark div.personnage section.sheet-body div.informations div.complications div.editor:last-of-type {
-  border-bottom-color: #d6dae1;
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications textarea.cpl-desc {
+  border-bottom: 1px solid #d6dae1;
+  color: #d6dae1;
 }
 body.mm3-dark div.personnage section.sheet-body div.informations div.complications a.add {
   border-bottom: 2px solid #121418;

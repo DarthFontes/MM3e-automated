@@ -379,12 +379,16 @@ div.personnage section.sheet-body div.informations div.complications div.header:
   border-top: 1px solid;
   border-top-color: #363B44;
 }
-div.personnage section.sheet-body div.informations div.complications div.editor {
-  border-top-style: dashed;
-}
-div.personnage section.sheet-body div.informations div.complications div.editor:last-of-type {
-  border-bottom: 1px solid;
-  border-bottom-color: #363B44;
+div.personnage section.sheet-body div.informations div.complications textarea.cpl-desc {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  border: 0px;
+  border-top: 1px dashed;
+  border-bottom: 1px solid #363B44;
+  border-radius: 0px;
+  font-family: "Kalam";
+  color: #363B44;
 }
 div.personnage section.sheet-body div.informations div.complications a.add {
   text-align: center;

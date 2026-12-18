@@ -37,6 +37,14 @@ export const RegisterHandlebars = function () {
     return `${base}.${id}.${last}`;
     });
 
+    // Texto puro de um campo que pode ter sido salvo como HTML pelo editor antigo
+    Handlebars.registerHelper('mm3plain', function(value) {
+    const html = String(value ?? '');
+    if(!/<[a-z][^>]*>/i.test(html)) return html;
+    const broken = html.replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, '\n');
+    return new DOMParser().parseFromString(broken, 'text/html').body.textContent.replace(/\n{3,}/g, '\n\n').trim();
+    });
+
     Handlebars.registerHelper('isHigherThan', function(base, compare) {
     return base > compare ? true : false;
     });
