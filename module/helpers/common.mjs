@@ -9,7 +9,7 @@ import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
-import { ligadoContext, setLinked, postLinked } from "./ligado.mjs";
+import { ligadoContext, openLigado, postLinked, blockedAlone, groupStamp, sharedDie, rememberDie } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
 import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
@@ -2218,9 +2218,16 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     mod = ask?.mod ?? 0;
   }
 
-  let toRoll = mod === 0 ? `${optDices.dices} + ${score}` : `${optDices.dices} + ${score} + ${mod}`;
+  // Efeitos ligados com salvamento do mesmo tipo usam um único dado
+  const group = data?.atk?.ligadoGroup;
+  const groupType = (kind === 'dmg' || kind === 'affliction') ? data?.atk?.save?.[kind]?.type : null;
+  const shared = group && groupType ? sharedDie(actor, group, groupType) : null;
+  const die = shared === null ? optDices.dices : String(shared);
+  let toRoll = mod === 0 ? `${die} + ${score}` : `${die} + ${score} + ${mod}`;
   const save = new Roll(toRoll);
   await save.evaluate();
+
+  if(group && groupType && shared === null) await rememberDie(actor, group, groupType, Number(save.total)-score-mod);
 
   const typeAtk = data?.typeAtk ?? false;
   const saveTotal = Number(save.total);
@@ -2254,6 +2261,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   };
 
   if(marge && marge !== margeReal) pRollSave.text = minionNotes.worst();
+  if(shared !== null) pRollSave.text = game.i18n.localize('MM3.LIGADO.MesmoDado');
 
   // Immunité : le test de résistance est réussi d'office
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
@@ -2470,6 +2478,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 //ROLL ATTAQUE AVEC CIBLE
 export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   if(tgt === undefined) return;
+  if(blockedAlone(actor, data.attaque)) return;
+
+  const stamp = groupStamp(actor, data.attaque);
   const optDices = getDices();
   const token = canvas.scene.tokens.find(token => token.id === tgt);
   // Capangas são atacados com teste de rotina: 10 no lugar do d20
@@ -2638,7 +2649,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
 
     for(const b of btn) if(b.typeAtk === 'dmg') b.vs += thrown;
 
-    const atkJson = JSON.stringify({...dataCbt, extras:extras, multiBonus:bonus});
+    const atkJson = JSON.stringify({...dataCbt, extras:extras, multiBonus:bonus, ...stamp});
 
     pRoll = {
       flavor:(name === "" ? " - " : `${name}`)+hidden.note+(bonus ? ` (${game.i18n.localize('MM3.EXTRAS.Multiataque')}: ${game.i18n.localize('MM3.ROLL.DD')} +${bonus})` : ''),
@@ -2661,7 +2672,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     await afterEffect(actor, {extras:extras, name:name, btn:btn, atk:atkJson, str:pRoll.dataStr, target:tgt});
     attackData = {hit:true, atk:atkJson, btn:btn};
   } else {
-    attackData = {hit:false, atk:JSON.stringify({...dataCbt, extras:extras}), btn:[]};
+    attackData = {hit:false, atk:JSON.stringify({...dataCbt, extras:extras, ...stamp}), btn:[]};
     pRoll = {
       flavor:`${name}`+hidden.note,
       tooltip:await roll.getTooltip(),
@@ -2705,7 +2716,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   });
 
   // Ligado: os demais efeitos chegam juntos, sem novo teste de ataque
-  if(attackData.hit) await postLinked(actor, {atk:dataCbt, str:dataStr, target:tgt, objet:objet});
+  if(attackData.hit) await postLinked(actor, {atk:dataCbt, str:dataStr, target:tgt, objet:objet, group:stamp.ligadoGroup});
 
   return result;
 }
@@ -2713,6 +2724,9 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
 //ROLL AVEC CIBLE
 export async function rollTgt(actor, name, data, tgt) {
   if(tgt === undefined) return;
+  if(blockedAlone(actor, data.attaque)) return;
+
+  const stamp = groupStamp(actor, data.attaque);
   const actTgt = canvas.scene.tokens.find(token => token.id === tgt);
   const dataCbt = data.attaque;
   const dataStr = data.strategie;
@@ -2773,7 +2787,7 @@ export async function rollTgt(actor, name, data, tgt) {
     isSuccess:true,
     text:dataCbt.text,
     tgtName:actTgt.name,
-    dataAtk:JSON.stringify({...dataCbt, extras:extras}),
+    dataAtk:JSON.stringify({...dataCbt, extras:extras, ...stamp}),
     dataStr:JSON.stringify(dataStr),
     btn:btn
   };
@@ -2799,11 +2813,13 @@ export async function rollTgt(actor, name, data, tgt) {
     rollMode:rMode
   });
 
-  await postLinked(actor, {atk:dataCbt, str:dataStr, target:tgt, objet:isObject(actTgt?.actor)});
+  await postLinked(actor, {atk:dataCbt, str:dataStr, target:tgt, objet:isObject(actTgt?.actor), group:stamp.ligadoGroup});
 }
 
 //ROLL SANS JET D'ATTAQUE
 export async function rollWAtk(actor, name, data) {
+  if(blockedAlone(actor, data.attaque)) return;
+
   const dataCbt = data.attaque;
   const dataStr = data.strategie;
 
@@ -2845,6 +2861,8 @@ export async function rollWAtk(actor, name, data) {
 
 //ROLL ATTAQUE
 export async function rollAtk(actor, name, score, data, dataKey={}) {
+  if(blockedAlone(actor, data.attaque)) return;
+
   const optDices = getDices();
   const dicesBase = optDices.dices;
   const dicesFormula = optDices.formula;
@@ -4025,12 +4043,10 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
     await item.setFlag('mm3e-automated', `movimentos.${target.data('key')}`, Math.max(0, Number(target.val()) || 0));
   });
 
-  html.find('.ligado-pwr').change(async ev => {
+  html.find('.ligado-menu').click(ev => {
     ev.preventDefault();
     ev.stopPropagation();
-    const target = $(ev.currentTarget);
-
-    await setLinked(item, target.data('id'), target.prop('checked'));
+    openLigado(item);
   });
 
   html.find('.sentido').change(async ev => {

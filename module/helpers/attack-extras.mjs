@@ -73,7 +73,7 @@ export async function sayImpervious(target, note) {
 }
 
 // Botões de resistência de um efeito já lançado, contra um alvo
-export async function postSave(actor, {name, btn, atk, str, target}) {
+export async function postSave(actor, {name, btn, atk, str, target, text}) {
   const token = canvas.scene?.tokens.find(tk => tk.id === target);
 
   if(!token) return;
@@ -83,6 +83,7 @@ export async function postSave(actor, {name, btn, atk, str, target}) {
     isCombat:true,
     isSuccess:true,
     tgtName:token.name,
+    text:text,
     dataAtk:atk,
     dataStr:str,
     btn:btn.map(b => ({...b, target:target})),

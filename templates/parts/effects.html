@@ -90,12 +90,10 @@
 {{/if}}
 {{#if item.ligados}}
     <div class="presetBonus" title="{{localize 'MM3.LIGADO.Dica'}}"><b>{{localize 'MM3.LIGADO.Titulo'}}</b></div>
-    {{#each item.ligados}}
-    <label class="presetBonus">
-        <span>{{name}}</span>
-        <input type="checkbox" class="ligado-pwr" data-id="{{id}}" {{#if checked}}checked{{/if}} />
+    <label class="presetBonus" title="{{item.ligados.names}}">
+        <span>{{item.ligados.resumo}}</span>
+        <button type="button" class="ligado-menu"><i class="fas fa-link"></i> {{localize 'MM3.LIGADO.Montar'}}</button>
     </label>
-    {{/each}}
 {{/if}}
 {{#if item.sentidos}}
     {{#each item.sentidos}}

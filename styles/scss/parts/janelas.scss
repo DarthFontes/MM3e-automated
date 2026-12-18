@@ -385,3 +385,48 @@ div.dialog-edit section.window-content div.dialog-buttons button {
 .mm3-minion-row input {
   margin: 0;
 }
+
+/* Menu para montar os efeitos ligados */
+.mm3-dialog-ligado .lig-dica {
+  margin: 0 0 8px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.mm3-dialog-ligado .lig-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.mm3-dialog-ligado .lig-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px 8px;
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+}
+.mm3-dialog-ligado .lig-row .lig-info {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.mm3-dialog-ligado .lig-row .lig-why {
+  grid-column: 2 / 4;
+  font-size: 11px;
+  color: #DA3A2F;
+}
+.mm3-dialog-ligado .lig-row.lig-off {
+  opacity: 0.6;
+}
+.mm3-dialog-ligado .lig-resumo {
+  margin: 8px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #274064;
+  color: #fefefe;
+  font-family: "Sriracha";
+  font-size: 13px;
+  text-align: center;
+}
