@@ -11,14 +11,15 @@ import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
 import { ligadoContext, openLigado, postLinked, blockedAlone, groupStamp, sharedDie, rememberDie } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
-import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost } from "./sante.mjs";
+import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import { proneMod, defenseless, canAct } from "./conditions.mjs";
 import { thrownBonus } from "./talents-combat.mjs";
-import { attackCover, coverOf, canTarget, SENSES } from "./cover.mjs";
+import { attackCover, coverOf, canTarget } from "./cover.mjs";
+import { sensesContext } from "./sentidos.mjs";
 import {
   editAtk,
 } from "./editAtk.mjs";
@@ -55,6 +56,20 @@ export const listBg = [
   "violet",
   "bleufonce"
 ];
+
+// Lista de imunidades agrupada pelo custo; as que pedem descritor levam um asterisco
+function immunityOptions() {
+  const groups = {};
+  const esc = text => foundry.utils.escapeHTML(String(text));
+
+  for(const [id, [cost]] of Object.entries(IMUNIDADES)) (groups[cost] ??= []).push(id);
+
+  const body = Object.entries(groups).sort((a, b) => a[0]-b[0]).map(([cost, ids]) =>
+    `<optgroup label="${esc(game.i18n.format('MM3.IMUNIDADE.Grupo', {n:cost}))}">${ids.map(id =>
+      `<option value="${id}">${esc(game.i18n.localize(`MM3.IMUNIDADE.${id}`))}${needsDescriptor(id) ? ' *' : ''}</option>`).join('')}</optgroup>`).join('');
+
+  return `<option value="">${esc(game.i18n.localize('MM3.Choisir'))}</option>${body}`;
+}
 
 function isVersion12() {
   const version = game.version.split('.')[0];
@@ -2183,7 +2198,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   // Absorção de Energia: reage ao ser alvo, mesmo que o efeito não passe
   if(kind === 'dmg' || kind === 'affliction') await absorb(actor, data.atk, kind, vs);
 
-  if((kind === 'dmg' || kind === 'affliction') && isHalfImmune(actor, kind, data.atk.save[kind].type, data.atk.descripteur)) {
+  if((kind === 'dmg' || kind === 'affliction') && isHalfImmune(actor, kind, data.atk.save[kind].type, descriptorsOf(data.atk))) {
     const base = Number(data.atk.save[kind].defense) || 0;
 
     vs = base+Math.floor((Number(vs)-base)/2);
@@ -2265,7 +2280,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 
   // Immunité : le test de résistance est réussi d'office
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
-    if(isImmune(actor, typeAtk, dataAtk.save[typeAtk].type, dataAtk.descripteur)) return sayImmune(actor);
+    if(isImmune(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk))) return sayImmune(actor, immuneNotes(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk)));
   }
 
   if(typeAtk !== false && !isSuccess) {
@@ -3965,14 +3980,14 @@ export function loadEffectsContext(context) {
   } : null;
   context.item.immunite = context.item.getFlag('mm3e-automated', 'preset') === 'immunite' ? {
     list:imunidadesOf(context.item).map((e, i) => ({...e, index:i, cost:IMUNIDADES[e.id][0], label:`MM3.IMUNIDADE.${e.id}`})),
-    options:Object.fromEntries(Object.entries(IMUNIDADES).map(([id, [cost]]) => [id, `${game.i18n.localize(`MM3.IMUNIDADE.${id}`)} (${cost})`])),
+    options:immunityOptions(),
     total:imunidadeCost(imunidadesOf(context.item)),
   } : null;
   context.item.absorcao = context.item.getFlag('mm3e-automated', 'preset') === 'absorcao'
     ? {...context.item.getFlag('mm3e-automated', 'absorve'), traits:listTraits()}
     : null;
   context.item.sentidos = context.item.getFlag('mm3e-automated', 'preset') === 'sentidos'
-    ? Object.entries(SENSES).map(([id, cost]) => ({id:id, cost:cost, label:`MM3.SENTIDOS.${id}`, checked:!!context.item.getFlag('mm3e-automated', 'sentidos')?.[id]}))
+    ? sensesContext(context.item)
     : null;
   context.item.ligados = ligadoContext(context.item);
   context.item.movimentos = context.item.getFlag('mm3e-automated', 'preset') === 'movimento'
@@ -4054,7 +4069,7 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
     ev.stopPropagation();
     const target = $(ev.currentTarget);
 
-    await item.setFlag('mm3e-automated', `sentidos.${target.data('key')}`, target.prop('checked'));
+    await item.setFlag('mm3e-automated', `sentidos.${target.data('key')}`, Math.max(0, Math.floor(Number(target.val()) || 0)));
   });
 
   // A graduação do poder é a soma dos custos escolhidos
@@ -4070,7 +4085,11 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
 
     if(!IMUNIDADES[id]) return;
 
-    await setImmunities([...imunidadesOf(item), {id:id, descripteur:String(html.find('input.immDesc').val() ?? '').trim()}]);
+    const descriptor = needsDescriptor(id) ? String(html.find('input.immDesc').val() ?? '').trim() : '';
+
+    if(needsDescriptor(id) && !descriptor) return ui.notifications.warn(game.i18n.localize('MM3.IMUNIDADE.DescObrig'));
+
+    await setImmunities([...imunidadesOf(item), {id:id, descripteur:descriptor}]);
   });
 
   html.find('.immRemove').click(async ev => {
@@ -4081,8 +4100,9 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
     await setImmunities(imunidadesOf(item).filter((e, i) => i !== index));
   });
 
-  // Estes dois só servem ao botão de adicionar
+  // Estes dois só servem ao botão de adicionar; o descritor só aparece quando a imunidade pede um
   html.find('.immType, .immDesc').change(ev => ev.stopPropagation());
+  html.find('select.immType').change(ev => html.find('.immDescRow').toggle(needsDescriptor($(ev.currentTarget).val())));
 
   html.find('.absorve').change(async ev => {
     ev.preventDefault();

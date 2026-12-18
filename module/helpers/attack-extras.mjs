@@ -23,6 +23,8 @@ export function extrasOf(actor, atk) {
     indirect:has('indireto'),
     selective:has('seletivo'),
     intangible:mods.filter(m => m.id === 'afetaIntangivel').reduce((acc, m) => acc+m.rank, 0),
+    // Descritores do poder (lista da ficha), para as imunidades a descritores
+    descriptors:Object.values(item?.system?.descripteurs ?? {}).map(String).filter(Boolean).join('; '),
   };
 }
 

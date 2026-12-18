@@ -7,6 +7,8 @@ import { getDices, setStatus } from "./common.mjs";
 import { modValue } from "./modifiers-list.mjs";
 import { POWERS } from "./powers-list.mjs";
 import { listTraits, healingPowers, needsTime, passMinute } from "./sante.mjs";
+import { sensesOf } from "./cover.mjs";
+import { sensesChosen, distancePenalty, degreesOf } from "./sentidos.mjs";
 
 const SCOPE = 'mm3e-automated';
 const SOCKET = 'system.mm3e-automated';
@@ -47,6 +49,40 @@ const metres = rank => {
 
   return value >= 1000 ? `${Math.round(value/1000)} km` : `${value} m`;
 };
+
+// Sentidos: lista as opções marcadas ou faz o teste de Percepção (distância, Sentido de Perigo, Rastrear)
+async function senses(actor, item) {
+  const chosen = sensesChosen(item);
+  const names = Object.keys(chosen).map(id => `${game.i18n.localize(`MM3.SENTIDOS.${id}`)}${chosen[id] > 1 ? ` ×${chosen[id]}` : ''}`);
+  const info = names.length ? t('SentidosInfo', {list:names.join('; ')}) : t('SentidosNenhum');
+  const acts = [['lista', t('SentidosListar')], ['percepcao', t('SentidosPercepcao')]];
+
+  if(chosen.perigo) acts.push(['perigo', t('SentidosPerigo')]);
+  if(chosen.rastrear || chosen.rastrear2) acts.push(['rastrear', t('SentidosRastrear')]);
+
+  const field = (label, input) => `<div class="form-group"><label>${label}</label>${input}</div>`;
+  const data = await ask(item.name, [
+    field(t('SentidosUso'), `<select name="act">${acts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`),
+    field(t('SentidosDistancia'), '<input type="number" name="dist" value="0" min="0">'),
+    field(t('SentidosCD'), '<input type="number" name="dc" value="10">'),
+    field(t('SentidosModificador'), '<input type="number" name="mod" value="0">'),
+  ].join(''));
+
+  if(!data) return;
+  if(data.act === 'lista') return say(actor, item.name, [info]);
+
+  const dc = Number(data.dc) || 10;
+  const mod = Number(data.mod) || 0;
+  const penalty = data.act === 'percepcao' ? distancePenalty(data.dist, chosen.estendido) : 0;
+  const roll = await d20((Number(actor.system.competence?.perception?.total) || 0)+penalty+mod);
+  const lines = [info];
+
+  if(data.act === 'percepcao') lines.push(t('SentidosResultado', {total:roll.total, distance:Number(data.dist) || 0, penalty:penalty}));
+  if(data.act === 'perigo') lines.push(t(`SentidosPerigo${Math.min(2, degreesOf(roll.total, dc))}`, {total:roll.total, dc:dc}));
+  if(data.act === 'rastrear') lines.push(t(roll.total >= dc ? 'SentidosRastrearOk' : 'SentidosRastrearFalha', {total:roll.total, dc:dc}));
+
+  await say(actor, item.name, lines, [roll]);
+}
 
 function needTarget() {
   const target = targets()[0];
@@ -164,13 +200,19 @@ const ACTIONS = {
     const rolls = [];
 
     for(const target of list) {
+      // Contra-ataca Ilusão: percebe que não é real, sem teste
+      if(sensesOf(target).contraIlusao) {
+        lines.push(t('IlusaoContra', {name:esc(target.name)}));
+        continue;
+      }
+
       const roll = await d20(target.system.competence?.perspicacite?.total ?? 0);
 
       rolls.push(roll);
       lines.push(`${esc(target.name)} : ${roll.total} / ${dc} — ${t(roll.total >= dc ? 'Percue' : 'Crue')}`);
     }
 
-    await say(actor, item.name, lines, rolls);
+    await say(actor, item.name, lines, rolls.length ? rolls : undefined);
   },
   controleSorte:async (actor, item) => {
     const target = needTarget();
@@ -208,11 +250,7 @@ const ACTIONS = {
   alongamento:async (actor, item) => say(actor, item.name, [t('AlongamentoInfo', {rank:rankOf(item), reach:distanceText(rankOf(item)-2)})]),
   membrosExtras:async (actor, item) => say(actor, item.name, [t('MembrosInfo', {rank:rankOf(item), bonus:Math.min(rankOf(item), 5)})]),
   morfar:async (actor, item) => say(actor, item.name, [t('MorfarInfo', {forms:t(`Morfar${Math.max(1, Math.min(4, rankOf(item)))}`)})]),
-  sentidos:async (actor, item) => {
-    const marked = Object.entries(item.getFlag(SCOPE, 'sentidos') ?? {}).filter(([, on]) => on).map(([id]) => game.i18n.localize(`MM3.SENTIDOS.${id}`));
-
-    await say(actor, item.name, [marked.length ? t('SentidosInfo', {list:marked.join('; ')}) : t('SentidosNenhum')]);
-  },
+  sentidos:async (actor, item) => senses(actor, item),
 };
 
 // Lido na hora do clique: os módulos se importam em círculo

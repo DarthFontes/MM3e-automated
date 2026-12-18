@@ -46,7 +46,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
 | Imitar | ✅ Automático | Copiar do alvo: características, perícias e poderes viram uma forma. Vantagens são manuais. |
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
-| Imunidade | ✅ Automático | Escolhas do livro no poder, com o custo somado. Críticos, resistências, descritores, interação e sufocamento são conferidos; os demais são lembrete. |
+| Imunidade | ✅ Automático | Escolhas do livro, agrupadas por custo, com a graduação do poder igual à soma. O descritor só é pedido onde o livro exige. Conferidos: críticos, resistências (Fortitude, Vontade, Resistência), descritores (também os da lista do poder atacante), veneno, doença, envelhecimento, sufocamento, suporte vital e interação. Reflexão e Redirecionar aparecem como aviso quando a imunidade vale. Os demais, como condições ambientais, ficam como lembrete. |
 | Intangibilidade | ✅ Automático | Ligar e desligar a forma; dano físico não atinge (pergunta se é energia nas formas 2 e 3). Falta de Força fica com a mesa. |
 | Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
@@ -67,7 +67,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Rapidez | ✅ Automático | Calcula o tempo da tarefa de rotina. |
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | A distância máxima não é exibida |
-| Sentidos | 🟡 Parcial | Marque no poder o sentido acurado não visual, visão contra camuflagem, infravisão ou visão no escuro: o ataque passa a ignorar a camuflagem correspondente. Os demais sentidos ficam com a mesa. |
+| Sentidos | 🟡 Parcial | Todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder. Aplicados nos ataques: acurado, contra-ataca camuflagem, infravisão, visão no escuro, ultravisão e penumbra (vencem a luz fraca), penetra camuflagem (ignora névoa e fumaça). Contra-ataca Ilusão dispensa o teste contra ilusões. O botão Poderes faz o teste de Percepção com a penalidade de distância (Estendido divide por 10), o Sentido de Perigo (graus de sucesso na surpresa) e Rastrear. As demais opções são lembrete. |
 | Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe. A visão em si não é deslocada. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |

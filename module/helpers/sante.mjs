@@ -285,6 +285,16 @@ export const IMUNIDADES = {
   fortitude:[30, 'vigueur'], vontade:[30, 'volonte'], resistencia:[80, 'robustesse'],
 };
 
+// Imunidades que valem para os efeitos com estes descritores (sem acento, em minúsculas)
+const WORDS = {
+  veneno:['veneno', 'toxina', 'peconha'], doenca:['doenca', 'doente', 'praga', 'infeccao'], envelhecimento:['envelhecimento'],
+  sufocamento:['sufocamento', 'asfixia'], sufocamentoUm:['sufocamento', 'asfixia'],
+  suporteVital:['veneno', 'toxina', 'peconha', 'doenca', 'doente', 'praga', 'infeccao', 'sufocamento', 'asfixia'],
+};
+
+// Imunidades que pedem um descritor
+export const needsDescriptor = id => ['descripteurTout', 'descripteurDegats'].includes(IMUNIDADES[id]?.[1]);
+
 // Escolha única de versões anteriores
 const OLD = {critiques:'criticos', vigueur:'fortitude', volonte:'vontade', robustesse:'resistencia', descripteurDegats:'danoDescritor', descripteurTout:'descritorComum'};
 
@@ -304,8 +314,16 @@ export const hasImmunity = (actor, ...ids) => immunities(actor).some(i => ids.in
 
 const normalise = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
+// Descritores do ataque: o campo do ataque e a lista do poder
+export const descriptorsOf = atk => [atk?.descripteur, atk?.extras?.descriptors].filter(Boolean).join('; ');
+
+const terms = text => String(text ?? '').split(/[,;/]/).map(normalise).filter(Boolean);
+const sameTerm = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a)));
+const touches = (list, wanted) => list.some(a => wanted.some(b => sameTerm(a, b)));
+
 const immunities = actor => actor?.items ? powersWith(actor, 'immunite').filter(isOn).flatMap(item => imunidadesOf(item).map(e => ({
   id:e.id, type:IMUNIDADES[e.id][1], descripteur:e.descripteur, half:modValue(item, 'metadeEfeito') !== null,
+  reflect:modValue(item, 'refletir') !== null, redirect:modValue(item, 'redirecionar') !== null,
 }))) : [];
 
 export const immuneCritical = actor => immunities(actor).some(i => i.type === 'critiques');
@@ -317,21 +335,33 @@ export const isImmune = (actor, typeAtk, save, descripteur) => matching(actor, t
 export const isHalfImmune = (actor, typeAtk, save, descripteur) => matching(actor, typeAtk, save, descripteur).some(i => i.half);
 
 function matching(actor, typeAtk, save, descripteur) {
-  const wanted = normalise(descripteur);
+  const wanted = terms(descripteur);
 
   return immunities(actor).filter(i => {
     if(['vigueur', 'volonte', 'robustesse'].includes(i.type)) return i.type === save;
+    if(WORDS[i.id]) return touches(WORDS[i.id], wanted);
 
-    if(!wanted || normalise(i.descripteur) !== wanted) return false;
+    if(!wanted.length || !touches(terms(i.descripteur), wanted)) return false;
 
     return i.type === 'descripteurTout' || (i.type === 'descripteurDegats' && typeAtk === 'dmg');
   });
+}
+
+// Reflexão e Redirecionar das imunidades que valem contra o ataque
+export function immuneNotes(actor, typeAtk, save, descripteur) {
+  const hits = matching(actor, typeAtk, save, descripteur).filter(i => !i.half);
+  const notes = [];
+
+  if(hits.some(i => i.reflect)) notes.push(t('Reflexao'));
+  if(hits.some(i => i.redirect)) notes.push(t('Redirecionar'));
+
+  return notes;
 }
 
 export async function sayHalf(actor) {
   await say(actor, t('Immunite'), [t('Metade', {name:actor.name})]);
 }
 
-export async function sayImmune(actor) {
-  await say(actor, t('Immunite'), [t('Immunise', {name:actor.name})]);
+export async function sayImmune(actor, notes = []) {
+  await say(actor, t('Immunite'), [t('Immunise', {name:actor.name}), ...notes]);
 }

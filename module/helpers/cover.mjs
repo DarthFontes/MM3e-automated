@@ -15,9 +15,6 @@ const range = atk => atk?.type === 'combatcontact' ? 'contact' : (atk?.type === 
 
 export const coverOf = actor => on(actor, 'coverTotal') ? TOTAL : (on(actor, 'coverPartial') ? PARTIAL : 0);
 
-// Sentidos que superam camuflagem (graduações do efeito Sentidos entre parênteses)
-export const SENSES = {acurado:2, contra:2, infravisao:1, escuro:2};
-
 // O que o personagem tem marcado nos poderes de Sentidos e no equipamento
 export function sensesOf(actor) {
   const senses = {};
@@ -38,7 +35,7 @@ function fromPowers(actor, senses) {
   let best = 0;
 
   // Visão que Contra-Ataca Camuflagem ignora os poderes, não a escuridão nem a névoa.
-  if(senses.contra) return 0;
+  if(senses.contra || senses.contraTodos) return 0;
 
   for(const item of actor?.items ?? []) {
     if(item.type !== 'pouvoir' || !item.system.activate) continue;
@@ -67,7 +64,7 @@ export function concealmentOf(target, attacker) {
   const senses = sensesOf(attacker);
 
   // Um sentido acurado que não é a visão aponta o alvo apesar de cegueira, escuridão e invisibilidade.
-  if(senses.acurado) return 0;
+  if(senses.acurado || senses.acuradoTipo) return 0;
   if(on(attacker, 'blind')) return TOTAL;
 
   const level = (partial, total) => on(target, total) ? TOTAL : (on(target, partial) ? PARTIAL : 0);
@@ -75,9 +72,13 @@ export function concealmentOf(target, attacker) {
   const light = ambientFor(target).light;
   const shadow = level('darkPartial', 'darkTotal');
   const lit = light >= 2 ? 0 : (light === 1 ? (shadow === TOTAL ? PARTIAL : 0) : shadow);
-  const dark = senses.escuro || senses.infravisao ? 0 : lit;
+  // Ultravisão e Visão na Penumbra só vencem a luz fraca, não a escuridão total
+  const dim = (senses.ultravisao || senses.penumbra) && lit < TOTAL ? 0 : lit;
+  const dark = senses.escuro || senses.infravisao ? 0 : dim;
+  // Penetra Camuflagem: obstáculos (fumaça, névoa, paredes) não escondem o alvo
+  const obstacles = senses.penetra ? 0 : level('concealPartial', 'concealTotal');
 
-  return Math.max(level('concealPartial', 'concealTotal'), dark, fromPowers(target, senses));
+  return Math.max(obstacles, dark, fromPowers(target, senses));
 }
 
 // Ataque Preciso: cada graduação ignora um tipo (cobertura ou camuflagem) em um alcance.

@@ -67,11 +67,11 @@
     <label class="presetBonus">
         <span>{{localize 'MM3.SANTE.Immunite'}} ({{item.immunite.total}})</span>
         <select class="immType">
-            {{selectOptions item.immunite.options blank=(localize 'MM3.Choisir')}}
+            {{{item.immunite.options}}}
         </select>
     </label>
-    <label class="presetBonus">
-        <span>{{localize 'MM3.SANTE.Descripteur'}}</span>
+    <label class="presetBonus immDescRow" style="display:none" title="{{localize 'MM3.IMUNIDADE.DescDica'}}">
+        <span>{{localize 'MM3.SANTE.Descripteur'}} *</span>
         <input type="text" class="immDesc" />
         <a class="immAdd"><i class="fas fa-plus"></i></a>
     </label>
@@ -96,10 +96,11 @@
     </label>
 {{/if}}
 {{#if item.sentidos}}
-    {{#each item.sentidos}}
+    <div class="presetBonus"><b>{{localize 'MM3.SENTIDOS.Usadas'}}: {{item.sentidos.used}} / {{item.sentidos.rank}}{{#if item.sentidos.over}} — {{localize 'MM3.SENTIDOS.Excede'}}{{/if}}</b></div>
+    {{#each item.sentidos.list}}
     <label class="presetBonus">
         <span>{{localize label}} ({{cost}})</span>
-        <input type="checkbox" class="sentido" data-key="{{id}}" {{#if checked}}checked{{/if}} />
+        <input type="number" class="sentido" data-key="{{id}}" value="{{qty}}" min="0" />
     </label>
     {{/each}}
 {{/if}}
