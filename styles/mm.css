@@ -41,7 +41,7 @@ div.personnage header.sheet-header {
   border-style: solid;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #E0AC00;
+  background: url("../assets/fundo-pontos.svg") #E0AC00;
   background-blend-mode: overlay, multiply, multiply;
 }
 div.personnage header.sheet-header > input {
@@ -49,7 +49,7 @@ div.personnage header.sheet-header > input {
 }
 div.personnage header.sheet-header > input[type=number] {
   grid-column: 3;
-  background: url("../assets/fond2.webp");
+  background: url("../assets/fundo-papel.svg");
   width: 80px;
   height: calc(100% - 20px);
   text-align: center;
@@ -2002,16 +2002,16 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwr {
   border: 1px solid #a8a8a8;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwr:nth-of-type(even) > div.pwr div.pwrheader {
-  background: url("../assets/fond.webp") #7fc84e;
+  background: url("../assets/fundo-pontos.svg") #7fc84e;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwr:nth-of-type(even) > div.pwr::after {
-  background: url("../assets/fond.webp") #7fc84e;
+  background: url("../assets/fundo-pontos.svg") #7fc84e;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwr:nth-of-type(odd) > div.pwr div.pwrheader {
-  background: url("../assets/fond.webp") #274064;
+  background: url("../assets/fundo-pontos.svg") #274064;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwr:nth-of-type(odd) > div.pwr::after {
-  background: url("../assets/fond.webp") #274064;
+  background: url("../assets/fundo-pontos.svg") #274064;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.grpPwrAlt {
   grid-column-start: 1;
@@ -2054,13 +2054,13 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwrhead
   text-shadow: 0px 0px 3px;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwrheader.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwrheader.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwrheader.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr div.pwreffects {
   grid-column-start: 1;
@@ -2138,7 +2138,7 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr header.with
   top: 3px;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.blue div.pwrheader {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.blue::after {
   content: "";
@@ -2149,10 +2149,10 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.blue::after
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.red div.pwrheader {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.red::after {
   content: "";
@@ -2163,10 +2163,10 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.red::after 
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.violet div.pwrheader {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.violet::after {
   content: "";
@@ -2177,7 +2177,7 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr.violet::aft
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.pwr a.btnHeader {
   width: 150px;
@@ -2235,13 +2235,13 @@ div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.bottom.col2 {
   grid-column-end: 3;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.bottom.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.bottom.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.bottom.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.personnage section.sheet-body div.pouvoirs div.lPouvoirs div.allData {
   display: grid;
@@ -3141,7 +3141,7 @@ div.modificateur section.window-content form input.mainName {
   width: 100%;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   background-blend-mode: overlay, multiply;
   background-size: 500px;
   background-repeat: no-repeat;
@@ -3592,13 +3592,13 @@ div.pouvoir section.header {
   grid-template-columns: 1fr 200px;
 }
 div.pouvoir section.header.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.pouvoir section.header.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.pouvoir section.header.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.pouvoir section.header input {
   font-size: 4rem;
@@ -4255,7 +4255,7 @@ div.pouvoir section.sheet-body div.modificateurs div.extras > details summary > 
   width: 100%;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   background-blend-mode: overlay, multiply;
   background-size: 500px;
   background-repeat: no-repeat;
@@ -4462,7 +4462,7 @@ div.talent section.window-content form input.mainName {
   width: 100%;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   background-blend-mode: overlay, multiply;
   background-size: 500px;
   background-repeat: no-repeat;
@@ -4866,7 +4866,7 @@ div.equipement section.window-content form input.mainName {
   width: 100%;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   background-blend-mode: overlay, multiply;
   background-size: 500px;
   background-repeat: no-repeat;
@@ -5224,7 +5224,7 @@ div.vehicule header.sheet-header {
   border-style: solid;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #E0AC00;
+  background: url("../assets/fundo-pontos.svg") #E0AC00;
   background-blend-mode: overlay, multiply, multiply;
 }
 div.vehicule header.sheet-header > input {
@@ -6684,16 +6684,16 @@ div.vehicule section.sheet-body div.listpouvoir div.grpPwr {
   border: 1px solid #a8a8a8;
 }
 div.vehicule section.sheet-body div.listpouvoir div.grpPwr:nth-of-type(even) > div.pwr div.pwrheader {
-  background: url("../assets/fond.webp") #7fc84e;
+  background: url("../assets/fundo-pontos.svg") #7fc84e;
 }
 div.vehicule section.sheet-body div.listpouvoir div.grpPwr:nth-of-type(even) > div.pwr::after {
-  background: url("../assets/fond.webp") #7fc84e;
+  background: url("../assets/fundo-pontos.svg") #7fc84e;
 }
 div.vehicule section.sheet-body div.listpouvoir div.grpPwr:nth-of-type(odd) > div.pwr div.pwrheader {
-  background: url("../assets/fond.webp") #274064;
+  background: url("../assets/fundo-pontos.svg") #274064;
 }
 div.vehicule section.sheet-body div.listpouvoir div.grpPwr:nth-of-type(odd) > div.pwr::after {
-  background: url("../assets/fond.webp") #274064;
+  background: url("../assets/fundo-pontos.svg") #274064;
 }
 div.vehicule section.sheet-body div.listpouvoir div.grpPwrAlt {
   grid-column-start: 1;
@@ -6735,13 +6735,13 @@ div.vehicule section.sheet-body div.listpouvoir div.pwr div.pwrheader i:hover {
   text-shadow: 0px 0px 3px;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr div.pwrheader.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr div.pwrheader.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr div.pwrheader.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr span.header {
   width: calc(100% - 95px);
@@ -6797,7 +6797,7 @@ div.vehicule section.sheet-body div.listpouvoir div.pwr header span.deploy i.min
   content: "-";
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr.blue div.pwrheader {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr.blue::after {
   content: "";
@@ -6808,10 +6808,10 @@ div.vehicule section.sheet-body div.listpouvoir div.pwr.blue::after {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr.red div.pwrheader {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr.red::after {
   content: "";
@@ -6822,10 +6822,10 @@ div.vehicule section.sheet-body div.listpouvoir div.pwr.red::after {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr.violet div.pwrheader {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.pwr.violet::after {
   content: "";
@@ -6836,7 +6836,7 @@ div.vehicule section.sheet-body div.listpouvoir div.pwr.violet::after {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.bottom {
   display: grid;
@@ -6852,13 +6852,13 @@ div.vehicule section.sheet-body div.listpouvoir div.bottom.col2 {
   grid-column-end: 3;
 }
 div.vehicule section.sheet-body div.listpouvoir div.bottom.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.vehicule section.sheet-body div.listpouvoir div.bottom.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.bottom.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.vehicule section.sheet-body div.listpouvoir div.allData {
   display: grid;
@@ -7162,7 +7162,7 @@ div.qg header.sheet-header {
   border-style: solid;
   border-width: 2px;
   border-radius: 15px 15px 0px 0px;
-  background: url("../assets/fond.webp") #E0AC00;
+  background: url("../assets/fundo-pontos.svg") #E0AC00;
   background-blend-mode: overlay, multiply, multiply;
 }
 div.qg header.sheet-header > input {
@@ -8521,16 +8521,16 @@ div.qg section.sheet-body div.listpouvoirs div.grpPwr {
   border: 1px solid #a8a8a8;
 }
 div.qg section.sheet-body div.listpouvoirs div.grpPwr:nth-of-type(even) > div.pwr div.pwrheader {
-  background: url("../assets/fond.webp") #7fc84e;
+  background: url("../assets/fundo-pontos.svg") #7fc84e;
 }
 div.qg section.sheet-body div.listpouvoirs div.grpPwr:nth-of-type(even) > div.pwr::after {
-  background: url("../assets/fond.webp") #7fc84e;
+  background: url("../assets/fundo-pontos.svg") #7fc84e;
 }
 div.qg section.sheet-body div.listpouvoirs div.grpPwr:nth-of-type(odd) > div.pwr div.pwrheader {
-  background: url("../assets/fond.webp") #274064;
+  background: url("../assets/fundo-pontos.svg") #274064;
 }
 div.qg section.sheet-body div.listpouvoirs div.grpPwr:nth-of-type(odd) > div.pwr::after {
-  background: url("../assets/fond.webp") #274064;
+  background: url("../assets/fundo-pontos.svg") #274064;
 }
 div.qg section.sheet-body div.listpouvoirs div.grpPwrAlt {
   grid-column-start: 1;
@@ -8572,13 +8572,13 @@ div.qg section.sheet-body div.listpouvoirs div.pwr div.pwrheader i:hover {
   text-shadow: 0px 0px 3px;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr div.pwrheader.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr div.pwrheader.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr div.pwrheader.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr span.header {
   width: calc(100% - 95px);
@@ -8634,7 +8634,7 @@ div.qg section.sheet-body div.listpouvoirs div.pwr header span.deploy i.minus::b
   content: "-";
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr.blue div.pwrheader {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr.blue::after {
   content: "";
@@ -8645,10 +8645,10 @@ div.qg section.sheet-body div.listpouvoirs div.pwr.blue::after {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr.red div.pwrheader {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr.red::after {
   content: "";
@@ -8659,10 +8659,10 @@ div.qg section.sheet-body div.listpouvoirs div.pwr.red::after {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr.violet div.pwrheader {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.qg section.sheet-body div.listpouvoirs div.pwr.violet::after {
   content: "";
@@ -8673,7 +8673,7 @@ div.qg section.sheet-body div.listpouvoirs div.pwr.violet::after {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.qg section.sheet-body div.listpouvoirs div.bottom {
   display: grid;
@@ -8689,13 +8689,13 @@ div.qg section.sheet-body div.listpouvoirs div.bottom.col2 {
   grid-column-end: 3;
 }
 div.qg section.sheet-body div.listpouvoirs div.bottom.blue {
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.qg section.sheet-body div.listpouvoirs div.bottom.red {
-  background: url("../assets/fond.webp") #DA3A2F;
+  background: url("../assets/fundo-pontos.svg") #DA3A2F;
 }
 div.qg section.sheet-body div.listpouvoirs div.bottom.violet {
-  background: url("../assets/fond.webp") #7E627F;
+  background: url("../assets/fundo-pontos.svg") #7E627F;
 }
 div.qg section.sheet-body div.listpouvoirs div.allData {
   display: grid;
@@ -8997,7 +8997,7 @@ section.sheet-bottom {
 }
 .mm3-roll h4.flavor {
   box-shadow: none;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   font-family: "Sriracha";
   text-align: center;
   line-height: 36px;
@@ -9068,7 +9068,7 @@ section.sheet-bottom {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 .mm3-roll h4.critique {
   border-top: 1px solid black;
@@ -9138,7 +9138,7 @@ section.sheet-bottom {
   font-family: "Sriracha";
   color: #EBEBEB;
   letter-spacing: 1px;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   background-blend-mode: overlay, multiply;
   text-shadow: 2px 2px 0px #DA3A2F, 1px 1px 0px #363B44;
   background-size: 500px;
@@ -9173,7 +9173,7 @@ section.sheet-bottom {
 }
 .mm3-rollpwr h4.flavor {
   box-shadow: none;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   font-family: "Sriracha";
   text-align: center;
   line-height: 36px;
@@ -9243,7 +9243,7 @@ section.sheet-bottom {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 .mm3-rollpwr h4.critique {
   border-top: 1px solid black;
@@ -9323,7 +9323,7 @@ section.sheet-bottom {
 }
 .mm3-msgdata h4.flavor {
   box-shadow: none;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   font-family: "Sriracha";
   text-align: center;
   line-height: 36px;
@@ -9364,7 +9364,7 @@ section.sheet-bottom {
   border-width: 2px;
   border-radius: 0px 0px 15px 15px;
   background-blend-mode: overlay, multiply;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 .mm3-msgdata span.text {
   display: block;
@@ -9428,7 +9428,7 @@ div.mm3-dialog section.window-content div.dialog-buttons button {
   font-family: "Sriracha";
   color: #EBEBEB;
   letter-spacing: 1px;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
   background-blend-mode: overlay, multiply;
   text-shadow: 2px 2px 0px #DA3A2F, 1px 1px 0px #363B44;
   background-size: 500px;
@@ -9481,16 +9481,16 @@ div.mm3-import-all section.window-content div.dialog-buttons button {
   letter-spacing: 1px;
 }
 div.mm3-import-all.bleuclair {
-  background: url("../assets/menu/bleuclair.png") repeat;
+  background: url("../assets/menu/bleuclair.svg") repeat;
 }
 div.mm3-import-all.violetclair {
-  background: url("../assets/menu/violetclair.png") repeat;
+  background: url("../assets/menu/violetclair.svg") repeat;
 }
 div.mm3-import-all.violet {
-  background: url("../assets/menu/violet.png") repeat;
+  background: url("../assets/menu/violet.svg") repeat;
 }
 div.mm3-import-all.bleufonce {
-  background: url("../assets/menu/bleufonce.png") repeat;
+  background: url("../assets/menu/bleufonce.svg") repeat;
 }
 div.mm3-import-all.Bangers button {
   font-family: "Bangers" !important;
@@ -9581,7 +9581,7 @@ div.dialog-edit section.window-content section.header {
   background-repeat: no-repeat;
   display: grid;
   grid-template-columns: 1fr;
-  background: url("../assets/fond.webp") #4E7FC8;
+  background: url("../assets/fundo-pontos.svg") #4E7FC8;
 }
 div.dialog-edit section.window-content section.header input,
 div.dialog-edit section.window-content section.header span {
@@ -10094,7 +10094,7 @@ div#interface.bleuclair div#chat-notifications textarea#chat-message,
 div#interface.bleuclair aside#players div#players-active,
 div#interface.bleuclair div#sidebar,
 div#interface.bleuclair aside#players.app {
-  background: url("../assets/menu/bleuclair.png") repeat;
+  background: url("../assets/menu/bleuclair.svg") repeat;
 }
 div#interface.violetclair aside#sidebar div#sidebar-content > section,
 div#interface.violetclair aside#sidebar nav#sidebar-tabs menu button,
@@ -10102,7 +10102,7 @@ div#interface.violetclair div#chat-notifications textarea#chat-message,
 div#interface.violetclair aside#players div#players-active,
 div#interface.violetclair div#sidebar,
 div#interface.violetclair aside#players.app {
-  background: url("../assets/menu/violetclair.png") repeat;
+  background: url("../assets/menu/violetclair.svg") repeat;
 }
 div#interface.violet aside#sidebar div#sidebar-content > section,
 div#interface.violet aside#sidebar nav#sidebar-tabs menu button,
@@ -10110,7 +10110,7 @@ div#interface.violet div#chat-notifications textarea#chat-message,
 div#interface.violet aside#players div#players-active,
 div#interface.violet div#sidebar,
 div#interface.violet aside#players.app {
-  background: url("../assets/menu/violet.png") repeat;
+  background: url("../assets/menu/violet.svg") repeat;
 }
 div#interface.bleufonce aside#sidebar div#sidebar-content > section,
 div#interface.bleufonce aside#sidebar nav#sidebar-tabs menu button,
@@ -10118,7 +10118,7 @@ div#interface.bleufonce div#chat-notifications textarea#chat-message,
 div#interface.bleufonce aside#players div#players-active,
 div#interface.bleufonce div#sidebar,
 div#interface.bleufonce aside#players.app {
-  background: url("../assets/menu/bleufonce.png") repeat;
+  background: url("../assets/menu/bleufonce.svg") repeat;
 }
 
 section#actors footer.action-buttons button {

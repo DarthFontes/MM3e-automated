@@ -103,7 +103,7 @@ div.mm3-import-all {
 
     @each $bg in $bgs {
         &.#{$bg} {
-            background:url("../assets/menu/#{$bg}.png") repeat;
+            background:url("../assets/menu/#{$bg}.svg") repeat;
         }
     }
 

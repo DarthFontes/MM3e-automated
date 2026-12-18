@@ -251,7 +251,7 @@ body.mm3-dark .mm3.sheet table tr:nth-child(even) {
 
 /* Cabeçalho do personagem */
 body.mm3-dark div.personnage header.sheet-header {
-  background: linear-gradient(120deg, rgba(224, 172, 0, 0.22), rgba(218, 58, 47, 0.18) 70%), url("../assets/fond.webp") #22252b;
+  background: linear-gradient(120deg, rgba(224, 172, 0, 0.22), rgba(218, 58, 47, 0.18) 70%), url("../assets/fundo-pontos.svg") #22252b;
   background-blend-mode: normal, soft-light;
   border-color: #3a3f48;
   border-bottom: 3px solid #E0AC00;
