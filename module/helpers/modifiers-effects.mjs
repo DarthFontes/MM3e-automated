@@ -30,6 +30,7 @@ export const EFFECT_MODIFIERS = [
   ['estacionario', 'extra', false, 0, 'criar'],
   ['amarra', 'extra', true, 1, 'criar'],
   ['proporcional', 'defaut', false, 1, 'criar'],
+  ['permanenteCriar', 'defaut', false, 0, 'criar'],
   ['refletir', 'extra', false, 1, 'deflexao Immunite'],
   ['redirecionar', 'extra', false, 1, 'deflexao Immunite'],
   ['metadeEfeito', 'defaut', false, 1, 'Immunite'],

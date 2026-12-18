@@ -598,7 +598,7 @@
       "movel":{"Nom":"Móvel","Desc":"Os objetos criados podem ser movidos como com Mover Objeto, na graduação de Criar."},
       "estacionario":{"Nom":"Estacionário","Desc":"Os objetos ficam imóveis no ar e resistem a serem movidos com Força igual à graduação."},
       "amarra":{"Nom":"Amarrar","Desc":"Você usa a própria Força para mover os objetos criados."},
-      "proporcional":{"Nom":"Proporcional","Desc":"Graduação de volume mais Resistência do objeto não passa da sua graduação de Criar."},
+      "proporcional":{"Nom":"Proporcional","Desc":"Graduação de volume mais Resistência do objeto não passa da sua graduação de Criar."},"permanenteCriar":{"Nom":"Permanente (Criar)","Desc":"Os objetos criados duram até serem destruídos ou nulificados; você não pode dispensá-los, repará-los nem alterá-los depois de criados. +0 por graduação (para um efeito Sustentado)."},
       "refletir":{"Nom":"Reflexão","Desc":"Você devolve o ataque ao atacante como ação livre, com um teste de ataque."},
       "redirecionar":{"Nom":"Redirecionar","Desc":"Manda o ataque em qualquer alvo dentro do alcance. Exige Reflexão."},
       "metadeEfeito":{"Nom":"Limitado à Metade do Efeito","Desc":"Em vez de imune, você sofre metade do efeito (a graduação cai pela metade antes de calcular a CD)."},
