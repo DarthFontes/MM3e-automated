@@ -367,6 +367,29 @@ body.mm3-dark .mm3-roll h4.attack:not(.ok):not(.ko) {
   background: rgba(255, 255, 255, 0.08);
 }
 
+/* Janelas e abas novas: bordas e fundos suaves visíveis no escuro */
+body.mm3-dark .mm3-janela fieldset,
+body.mm3-dark .mm3-janela input[type=text],
+body.mm3-dark .mm3-janela input[type=number],
+body.mm3-dark .mm3-janela select,
+body.mm3-dark .mm3-janela textarea {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+body.mm3-dark .mm3-janela .mm3-variable li,
+body.mm3-dark .mm3-cond {
+  background: rgba(255, 255, 255, 0.07);
+}
+body.mm3-dark .mm3-limites td {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+body.mm3-dark .mm3-cond-remove {
+  color: #ff8a80;
+}
+body.mm3-dark .mm3-janela a[data-action],
+body.mm3-dark .mm3-janela a.chooseFeatures {
+  color: #8db4ee;
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);

@@ -1,5 +1,5 @@
 <div class="tab limites" data-group="primary" data-tab="limites">
-    <div class="mm3-limites" style="padding:8px">
+    <div class="mm3-limites">
         {{#if limitesNP.np}}
             <p>
                 {{localize "MM3.NP.Intro"}} <b>{{limitesNP.np}}</b>.
@@ -10,20 +10,20 @@
                 {{/if}}
             </p>
             {{#each limitesNP.groups}}
-            <h3 style="margin-top:10px">{{label}}</h3>
-            <table style="width:100%;border-collapse:collapse">
+            <h3>{{label}}</h3>
+            <table>
                 <tbody>
                     {{#each rows}}
                     <tr class="{{#if over}}mm3-over-row{{/if}}">
-                        <td style="padding:2px 4px">{{#if over}}<i class="fas fa-triangle-exclamation"></i> {{/if}}{{label}}</td>
-                        <td style="padding:2px 4px;font-weight:normal;opacity:0.8">{{detail}}</td>
-                        <td style="padding:2px 4px;text-align:right;white-space:nowrap">{{value}} / {{limit}}</td>
+                        <td>{{#if over}}<i class="fas fa-triangle-exclamation"></i> {{/if}}{{label}}</td>
+                        <td class="mm3-detail">{{detail}}</td>
+                        <td class="mm3-value">{{value}} / {{limit}}</td>
                     </tr>
                     {{/each}}
                 </tbody>
             </table>
             {{/each}}
-            <p class="notes" style="margin-top:10px">{{localize "MM3.NP.Nota"}}</p>
+            <p class="notes">{{localize "MM3.NP.Nota"}}</p>
         {{else}}
             <p>{{localize "MM3.NP.SemNP"}}</p>
         {{/if}}

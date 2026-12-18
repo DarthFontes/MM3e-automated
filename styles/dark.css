@@ -1767,6 +1767,20 @@ body.mm3-dark div.mm3-dialog-mod button {
   color: #e3e6ea;
   background-image: linear-gradient(180deg, #3d434d, #2a2e35);
 }
+body.mm3-dark .mm3-janela .window-content {
+  background: #1f2228;
+  color: #d6dae1;
+}
+body.mm3-dark .mm3-janela h3 {
+  color: #d6dae1;
+}
+body.mm3-dark .mm3-janela input[type=text],
+body.mm3-dark .mm3-janela input[type=number],
+body.mm3-dark .mm3-janela select,
+body.mm3-dark .mm3-janela textarea {
+  background: #2b2f36;
+  color: #d6dae1;
+}
 
 /* Campos das fichas e janelas do sistema */
 body.mm3-dark .mm3.sheet .window-content,
@@ -1913,6 +1927,29 @@ body.mm3-dark .mm3-roll h4.result.critique {
 }
 body.mm3-dark .mm3-roll h4.attack:not(.ok):not(.ko) {
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* Janelas e abas novas: bordas e fundos suaves visíveis no escuro */
+body.mm3-dark .mm3-janela fieldset,
+body.mm3-dark .mm3-janela input[type=text],
+body.mm3-dark .mm3-janela input[type=number],
+body.mm3-dark .mm3-janela select,
+body.mm3-dark .mm3-janela textarea {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+body.mm3-dark .mm3-janela .mm3-variable li,
+body.mm3-dark .mm3-cond {
+  background: rgba(255, 255, 255, 0.07);
+}
+body.mm3-dark .mm3-limites td {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+body.mm3-dark .mm3-cond-remove {
+  color: #ff8a80;
+}
+body.mm3-dark .mm3-janela a[data-action],
+body.mm3-dark .mm3-janela a.chooseFeatures {
+  color: #8db4ee;
 }
 
 /* Aba ativa um pouco mais clara */

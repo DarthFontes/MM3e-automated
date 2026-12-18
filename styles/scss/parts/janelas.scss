@@ -1,0 +1,240 @@
+/* Janelas do sistema (construtor, equipamentos, formas, invenções e diálogos de regras) */
+.mm3-janela {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.mm3-janela .window-header {
+  border: 0;
+  border-bottom: 3px solid #DA3A2F;
+  background-color: #274064;
+  background-image: url("../assets/fundo-pontos.svg"), linear-gradient(135deg, #274064, #4E7FC8);
+  background-size: 24px, auto;
+  color: #fefefe;
+}
+.mm3-janela .window-header .window-title,
+.mm3-janela .window-header a,
+.mm3-janela .window-header button,
+.mm3-janela .window-header i {
+  color: #fefefe;
+  font-family: "Sriracha";
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+.mm3-janela .window-content {
+  background: #EBEBEB;
+  color: #363B44;
+  padding: 12px;
+}
+
+/* Títulos de seção */
+.mm3-janela h3 {
+  margin: 12px 0 4px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid #DA3A2F;
+  color: #363B44;
+  font-family: "Sriracha";
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.mm3-janela fieldset {
+  margin: 0 0 10px;
+  padding: 6px 10px 10px;
+  border: 1px solid rgba(54, 59, 68, 0.3);
+  border-radius: 10px;
+}
+.mm3-janela legend {
+  padding: 1px 12px;
+  border-radius: 999px;
+  background: #274064;
+  color: #fefefe;
+  font-family: "Sriracha";
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* Campos */
+.mm3-janela input[type=text],
+.mm3-janela input[type=number],
+.mm3-janela select,
+.mm3-janela textarea {
+  border: 1px solid rgba(54, 59, 68, 0.35);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #363B44;
+}
+.mm3-janela input:focus,
+.mm3-janela select:focus,
+.mm3-janela textarea:focus {
+  outline: 0;
+  border-color: #4E7FC8;
+  box-shadow: 0 0 0 2px rgba(78, 127, 200, 0.3);
+}
+.mm3-janela .form-group > label {
+  font-family: "Sriracha";
+  letter-spacing: 0.5px;
+}
+
+/* Linhas de modificador e de característica */
+.mm3-janela label.mm3-mod,
+.mm3-janela form label[data-tooltip] {
+  padding: 1px 4px;
+  border-radius: 6px;
+}
+.mm3-janela label.mm3-mod:hover,
+.mm3-janela form label[data-tooltip]:hover {
+  background: rgba(78, 127, 200, 0.14);
+}
+
+/* Custo e reserva */
+.mm3-janela p.cost,
+.mm3-janela p.reserve {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 4px solid #4E7FC8;
+  border-radius: 6px;
+  background: rgba(78, 127, 200, 0.14);
+  font-family: "Sriracha";
+}
+
+/* Formas guardadas (Variável) */
+.mm3-janela .mm3-variable ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.mm3-janela .mm3-variable li {
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border-left: 4px solid #4E7FC8;
+  border-radius: 8px;
+  background: rgba(54, 59, 68, 0.06);
+}
+.mm3-janela .mm3-variable li p {
+  margin: 0 0 4px;
+}
+.mm3-janela a[data-action],
+.mm3-janela a.chooseFeatures {
+  color: #4E7FC8;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Botões */
+.mm3-janela .dialog-buttons button,
+.mm3-janela .window-content button[data-action],
+.mm3-janela .window-content button.btnRoll {
+  width: auto;
+  min-width: 90px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5b8ed4, #3f6dad);
+  box-shadow: 0 2px 0 #274064;
+  color: #fefefe;
+  font-family: "Sriracha";
+  font-size: 13px;
+  font-variant: small-caps;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-shadow: none;
+  cursor: pointer;
+}
+.mm3-janela .dialog-buttons {
+  gap: 8px;
+}
+.mm3-janela .dialog-buttons button {
+  flex: 1;
+}
+.mm3-janela .dialog-buttons button:hover,
+.mm3-janela .window-content button[data-action]:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.mm3-janela .dialog-buttons button:active,
+.mm3-janela .window-content button[data-action]:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Abas Condições e Limites da ficha */
+.mm3-condicoes,
+.mm3-limites {
+  padding: 8px;
+}
+.mm3-cond-resumo ul {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+.mm3-cond-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.mm3-cond {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px;
+  border-left: 4px solid #4E7FC8;
+  border-radius: 10px;
+  background: rgba(54, 59, 68, 0.07);
+}
+.mm3-cond-body {
+  flex: 1;
+}
+.mm3-cond-body b {
+  font-family: "Sriracha";
+  letter-spacing: 0.5px;
+}
+.mm3-cond-rule {
+  font-size: 0.9em;
+  font-weight: normal;
+}
+.mm3-cond-remove {
+  color: #c62828;
+  cursor: pointer;
+}
+.mm3-cond-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.mm3-cond-add select {
+  flex: 1;
+}
+.mm3-cond-apply {
+  flex: 0 0 auto;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5b8ed4, #3f6dad);
+  box-shadow: 0 2px 0 #274064;
+  color: #fefefe;
+  font-family: "Sriracha";
+  cursor: pointer;
+}
+.mm3-limites h3 {
+  margin-top: 10px;
+}
+.mm3-limites table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mm3-limites td {
+  padding: 3px 6px;
+  border-bottom: 1px solid rgba(54, 59, 68, 0.12);
+}
+.mm3-limites td.mm3-detail {
+  font-weight: normal;
+  opacity: 0.8;
+}
+.mm3-limites td.mm3-value {
+  text-align: right;
+  white-space: nowrap;
+}
+.mm3-limites p.notes {
+  margin-top: 10px;
+}

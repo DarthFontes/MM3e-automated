@@ -1144,6 +1144,9 @@ async function RollMacroPwr(actorId, sceneId, tokenId, id, author, event) {
 };
 
 Hooks.on("renderGamePause", () => applyPause(game.settings.get("mm3e-automated", "pauselogo")));
+// Todas as janelas de diálogo ganham o visual do sistema
+Hooks.on("renderDialog", app => app.element?.addClass?.('mm3-janela'));
+
 Hooks.on("renderPause", () => applyPause(game.settings.get("mm3e-automated", "pauselogo")));
 
 Hooks.once("dragRuler.ready", (SpeedProvider) => {

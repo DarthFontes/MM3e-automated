@@ -1,22 +1,22 @@
 <div class="tab condicoes" data-group="primary" data-tab="condicoes">
-    <div class="mm3-condicoes" style="padding:8px">
+    <div class="mm3-condicoes">
         {{#if condicoes.resumo.length}}
         <div class="mm3-cond-resumo">
             <b>{{localize "MM3.CONDICAO.Resumo"}}</b>
-            <ul style="margin:4px 0 0 18px;padding:0">
+            <ul>
                 {{#each condicoes.resumo}}<li>{{this}}</li>{{/each}}
             </ul>
         </div>
         {{/if}}
 
         {{#if condicoes.list.length}}
-        <div class="mm3-cond-list" style="display:grid;grid-template-columns:1fr;gap:6px">
+        <div class="mm3-cond-list">
             {{#each condicoes.list}}
-            <div class="mm3-cond" style="display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid #999;padding-bottom:6px">
+            <div class="mm3-cond">
                 <img src="{{img}}" width="32" height="32" class="mm3-cond-ico" />
-                <div style="flex:1">
+                <div class="mm3-cond-body">
                     <b>{{name}}</b>
-                    {{#if regra}}<div style="font-weight:normal;font-size:0.9em">{{regra}}</div>{{/if}}
+                    {{#if regra}}<div class="mm3-cond-rule">{{regra}}</div>{{/if}}
                 </div>
                 {{#if @root.owner}}<a class="mm3-cond-remove" data-id="{{id}}" title="{{localize 'MM3.CONDICAO.Remover'}}"><i class="fas fa-xmark"></i></a>{{/if}}
             </div>
@@ -27,11 +27,11 @@
         {{/if}}
 
         {{#if owner}}
-        <div class="mm3-cond-add" style="display:flex;gap:6px;margin-top:10px;align-items:center">
-            <select class="mm3-cond-select" style="flex:1">
+        <div class="mm3-cond-add">
+            <select class="mm3-cond-select">
                 {{#each condicoes.options}}<option value="{{id}}">{{name}}</option>{{/each}}
             </select>
-            <a class="mm3-cond-apply" style="flex:0 0 auto"><i class="fas fa-plus"></i> {{localize "MM3.CONDICAO.Aplicar"}}</a>
+            <a class="mm3-cond-apply"><i class="fas fa-plus"></i> {{localize "MM3.CONDICAO.Aplicar"}}</a>
         </div>
         {{/if}}
     </div>
