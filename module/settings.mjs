@@ -2,6 +2,7 @@ import {
     listFont,
     listBg
   } from "./helpers/common.mjs";
+import { applyPause } from "./helpers/pausa.mjs";
 
 export const RegisterSettings = function () {
     const version = game.version.split('.')[0];
@@ -85,26 +86,7 @@ export const RegisterSettings = function () {
             "Pause_Icon_2":"MM3.SETTING.Pause2",
             "Pause_Icon_3":"MM3.SETTING.Pause3",
         },
-        onChange: value => {
-            if(value !== 'default') {
-                $("#pause img").remove();
-                $("#pause figcaption").remove();
-
-                const pause = $("#pause video");
-                if(pause.length === 0) {
-                    $("#pause").append(`<video width="300" height="200" loop autoplay="autoplay"><source src="systems/mm3e-automated/assets/pause/${value}.webm" type="video/webm" /></video>`);
-                } else {
-                    $("#pause video").attr('src', `systems/mm3e-automated/assets/pause/${value}.webm`);
-                    $("#pause video")[0].load();
-                    $("#pause video")[0].play();
-                }
-            } else {
-                $("#pause video").remove();
-                $("#pause").append(`<img src="icons/svg/clockwork.svg" class="fa-spin">`);
-                $("#pause").append(`<figcaption>Game Paused</figcaption>`);
-
-            }
-        }
+        onChange: value => applyPause(value),
     });
 
     game.settings.register("mm3e-automated", "menu", {

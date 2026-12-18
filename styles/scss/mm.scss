@@ -118,15 +118,46 @@ img#logo {
     height:39px;
 }
 
-#pause video {
-    position:absolute;
-    min-height: 200px;
-    min-width: 200px;
-    left: calc(50% - 150px);
+.mm3-pause {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    left: calc(50% - 100px);
     top: -50px;
-    border: 0px;
-    box-shadow: none;
+    pointer-events: none;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
+    }
+
+    .bars rect { fill: #fff; }
+    .pulse { transform-origin: 100px 100px; animation: mm3-pulse 1.6s ease-in-out infinite; }
+    .spin { transform-origin: 100px 100px; animation: mm3-spin 14s linear infinite; }
+    .orbit { transform-origin: 100px 100px; animation: mm3-spin 3s linear infinite; }
+    .ring {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 4;
+        opacity: 0;
+        transform-origin: 100px 100px;
+        animation: mm3-ring 3s ease-out infinite;
+
+        &:nth-child(2) { animation-delay: 1s; }
+        &:nth-child(3) { animation-delay: 2s; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pulse, .spin, .orbit, .ring { animation: none; }
+        .ring { opacity: 0.4; }
+    }
 }
+
+@keyframes mm3-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes mm3-spin { to { transform: rotate(360deg); } }
+@keyframes mm3-ring { 0% { transform: scale(0.3); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
 
 #pause {
     background:none;

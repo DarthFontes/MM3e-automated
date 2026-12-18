@@ -1804,6 +1804,12 @@ body.mm3-dark div.tabeffects a.btn.selected {
 body.mm3-dark div.tabeffects a.btn.unselected {
   color: #8a919c;
 }
+body.mm3-dark .mm3-pause .bars rect {
+  fill: #2b2f36;
+}
+body.mm3-dark .mm3-pause .ring {
+  stroke: #2b2f36;
+}
 body.mm3-dark section#actors footer.action-buttons button {
   border-bottom: 2px solid #121418;
   border-color: #5a616d;

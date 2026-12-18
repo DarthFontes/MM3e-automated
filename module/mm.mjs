@@ -57,6 +57,7 @@ import {
 } from "./helpers/common.mjs";
 
 import { relinkRanks, syncCompose } from "./helpers/presets.mjs";
+import { applyPause } from "./helpers/pausa.mjs";
 import { syncAttaque, removeAttaque } from "./helpers/attaques.mjs";
 import { prepareArea } from "./helpers/area.mjs";
 import { canAct, registerConditions } from "./helpers/conditions.mjs";
@@ -1142,37 +1143,8 @@ async function RollMacroPwr(actorId, sceneId, tokenId, id, author, event) {
   rollPwr(actor, id, {shift:hasShift, alt:hasAlt});
 };
 
-Hooks.on("renderGamePause", function () {
-  const whatPause = game.settings.get("mm3e-automated", "pauselogo");
-
-  if(whatPause !== 'default') {
-    $("#pause img").remove();
-    $("#pause figcaption").remove();
-
-    const pause = $("#pause video");
-
-    if(pause.length === 0) $("#pause").append(`<video width="300" height="200" loop autoplay="autoplay"><source src="systems/mm3e-automated/assets/pause/${whatPause}.webm" type="video/webm" /></video>`);
-    else $("#pause video").attr('src', `systems/mm3e-automated/assets/pause/${whatPause}.webm`);
-    $("#pause video")[0].load();
-    $("#pause video")[0].play();
-  }
-});
-
-Hooks.on("renderPause", function () {
-  const whatPause = game.settings.get("mm3e-automated", "pauselogo");
-
-  if(whatPause !== 'default') {
-    $("#pause img").remove();
-    $("#pause figcaption").remove();
-
-    const pause = $("#pause video");
-
-    if(pause.length === 0) $("#pause").append(`<video width="300" height="200" loop autoplay="autoplay"><source src="systems/mm3e-automated/assets/pause/${whatPause}.webm" type="video/webm" /></video>`);
-    else $("#pause video").attr('src', `systems/mm3e-automated/assets/pause/${whatPause}.webm`);
-    $("#pause video")[0].load();
-    $("#pause video")[0].play();
-  }
-});
+Hooks.on("renderGamePause", () => applyPause(game.settings.get("mm3e-automated", "pauselogo")));
+Hooks.on("renderPause", () => applyPause(game.settings.get("mm3e-automated", "pauselogo")));
 
 Hooks.once("dragRuler.ready", (SpeedProvider) => {
   class MM3SpeedProvider extends SpeedProvider {
