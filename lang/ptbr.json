@@ -67,7 +67,6 @@
       "Informations":"Informações",
       "CaracComp":"Atributos e Habilidades",
       "PouvoirsTalentsEquipements":"Poderes, Vantagens & Equipamentos",
-      "Importations":"Importar",
       "Options":"Opções",
       "Modificateurs":"Modificadores"
     },
@@ -325,14 +324,7 @@
         "Troisdegre":"3 graus de falha"
       }
     },
-    "IMPORTATIONS":{
-      "Herolab":"Importação do Hero Lab",
-      "Warningherolab":"Atenção: se a ficha já tiver dados, eles serão mantidos ou substituídos conforme o caso. O personagem ficará com uma mistura dos dados antigos e novos, e não dá para prever o que será mantido ou trocado.",
-      "Portfolio": "Importar um portfólio",
-      "ChoosePortfolio": "Selecione o portfólio do Hero Lab",
-      "Import": "Importar",
-      "PortfolioError": "Não foi possível importar o portfólio; confira o arquivo"
-    },
+    
     "ACCESSIBILITE":{
       "Label":"Acessibilidade",
       "Font":"Fonte usada nos textos longos",

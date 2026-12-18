@@ -50,10 +50,7 @@ import {
   setStatus,
   hasStatus,
   deleteStatus,
-  setSpeed,
-  processCharacterData,
-  xml2json,
-  parseXML
+  setSpeed
 } from "./helpers/common.mjs";
 
 import { relinkRanks, syncCompose } from "./helpers/presets.mjs";
@@ -679,77 +676,6 @@ Hooks.once('ready', async function () {
   $("div#interface").removeClass(listBg);
   $("div#interface").addClass(whatMenu);
 });
-
-
-Hooks.on('renderActorDirectory', async function () {
-  if(!game.user.isGM) return;
-  const setting = game.settings.get("mm3e-automated", "font");
-  let addHtml = ``;
-
-  if(setting !== 'default') {
-    addHtml += `style='font-family:"${setting}"'`;
-  }
-
-  $("section#actors footer.action-buttons").append(`<button class='import-all' ${addHtml}>${game.i18n.localize('MM3.IMPORTATIONS.Portfolio')}</button>`);
-
-  $("section#actors footer.action-buttons button.import-all").on( "click", async function() {
-    const whatMenu = game.settings.get("mm3e-automated", "menu");
-
-    const html = `
-      <label for="import-portfolio" ${addHtml}>${game.i18n.localize('MM3.IMPORTATIONS.ChoosePortfolio')}</label>
-      <input type="file" id="import-portfolio" name="import-portfolio" class="import-all" accept="text/xml">
-    `;
-
-    const dOptions = {
-      classes: ["mm3-import-all", whatMenu],
-    };
-
-    if(setting !== 'default') {
-      dOptions.classes.push(setting);
-    }
-
-    let d = new Dialog({
-      title: game.i18n.localize('MM3.IMPORTATIONS.Portfolio'),
-      content:html,
-      buttons: {
-        one: {
-         label: game.i18n.localize('MM3.IMPORTATIONS.Import'),
-         callback: async (html) => {
-            try {
-              const target = html.find('#import-portfolio')[0].files[0];
-              const file = await readTextFromFile(target);
-              let temp = file.replace(/&quot;/g, '#quot;');
-              temp = temp.replace(/&[^;]+;/g, '');
-
-              if (temp[0] == "\"") { // Remove the wrapping doublequotes
-                temp = temp.substr(1, temp.length - 2);
-              }
-
-              const json = JSON.parse(xml2json(parseXML(temp), "\t"));
-              const data = json.document.public.character;
-
-              if(Array.isArray(data)) {
-                // Iterate over each character in the DC file and create a new   actor
-                for (const characterData of data) {
-                  await processCharacterData(characterData);
-                }
-              } else {
-                await processCharacterData(data);
-              }
-
-            } catch (error) {
-              ui.notifications.error(game.i18n.localize('MM3.IMPORTATIONS.PortfolioError'));
-            }
-          }
-        }
-      }
-    },
-    dOptions);
-    d.render(true);
-  });
-
-});
-
 
 
 // Activation, rang, nom ou mode de déplacement modifiés

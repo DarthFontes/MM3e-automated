@@ -508,9 +508,6 @@ body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements di
 body.mm3-dark div.personnage section.sheet-body div.pouvoirs div.lEquipements div.talent:not(:first-of-type) {
   border-top: 1px solid #c3c8d0;
 }
-body.mm3-dark div.personnage section.sheet-body div.importations div.encart {
-  border: 2px solid #c3c8d0;
-}
 body.mm3-dark div.personnage section.sheet-body div.options {
   border: 1px solid #5f6672;
   border-top-color: #c3c8d0;
@@ -1654,17 +1651,6 @@ body.mm3-dark div.mm3-dialog section.window-content {
   background: #1f2228;
   color: #d6dae1;
 }
-body.mm3-dark div.mm3-import-all section.window-content {
-  background: #1f2228;
-  color: #d6dae1;
-}
-body.mm3-dark div.mm3-import-all section.window-content div.dialog-buttons button {
-  border-bottom: 2px solid #121418;
-  border-color: #5a616d;
-  border-right: 3px solid #4a505b;
-  color: #c3c8d0;
-  background-image: linear-gradient(180deg, #3d434d, #2a2e35);
-}
 body.mm3-dark div.dialog-edit section.window-content {
   background: #1f2228;
   color: #d6dae1;
@@ -2022,6 +2008,24 @@ body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div
 }
 body.mm3-dark div.dialog-edit section.window-content section.header input::placeholder {
   color: rgba(255, 255, 255, 0.6);
+}
+
+/* Cartões de chat e janela Ligado: bordas e fundos translúcidos que sumiam no escuro */
+body.mm3-dark .mm3-msgdata {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+body.mm3-dark .mm3-roll h4.tgtName,
+body.mm3-dark .mm3-msgdata span.text {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+body.mm3-dark .mm3-rollpwr div.dice-tooltip {
+  background: rgba(255, 255, 255, 0.07);
+}
+body.mm3-dark .mm3-dialog-ligado .lig-row {
+  border-color: #5a616d;
+}
+body.mm3-dark .mm3-dialog-ligado .lig-row.lig-off {
+  opacity: 0.6;
 }
 
 /* Aba ativa um pouco mais clara */

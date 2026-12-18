@@ -451,6 +451,24 @@ body.mm3-dark div.dialog-edit section.window-content section.header input::place
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* Cartões de chat e janela Ligado: bordas e fundos translúcidos que sumiam no escuro */
+body.mm3-dark .mm3-msgdata {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+body.mm3-dark .mm3-roll h4.tgtName,
+body.mm3-dark .mm3-msgdata span.text {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+body.mm3-dark .mm3-rollpwr div.dice-tooltip {
+  background: rgba(255, 255, 255, 0.07);
+}
+body.mm3-dark .mm3-dialog-ligado .lig-row {
+  border-color: #5a616d;
+}
+body.mm3-dark .mm3-dialog-ligado .lig-row.lig-off {
+  opacity: 0.6;
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);

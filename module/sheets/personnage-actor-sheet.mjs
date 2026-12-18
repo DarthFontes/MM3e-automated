@@ -8,11 +8,7 @@ import { npContext } from '../helpers/np.mjs';
 import { isMinion, bindMinion } from '../helpers/capangas.mjs';
 import { setStatus as applyStatus, deleteStatus as removeStatus } from '../helpers/common.mjs';
 import {
-  xml2json,
-  parseXML,
-  processImport,
   accessibility,
-  processMinions,
   speedCalc,
   commonHTML,
 } from "../helpers/common.mjs";
@@ -153,21 +149,6 @@ export class PersonnageActorSheet extends ActorSheet {
       const item = this.actor.items.get(id);
 
       item.update({[`system.effectsVarianteSelected`]:target.val()});
-    });
-
-    html.find('.import').change(async ev => {
-      const target = ev.target.files[0];
-      const file = await readTextFromFile(target);
-      let temp = file.replace(/&quot;/g, '#quot;');
-      temp = temp.replace(/&[^;]+;/g, '');
-      if (temp[0] == "\"") { // remove the wrapping doublequotes
-        temp = temp.substr(1, temp.length - 2);
-      }
-
-      const json = JSON.parse(xml2json(parseXML(temp), "\t"));
-      const data = json.document.public.character;
-      processImport(this.actor, data);
-      processMinions(this.actor, data);
     });
 
     html.find('span.switchIdentite').click(async ev => {

@@ -15,7 +15,6 @@ export const preloadHandlebarsTemplates = async function() {
     "systems/mm3e-automated/templates/parts/strategie.html",
     "systems/mm3e-automated/templates/parts/listPouvoirs.html",
     "systems/mm3e-automated/templates/parts/pouvoirs.html",
-    "systems/mm3e-automated/templates/parts/importations.html",
     "systems/mm3e-automated/templates/parts/options.html",
     "systems/mm3e-automated/templates/parts/informations-limited.html",
     "systems/mm3e-automated/templates/parts/bottom.html",

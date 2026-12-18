@@ -67,7 +67,6 @@
       "Informations":"Information",
       "CaracComp":"Stats & Skills",
       "PouvoirsTalentsEquipements":"Powers, Advantages & Equipment",
-      "Importations":"Import",
       "Options":"Options",
       "Modificateurs":"Modifiers"
     },
@@ -325,14 +324,7 @@
         "Troisdegre":"3 degrees of failure"
       }
     },
-    "IMPORTATIONS":{
-      "Herolab":"Hero Lab import",
-      "Warningherolab":"Warning: if the sheet already has data, it is kept or overwritten case by case. The character ends up with a mix of old and new data, and you cannot predict what is kept or replaced.",
-      "Portfolio": "Import a Portfolio",
-      "ChoosePortfolio": "Select the Hero Lab portfolio",
-      "Import": "Import",
-      "PortfolioError": "Could not import the portfolio; check the file"
-    },
+    
     "ACCESSIBILITE":{
       "Label":"Accessibility",
       "Font":"Font used for long texts",
