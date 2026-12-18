@@ -11,6 +11,7 @@ import { attackCover } from "./cover.mjs";
 import { proneMod, penalty, on } from "./conditions.mjs";
 import { speedOf } from "./movimento.mjs";
 import { isObject, objectDefense } from "./bases.mjs";
+import { hasImmunity } from "./sante.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.TALENTO.${key}`, data) : game.i18n.localize(`MM3.TALENTO.${key}`);
@@ -270,6 +271,7 @@ async function startChoke(data) {
 
   if(!actor?.isOwner || !target) return;
   if(!game.combat?.started) return ui.notifications.warn(t('SemCombate'));
+  if(hasImmunity(target, 'sufocamento', 'suporteVital')) return say(actor, t('Estrangular'), [`${esc(target.name)}: ${game.i18n.localize('MM3.IMUNIDADE.sufocamento')}`]);
 
   const list = (actor.getFlag(SCOPE, 'estrangulando') ?? []).filter(e => e.target !== data.target);
   // Prende o fôlego por 10 rodadas mais o dobro do Vigor
@@ -295,8 +297,8 @@ async function onChokeTurn(combat, changed, options) {
   for(const entry of list) {
     const target = await fromUuid(entry.target);
 
-    // Soltou ou escapou
-    if(!target || !held(target)) continue;
+    // Soltou, escapou ou não precisa respirar
+    if(!target || !held(target) || hasImmunity(target, 'sufocamento', 'suporteVital')) continue;
 
     const e = {...entry, rounds:entry.rounds+1};
 

@@ -70,6 +70,7 @@ import { syncDeplacement } from "./helpers/deplacements.mjs";
 import { registerLibrary } from "./helpers/bibliotheque.mjs";
 import { registerManoeuvres } from "./helpers/manoeuvres.mjs";
 import { registerTalents } from "./helpers/talents-combat.mjs";
+import { registerEffectsExtra } from "./helpers/effects-extra.mjs";
 import { registerVariable } from "./helpers/variable.mjs";
 import { registerAdvantages } from "./helpers/advantages.mjs";
 import { registerExtraEffort } from "./helpers/extra-effort.mjs";
@@ -145,6 +146,7 @@ Hooks.once('init', async function() {
   registerAttackExtras();
   registerPowerEffects();
   registerTalents();
+  registerEffectsExtra();
   registerLibrary();
   registerManoeuvres();
   registerVariable();

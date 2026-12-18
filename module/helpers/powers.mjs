@@ -150,20 +150,7 @@ const ACTIONS = {
 
     await say(actor, item.name, [...lines, t(`Lecture${Math.min(degre, 4)}`)], [a, d]);
   },
-  nulificar:async (actor, item) => {
-    const target = needTarget();
-
-    if(!target) return;
-
-    const data = await ask(item.name, `<div class="form-group"><label>${t('RangCible')}</label><input type="number" name="rang" value="0" /></div>`);
-
-    if(!data) return;
-
-    const a = await d20(rankOf(item));
-    const d = await d20(Math.max(Number(data.rang) || 0, target.system.defense?.volonte?.total ?? 0));
-
-    await say(actor, item.name, [`${a.total} / ${d.total} (${esc(target.name)})`, t(a.total >= d.total ? 'Annule' : 'NonAnnule')], [a, d]);
-  },
+  nulificar:async (actor, item) => (await import("./effects-extra.mjs")).nullify(actor, item),
   ilusao:async (actor, item) => {
     const list = targets();
 
@@ -213,7 +200,7 @@ const ACTIONS = {
   invocar:(actor, item) => summon(actor, item, false),
   comunicacao:info('PorteeInfo'),
   imortalidade:async (actor, item) => say(actor, item.name, [t('Retour', {rank:Math.max(0, 19-rankOf(item))})]),
-  moverObjeto:info('MoverInfo'),
+  moverObjeto:async (actor, item) => (await import("./effects-extra.mjs")).moveObject(actor, item),
   alongamento:info('AlongamentoInfo'),
 };
 

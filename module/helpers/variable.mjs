@@ -138,6 +138,7 @@ function render(parent) {
     <button type="button" data-action="menu" data-parent="${parent.id}">${t('AjouterMenu')}</button>
     <button type="button" data-action="temp" data-parent="${parent.id}">${t('Monter')}</button>
     <button type="button" data-action="off" data-parent="${parent.id}">${t('Eteindre')}</button>
+    ${['imitar', 'metamorfo'].includes(parent.getFlag(SCOPE, 'preset')) ? `<button type="button" data-action="copy" data-parent="${parent.id}">${game.i18n.localize('MM3.APRIMORADO.Copiar')}</button>` : ''}
   </fieldset>`;
 }
 
@@ -163,6 +164,10 @@ export function openVariable(actor) {
 
         if(data.action === 'activate') await activateConfig(parent, data.config);
         else if(data.action === 'off') await turnOff(parent);
+        else if(data.action === 'copy') {
+          await (await import("./effects-extra.mjs")).copyForm(actor, parent);
+          openVariable(actor);
+        }
         else createPower(parent, data.action === 'menu' ? name : '', data.action === 'temp');
       });
     },

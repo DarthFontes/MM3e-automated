@@ -7,6 +7,7 @@ import { has, aim } from "./advantages.mjs";
 import { grabBonus } from "./powers.mjs";
 import { penalty, proneMod } from "./conditions.mjs";
 import { setUp, offerChoke, smash } from "./talents-combat.mjs";
+import { hasImmunity } from "./sante.mjs";
 
 const CLOSE = {type:'combatcontact'};
 import { heal, rollHealing, healOptions } from "./sante.mjs";
@@ -89,6 +90,11 @@ export async function removeFrom(target, statuses) {
 
 export async function opposed(actor, target, id, mod=0) {
   const manoeuvre = OPPOSED[id];
+  // Imunidade a perícias de interação
+  if(['duperie', 'intimidation'].includes(manoeuvre.skill) && hasImmunity(target, 'interacao')) {
+    return say(actor, t(id), [`${target.name} : ${game.i18n.localize('MM3.IMUNIDADE.interacao')}`]);
+  }
+
   // Intrépide : insensible à la peur
   if(manoeuvre.skill === 'intimidation' && has(target, 'destemido')) {
     return say(actor, t(id), [`${target.name} : ${game.i18n.localize('MM3.VANTAGE.destemido.Nom')}`]);

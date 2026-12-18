@@ -58,15 +58,34 @@
     </label>
 {{/if}}
 {{#if item.immunite}}
+    {{#each item.immunite.list}}
     <label class="presetBonus">
-        <span>{{localize 'MM3.SANTE.Immunite'}}</span>
-        <select class="immunite" data-key="type">
-            {{selectOptions item.immunite.types selected=item.immunite.type blank=(localize 'MM3.Choisir')}}
+        <span>{{localize label}} ({{cost}}){{#if descripteur}} — {{descripteur}}{{/if}}</span>
+        <a class="immRemove" data-index="{{index}}"><i class="fas fa-trash"></i></a>
+    </label>
+    {{/each}}
+    <label class="presetBonus">
+        <span>{{localize 'MM3.SANTE.Immunite'}} ({{item.immunite.total}})</span>
+        <select class="immType">
+            {{selectOptions item.immunite.options blank=(localize 'MM3.Choisir')}}
         </select>
     </label>
     <label class="presetBonus">
         <span>{{localize 'MM3.SANTE.Descripteur'}}</span>
-        <input type="text" class="immunite" data-key="descripteur" value="{{item.immunite.descripteur}}" />
+        <input type="text" class="immDesc" />
+        <a class="immAdd"><i class="fas fa-plus"></i></a>
+    </label>
+{{/if}}
+{{#if item.absorcao}}
+    <label class="presetBonus">
+        <span>{{localize 'MM3.APRIMORADO.Caracteristica'}}</span>
+        <select class="absorve" data-key="trait">
+            {{selectOptions item.absorcao.traits selected=item.absorcao.trait blank=(localize 'MM3.Choisir')}}
+        </select>
+    </label>
+    <label class="presetBonus">
+        <span>{{localize 'MM3.SANTE.Descripteur'}}</span>
+        <input type="text" class="absorve" data-key="descripteur" value="{{item.absorcao.descripteur}}" />
     </label>
 {{/if}}
 {{#if item.sentidos}}

@@ -275,15 +275,38 @@ export const needsTime = actor => !!(actor.getFlag(SCOPE, 'affaibli') ?? []).len
 
 /* ---------- Immunité ---------- */
 
-const IMMUNITES = ['critiques', 'vigueur', 'volonte', 'robustesse', 'descripteurDegats', 'descripteurTout'];
+// Exemplos do Livro Básico: custo em graduações e o que o sistema confere (null fica com a mesa)
+export const IMUNIDADES = {
+  envelhecimento:[1, null], doenca:[1, null], veneno:[1, null], frioAmbiente:[1, null], calorAmbiente:[1, null], pressao:[1, null],
+  radiacaoAmbiente:[1, null], vacuo:[1, null], sufocamentoUm:[1, null], inanicao:[1, null], sono:[1, null], descritorRaro:[1, 'descripteurTout'],
+  criticos:[2, 'critiques'], sufocamento:[2, null], descritorIncomum:[2, 'descripteurTout'],
+  alteracao:[5, null], aflicaoSensorial:[5, null], emocao:[5, null], armadilha:[5, null], fadiga:[5, null], interacao:[5, null], danoDescritor:[5, 'descripteurDegats'],
+  descritorComum:[10, 'descripteurTout'], suporteVital:[10, null], descritorAmplo:[20, 'descripteurTout'],
+  fortitude:[30, 'vigueur'], vontade:[30, 'volonte'], resistencia:[80, 'robustesse'],
+};
 
-export const listImmunites = () => Object.fromEntries(IMMUNITES.map(id => [id, t(`IMMUNITE.${id}`)]));
+// Escolha única de versões anteriores
+const OLD = {critiques:'criticos', vigueur:'fortitude', volonte:'vontade', robustesse:'resistencia', descripteurDegats:'danoDescritor', descripteurTout:'descritorComum'};
 
-export const getImmunite = item => foundry.utils.mergeObject({type:'', descripteur:''}, item.getFlag(SCOPE, 'immunite') ?? {}, {inplace:false});
+export function imunidadesOf(item) {
+  const list = item.getFlag(SCOPE, 'imunidades');
+
+  if(list) return Object.values(list).filter(e => IMUNIDADES[e.id]);
+
+  const old = item.getFlag(SCOPE, 'immunite');
+
+  return OLD[old?.type] ? [{id:OLD[old.type], descripteur:old.descripteur ?? ''}] : [];
+}
+
+export const imunidadeCost = list => list.reduce((acc, e) => acc+IMUNIDADES[e.id][0], 0);
+
+export const hasImmunity = (actor, ...ids) => immunities(actor).some(i => ids.includes(i.id) && !i.half);
 
 const normalise = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
-const immunities = actor => actor?.items ? powersWith(actor, 'immunite').filter(isOn).map(i => ({...getImmunite(i), half:modValue(i, 'metadeEfeito') !== null})) : [];
+const immunities = actor => actor?.items ? powersWith(actor, 'immunite').filter(isOn).flatMap(item => imunidadesOf(item).map(e => ({
+  id:e.id, type:IMUNIDADES[e.id][1], descripteur:e.descripteur, half:modValue(item, 'metadeEfeito') !== null,
+}))) : [];
 
 export const immuneCritical = actor => immunities(actor).some(i => i.type === 'critiques');
 

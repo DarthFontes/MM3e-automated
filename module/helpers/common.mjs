@@ -9,7 +9,8 @@ import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
-import { applyWeaken, listTraits, listImmunites, getImmunite, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf } from "./sante.mjs";
+import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost } from "./sante.mjs";
+import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
@@ -2177,6 +2178,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   // Imunidade Limitada à Metade: a CD é calculada com metade da graduação
   const kind = data?.typeAtk;
 
+  // Absorção de Energia: reage ao ser alvo, mesmo que o efeito não passe
+  if(kind === 'dmg' || kind === 'affliction') await absorb(actor, data.atk, kind, vs);
+
   if((kind === 'dmg' || kind === 'affliction') && isHalfImmune(actor, kind, data.atk.save[kind].type, data.atk.descripteur)) {
     const base = Number(data.atk.save[kind].defense) || 0;
 
@@ -3927,7 +3931,14 @@ export function loadEffectsContext(context) {
     traits:listTraits(),
     saves:{vigueur:game.i18n.localize('MM3.DEFENSE.Vigueur'), volonte:game.i18n.localize('MM3.DEFENSE.Volonte')},
   } : null;
-  context.item.immunite = context.item.getFlag('mm3e-automated', 'preset') === 'immunite' ? {...getImmunite(context.item), types:listImmunites()} : null;
+  context.item.immunite = context.item.getFlag('mm3e-automated', 'preset') === 'immunite' ? {
+    list:imunidadesOf(context.item).map((e, i) => ({...e, index:i, cost:IMUNIDADES[e.id][0], label:`MM3.IMUNIDADE.${e.id}`})),
+    options:Object.fromEntries(Object.entries(IMUNIDADES).map(([id, [cost]]) => [id, `${game.i18n.localize(`MM3.IMUNIDADE.${id}`)} (${cost})`])),
+    total:imunidadeCost(imunidadesOf(context.item)),
+  } : null;
+  context.item.absorcao = context.item.getFlag('mm3e-automated', 'preset') === 'absorcao'
+    ? {...context.item.getFlag('mm3e-automated', 'absorve'), traits:listTraits()}
+    : null;
   context.item.sentidos = context.item.getFlag('mm3e-automated', 'preset') === 'sentidos'
     ? Object.entries(SENSES).map(([id, cost]) => ({id:id, cost:cost, label:`MM3.SENTIDOS.${id}`, checked:!!context.item.getFlag('mm3e-automated', 'sentidos')?.[id]}))
     : null;
@@ -4007,12 +4018,39 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
     await item.setFlag('mm3e-automated', `sentidos.${target.data('key')}`, target.prop('checked'));
   });
 
-  html.find('.immunite').change(async ev => {
+  // A graduação do poder é a soma dos custos escolhidos
+  const setImmunities = async list => {
+    await item.setFlag('mm3e-automated', 'imunidades', list);
+    if(list.length) await item.update({'system.cout.rang':imunidadeCost(list)});
+  };
+
+  html.find('.immAdd').click(async ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const id = html.find('select.immType').val();
+
+    if(!IMUNIDADES[id]) return;
+
+    await setImmunities([...imunidadesOf(item), {id:id, descripteur:String(html.find('input.immDesc').val() ?? '').trim()}]);
+  });
+
+  html.find('.immRemove').click(async ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const index = Number($(ev.currentTarget).data('index'));
+
+    await setImmunities(imunidadesOf(item).filter((e, i) => i !== index));
+  });
+
+  // Estes dois só servem ao botão de adicionar
+  html.find('.immType, .immDesc').change(ev => ev.stopPropagation());
+
+  html.find('.absorve').change(async ev => {
     ev.preventDefault();
     ev.stopPropagation();
     const target = $(ev.currentTarget);
 
-    await item.setFlag('mm3e-automated', `immunite.${target.data('key')}`, target.val());
+    await item.setFlag('mm3e-automated', `absorve.${target.data('key')}`, target.val());
   });
 
   html.find('select.deplacement').change(async ev => {

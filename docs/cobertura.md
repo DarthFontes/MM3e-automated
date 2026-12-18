@@ -9,14 +9,14 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
-| Efeitos de poder | 43 | 14 | 4 | 61 |
+| Efeitos de poder | 50 | 7 | 4 | 61 |
 | Vantagens | 58 | 13 | 3 | 74 |
 
 ## Efeitos de poder
 
 | Nome | Situação | Observação |
 |---|---|---|
-| Absorção de Energia | 🟡 Parcial | Ao ser atingido, ganhe temporariamente uma característica (Usar). Perde 1 por turno. |
+| Absorção de Energia | ✅ Automático | Escolha a característica no poder: ela sobe sozinha quando você é alvo e cai 1 por turno. |
 | Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
 | Alongamento | 🟡 Parcial | Estica o corpo; +1 por graduação para agarrar (somado em Agarrar). |
 | Ambiente | ✅ Automático | Impedir movimento, visibilidade e luz aplicados na área, que segue o token. Calor e frio são lembrete. |
@@ -41,24 +41,24 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Encolhimento | ✅ Automático | Sem velocidade e tamanho |
 | Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não |
 | Escavação | ✅ Automático | Linha de deslocamento |
-| Forma Alternativa | 🟡 Parcial | Use o botão Variável para montar os efeitos da forma e trocá-la. |
+| Forma Alternativa | ✅ Automático | Formas salvas no botão Variável, trocadas com Ativar. |
 | Golpe | ✅ Automático | Dano corpo-a-corpo somado à Força. |
 | Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
-| Imitar | 🟡 Parcial | Reserva de graduação x 5 pelo botão Variável para copiar o alvo. |
+| Imitar | ✅ Automático | Copiar do alvo: características, perícias e poderes viram uma forma. Vantagens são manuais. |
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
-| Imunidade | 🟡 Parcial | Críticos, resistências e Dano ou efeitos de um descritor; sem custo por tipo |
+| Imunidade | ✅ Automático | Escolhas do livro no poder, com o custo somado. Críticos, resistências, descritores, interação e sufocamento são conferidos; os demais são lembrete. |
 | Intangibilidade | ✅ Automático | Ligar e desligar a forma; dano físico não atinge (pergunta se é energia nas formas 2 e 3). Falta de Força fica com a mesa. |
 | Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
 | Leitura Mental | ✅ Automático | Teste oposto por Vontade contra o alvo marcado. |
 | Magia | ✅ Automático | Rajada mágica à distância. |
 | Membros Extras | 🟡 Parcial | Membros adicionais; até +5 para agarrar (somado em Agarrar). |
-| Metamorfo | 🟡 Parcial | Assume formas com características: use o botão Variável. |
+| Metamorfo | ✅ Automático | Formas salvas e cópia das características físicas do alvo. Vantagens são manuais. |
 | Morfar | 🟡 Parcial | +20 para se disfarçar (aparece em Enganação). |
-| Mover Objeto | 🟡 Parcial | Move objetos com Força igual à graduação. |
+| Mover Objeto | ✅ Automático | Erguer, arremessar, agarrar, derrubar e desarmar à distância. |
 | Movimento | 🟡 Parcial | Queda Segura e Deslizar aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
 | Natação | ✅ Automático | Linha de deslocamento |
-| Nulificar | 🟡 Parcial | Teste oposto para desligar um efeito do alvo. |
+| Nulificar | ✅ Automático | Ataque à distância, teste oposto e o efeito escolhido é desligado. |
 | Pasmar | ✅ Automático | Sobrecarrega um sentido do alvo. |
 | Poder de Carga | ✅ Automático | Mostra a carga máxima com o bônus. |
 | Proteção | ✅ Automático | Bônus em Resistência |
