@@ -197,6 +197,7 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 | Efeito Secundário | ✅ Automático | Em combate, os botões de resistência voltam no fim do turno do atacante na rodada seguinte. Não acumula. |
 | Contagioso | ✅ Automático | Botão no chat: marque quem tocou o alvo e clique. A lista de contagiados fica na mensagem e ninguém é contagiado duas vezes. A duração fica com a mesa. |
 | Indireto | ✅ Automático | Ignora a cobertura do alvo e avisa no ataque; o ponto de origem e a surpresa ficam com a mesa. |
+| Ligado | ✅ Automático | Na ficha do poder com Ligado, marque os poderes ligados. Quando o ataque acerta (um único teste), os ataques dos demais poderes chegam ao mesmo alvo, cada um com os botões do seu salvamento; poderes sem ataque aparecem numa nota para usar pelo botão Poderes. A ação mais longa, o alcance comum e juntar salvamentos do mesmo tipo ficam com a mesa. |
 | Seletivo | ✅ Automático | Em efeitos de área, escolhe quem é afetado. |
 | Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. |
 

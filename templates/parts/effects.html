@@ -88,6 +88,15 @@
         <input type="text" class="absorve" data-key="descripteur" value="{{item.absorcao.descripteur}}" />
     </label>
 {{/if}}
+{{#if item.ligados}}
+    <div class="presetBonus" title="{{localize 'MM3.LIGADO.Dica'}}"><b>{{localize 'MM3.LIGADO.Titulo'}}</b></div>
+    {{#each item.ligados}}
+    <label class="presetBonus">
+        <span>{{name}}</span>
+        <input type="checkbox" class="ligado-pwr" data-id="{{id}}" {{#if checked}}checked{{/if}} />
+    </label>
+    {{/each}}
+{{/if}}
 {{#if item.sentidos}}
     {{#each item.sentidos}}
     <label class="presetBonus">

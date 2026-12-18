@@ -449,7 +449,7 @@
       "Config":"Tema escuro nas fichas",
       "ConfigAjuda":"Fichas, janelas e diálogos do sistema com fundo escuro. Vale só para você, neste navegador."
     },
-    "CAPANGA":{"Label":"Capanga","Dica":"Regras de capanga: sem críticos contra quem não é capanga, é atacado com teste de rotina e sofre o pior grau ao falhar num salvamento.","Rotina":"Alvo capanga: teste de rotina (10).","PiorGrau":"Capanga: sofre o pior grau do efeito."},"TOKENS":{
+    "LIGADO":{"Ligado":"Ligado","Outros":"Efeitos ligados que entram juntos, pelo botão Poderes: {list}.","Titulo":"Efeitos ligados","Dica":"Os efeitos marcados funcionam juntos com este: um único teste de ataque e um salvamento para cada um."},"CAPANGA":{"Label":"Capanga","Dica":"Regras de capanga: sem críticos contra quem não é capanga, é atacado com teste de rotina e sofre o pior grau ao falhar num salvamento.","Rotina":"Alvo capanga: teste de rotina (10).","PiorGrau":"Capanga: sofre o pior grau do efeito."},"TOKENS":{
       "Config":"Vincular tokens aos personagens",
       "ConfigAjuda":"Atores novos já nascem com o token vinculado: a ficha aberta pelo token é a mesma da aba Atores. Desligue para criar tokens soltos (capangas).",
       "Vinculados":"Tokens vinculados aos personagens: {actors} atores e {tokens} tokens no mapa. {skipped} atores que aparecem repetidos numa cena (capangas) ficaram como estavam."

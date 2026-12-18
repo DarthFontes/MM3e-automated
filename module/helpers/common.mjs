@@ -9,6 +9,7 @@ import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
+import { ligadoContext, setLinked, postLinked } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
 import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
@@ -2703,6 +2704,9 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     rollMode:rMode
   });
 
+  // Ligado: os demais efeitos chegam juntos, sem novo teste de ataque
+  if(attackData.hit) await postLinked(actor, {atk:dataCbt, str:dataStr, target:tgt, objet:objet});
+
   return result;
 }
 
@@ -2794,6 +2798,8 @@ export async function rollTgt(actor, name, data, tgt) {
   await ChatMessage.create(msgData, {
     rollMode:rMode
   });
+
+  await postLinked(actor, {atk:dataCbt, str:dataStr, target:tgt, objet:isObject(actTgt?.actor)});
 }
 
 //ROLL SANS JET D'ATTAQUE
@@ -3950,6 +3956,7 @@ export function loadEffectsContext(context) {
   context.item.sentidos = context.item.getFlag('mm3e-automated', 'preset') === 'sentidos'
     ? Object.entries(SENSES).map(([id, cost]) => ({id:id, cost:cost, label:`MM3.SENTIDOS.${id}`, checked:!!context.item.getFlag('mm3e-automated', 'sentidos')?.[id]}))
     : null;
+  context.item.ligados = ligadoContext(context.item);
   context.item.movimentos = context.item.getFlag('mm3e-automated', 'preset') === 'movimento'
     ? MOVES.map(id => ({id:id, label:`MM3.EFEITOS.Mov_${id}`, value:Number(context.item.getFlag('mm3e-automated', 'movimentos')?.[id]) || 0}))
     : null;
@@ -4016,6 +4023,14 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
     const target = $(ev.currentTarget);
 
     await item.setFlag('mm3e-automated', `movimentos.${target.data('key')}`, Math.max(0, Number(target.val()) || 0));
+  });
+
+  html.find('.ligado-pwr').change(async ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const target = $(ev.currentTarget);
+
+    await setLinked(item, target.data('id'), target.prop('checked'));
   });
 
   html.find('.sentido').change(async ev => {

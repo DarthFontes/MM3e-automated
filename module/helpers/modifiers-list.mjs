@@ -38,7 +38,7 @@ export const MODIFIERS = [
   ['inato', 'extra', true, 1],
   ['incuravel', 'extra', true, 1],
   ['indireto', 'extra', true, 1, true],
-  ['ligado', 'extra', true, 0],
+  ['ligado', 'extra', true, 0, true],
   ['multiataque', 'extra', false, 1, true],
   ['penetrante', 'extra', true, 1, true],
   ['preciso', 'extra', true, 1],
