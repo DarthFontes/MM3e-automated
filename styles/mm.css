@@ -10839,3 +10839,132 @@ section#compendium > header:first-of-type:before {
 .mm3-limites p.notes {
   margin-top: 10px;
 }
+
+/* Editor de ataque: leitura mais clara */
+div.dialog-edit section.window-content section.header {
+  border: 0;
+  border-bottom: 3px solid #DA3A2F;
+  border-radius: 12px 12px 0 0;
+  background-color: #274064;
+  background-image: url("../assets/fundo-pontos.svg"), linear-gradient(135deg, #274064, #4E7FC8);
+  background-size: 24px, auto;
+}
+div.dialog-edit section.window-content section.header input,
+div.dialog-edit section.window-content section.header span {
+  height: 2.6rem;
+  line-height: 2.6rem;
+  font-family: "Sriracha";
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: #fefefe;
+  background: transparent;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+div.dialog-edit section.window-content section.header input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+div.dialog-edit section.window-content section.body {
+  grid-gap: 8px;
+  padding: 10px;
+  margin-top: 0;
+  border: 0;
+}
+div.dialog-edit section.window-content section.body label {
+  grid-template-columns: 1fr 52px;
+  grid-gap: 6px;
+  align-items: center;
+}
+div.dialog-edit section.window-content section.body label span {
+  font-family: "Sriracha";
+  font-size: 13px;
+  font-weight: normal;
+  color: #363B44;
+}
+div.dialog-edit section.window-content section.body input[type=number],
+div.dialog-edit section.window-content section.body select {
+  height: 30px;
+  border: 1px solid #8a919c;
+  border-radius: 6px;
+  background: #fefefe;
+  color: #1e2128;
+  font-family: "Sriracha";
+  font-size: 14px;
+  opacity: 1;
+}
+div.dialog-edit section.window-content section.body input:disabled,
+div.dialog-edit section.window-content section.body select:disabled {
+  background: #d9dce1;
+  color: #363B44;
+  opacity: 1;
+}
+div.dialog-edit section.window-content section.body select {
+  text-transform: none;
+  font-weight: normal;
+  padding: 0 8px;
+}
+div.dialog-edit section.window-content section.body a.btn {
+  height: 30px;
+  line-height: 28px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+div.dialog-edit section.window-content section.body div.repeat {
+  border: 1px solid rgba(54, 59, 68, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+div.dialog-edit section.window-content section.body div.repeat header {
+  padding: 4px 0;
+  font-family: "Sriracha";
+  font-size: 15px;
+  font-variant: normal;
+  background: #274064;
+  color: #fefefe;
+}
+div.dialog-edit section.window-content section.body div.repeat header i::before {
+  border-color: #fefefe;
+  color: #fefefe;
+}
+div.dialog-edit section.window-content section.body div.repeat div.innerData {
+  grid-gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid rgba(54, 59, 68, 0.25);
+}
+div.dialog-edit section.window-content section.body div.repeat div.data {
+  grid-gap: 0;
+}
+div.dialog-edit section.window-content section.body div.repeat div.data div.line {
+  grid-gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid rgba(54, 59, 68, 0.2);
+}
+div.dialog-edit section.window-content section.body div.repeat div.data div.line:nth-child(even) {
+  background: rgba(39, 64, 100, 0.06);
+}
+div.dialog-edit section.window-content section.body div.repeat div.data span.header {
+  justify-content: flex-start;
+  font-family: "Sriracha";
+  font-size: 14px;
+  font-variant: normal;
+  color: #274064;
+}
+div.dialog-edit section.window-content section.body div.repeat div.data div.value span {
+  font-family: "Sriracha";
+  font-size: 13px;
+  font-variant: normal;
+}
+div.dialog-edit section.window-content section.body div.repeat div.data div.status span {
+  margin: 0 4px 6px 0;
+  padding: 2px 8px 2px 10px;
+  border-color: #DA3A2F;
+  background: #fefefe;
+  color: #363B44;
+  font-size: 12px;
+}
+div.dialog-edit section.window-content div.dialog-buttons button {
+  font-family: "Sriracha";
+  text-transform: none;
+  font-size: 14px;
+  border-radius: 999px;
+}

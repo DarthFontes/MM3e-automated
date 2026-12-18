@@ -360,7 +360,7 @@
       "ReplierTout":"Show All",
       "CompLie":"Linked to a skill",
       "PwrLie":"Linked to a power",
-      "AbyLie":"Tied to an ability"
+      "AbyLie":"Use an ability"
     },
     "ASTUCE":{
       "Shift":"Hold Shift while clicking abilities, skills or defenses to set a DC for the roll.",

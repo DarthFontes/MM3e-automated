@@ -358,9 +358,9 @@
     "SPECIAL":{
       "DeplierTout":"Abrir todos",
       "ReplierTout":"Fechar todos",
-      "CompLie":"Ligado a uma habilidade",
+      "CompLie":"Ligado a uma perícia",
       "PwrLie":"Ligado a um poder",
-      "AbyLie":"Associado a uma habilidade"
+      "AbyLie":"Usar uma habilidade"
     },
     "ASTUCE":{
       "Shift":"Segure Shift ao clicar em habilidades, perícias ou defesas para informar uma CD na rolagem.",

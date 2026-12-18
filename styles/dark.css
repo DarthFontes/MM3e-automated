@@ -1782,6 +1782,16 @@ body.mm3-dark .mm3-janela textarea {
   background: #2b2f36;
   color: #d6dae1;
 }
+body.mm3-dark div.dialog-edit section.window-content section.body label span {
+  color: #d6dae1;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body input:disabled,
+body.mm3-dark div.dialog-edit section.window-content section.body select:disabled {
+  color: #d6dae1;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.status span {
+  color: #d6dae1;
+}
 
 /* Campos das fichas e janelas do sistema */
 body.mm3-dark .mm3.sheet .window-content,
@@ -1951,6 +1961,52 @@ body.mm3-dark .mm3-cond-remove {
 body.mm3-dark .mm3-janela a[data-action],
 body.mm3-dark .mm3-janela a.chooseFeatures {
   color: #8db4ee;
+}
+
+/* Editor de ataque: campos e rótulos legíveis */
+body.mm3-dark div.dialog-edit section.window-content section.body label span,
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.value span {
+  color: #d6dae1;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body input[type=number],
+body.mm3-dark div.dialog-edit section.window-content section.body select {
+  background: #2a2e35;
+  color: #f1f3f6;
+  border-color: #6b7380;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body input:disabled,
+body.mm3-dark div.dialog-edit section.window-content section.body select:disabled {
+  background: #343942;
+  color: #c3c8d0;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat {
+  background: #262a31;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat header {
+  background: #274064;
+  color: #fefefe;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat header i::before {
+  border-color: #fefefe;
+  color: #fefefe;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.line {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.line:nth-child(even) {
+  background: rgba(255, 255, 255, 0.05);
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data span.header {
+  color: #8db4ee;
+}
+body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.status span {
+  background: #343942;
+  color: #f1f3f6;
+  border-color: #ff8a80;
+}
+body.mm3-dark div.dialog-edit section.window-content section.header input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Aba ativa um pouco mais clara */
