@@ -93,7 +93,10 @@ async function summon(actor, item, duplicate) {
 
     // La copie n'a pas le pouvoir de duplication.
     if(duplicate) data.items = data.items.filter(i => i._id !== item.id);
-    else data.system = {pp:{base:rank*15}};
+    else {
+      data.system = {pp:{base:rank*15}};
+      data.flags = {[SCOPE]:{capanga:true}};
+    }
 
     const created = await Actor.create(data);
 

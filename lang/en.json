@@ -449,7 +449,7 @@
       "Config":"Dark theme for sheets",
       "ConfigAjuda":"System sheets, windows and dialogs with a dark background. Applies only to you, in this browser."
     },
-    "TOKENS":{
+    "CAPANGA":{"Label":"Minion","Dica":"Minion rules: no critical hits against non-minions, attacked with routine checks, and suffers the worst degree when failing a resistance check.","Rotina":"Minion target: routine check (10).","PiorGrau":"Minion: suffers the worst degree of the effect."},"TOKENS":{
       "Config":"Link tokens to characters",
       "ConfigAjuda":"New actors get a linked token: the sheet opened from the token is the same as in the Actors tab. Turn off to create unlinked tokens (minions).",
       "Vinculados":"Tokens linked to characters: {actors} actors and {tokens} tokens on the map. {skipped} actors repeated in a scene (minions) were left as they were."

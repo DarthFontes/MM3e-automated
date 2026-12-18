@@ -10968,3 +10968,19 @@ div.dialog-edit section.window-content div.dialog-buttons button {
   font-size: 14px;
   border-radius: 999px;
 }
+.mm3-minion-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #274064;
+  color: #fefefe;
+  font-family: "Sriracha";
+  font-size: 13px;
+  cursor: pointer;
+}
+.mm3-minion-row input {
+  margin: 0;
+}

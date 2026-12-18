@@ -9,6 +9,7 @@ import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
+import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
 import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
@@ -2226,7 +2227,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   const isCritique = saveDices === optDices.critique ? true : false;
   const margeBrut = vs-saveTotal;
   const hasMarge = margeBrut > 0 && !isCritique ? true : false;
-  const marge = margeBrut > 0 && !isCritique ? Math.ceil(margeBrut / 5) : false;
+  const margeReal = margeBrut > 0 && !isCritique ? Math.ceil(margeBrut / 5) : false;
+  // Capanga que falha sofre o pior grau do efeito
+  const marge = minionDegree(actor, margeReal);
   const dataAtk = data.atk;
   const dataStr = data.str;
   const token = data.tkn;
@@ -2245,9 +2248,11 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     vs:vs,
     isSuccess:isSuccess,
     hasMarge:hasMarge,
-    resultMarge:marge,
+    resultMarge:margeReal,
     successOrFail:'fail',
   };
+
+  if(marge && marge !== margeReal) pRollSave.text = minionNotes.worst();
 
   // Immunité : le test de résistance est réussi d'office
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
@@ -2465,9 +2470,11 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   if(tgt === undefined) return;
   const optDices = getDices();
-  const dicesBase = optDices.dices;
-  const dicesFormula = optDices.formula;
   const token = canvas.scene.tokens.find(token => token.id === tgt);
+  // Capangas são atacados com teste de rotina: 10 no lugar do d20
+  const routine = routineAttack(actor, token?.actor);
+  const dicesBase = routine ? '10' : optDices.dices;
+  const dicesFormula = routine ? '10' : optDices.formula;
   const alt = dataKey?.alt ?? false;
 
   let ask = false;
@@ -2484,6 +2491,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod-spread;
 
   if(spread) hidden.note += ` (${game.i18n.localize('MM3.EXTRAS.Multiataque')} -${spread})`;
+  if(routine) hidden.note += ` (${minionNotes.routine()})`;
 
   if(alt) {
     ask = await dialogAsk({mod:alt});
@@ -2507,7 +2515,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   const vigueur = objet ? objectDefense(tokenActor) : Number(tokenData.defense.vigueur.total)+10;
   const volonte = objet ? objectDefense(tokenActor) : Number(tokenData.defense.volonte.total)+10;
   const sCritique = critThreshold(actor, dataCbt);
-  const noCrit = dataCbt.settings.nocrit || immuneCritical(tokenActor);
+  const noCrit = dataCbt.settings.nocrit || immuneCritical(tokenActor) || minionNoCrit(actor, tokenActor) || routine;
   const isArea = dataCbt?.area?.has ?? false;
   const defpassive = dataCbt?.save.passive?.type ?? 'parade';
   const isDmg = dataCbt.isDmg;

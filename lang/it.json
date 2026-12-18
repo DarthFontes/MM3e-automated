@@ -450,7 +450,7 @@
       "Config":"Dark theme for sheets",
       "ConfigAjuda":"System sheets, windows and dialogs with a dark background. Applies only to you, in this browser."
     },
-    "TOKENS":{
+    "CAPANGA":{"Label":"Tirapiedi","Dica":"Regole dei tirapiedi: nessun critico contro chi non è tirapiedi, è attaccato con prove di routine e subisce il grado peggiore se fallisce un tiro salvezza.","Rotina":"Bersaglio tirapiedi: prova di routine (10).","PiorGrau":"Tirapiedi: subisce il grado peggiore dell’effetto."},"TOKENS":{
       "Config":"Link tokens to characters",
       "ConfigAjuda":"New actors get a linked token: the sheet opened from the token is the same as in the Actors tab. Turn off to create unlinked tokens (minions).",
       "Vinculados":"Tokens linked to characters: {actors} actors and {tokens} tokens on the map. {skipped} actors repeated in a scene (minions) were left as they were."

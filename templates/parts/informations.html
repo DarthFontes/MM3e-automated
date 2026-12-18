@@ -2,6 +2,11 @@
     <div class="inner">
         <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
 
+        <label class="mm3-minion-row" title="{{localize 'MM3.CAPANGA.Dica'}}">
+            <input type="checkbox" class="mm3-minion" {{#if isMinion}}checked{{/if}} {{#unless owner}}disabled{{/unless}} />
+            <span>{{localize "MM3.CAPANGA.Label"}}</span>
+        </label>
+
         <div class="block">
             <span>{{localize "MM3.Description"}}</span>
             {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}

@@ -237,6 +237,7 @@ Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os constr
 | Moribundo | ✅ Automático | Fortitude CD 15 ao ganhar a condição e a cada rodada no turno dele; estabiliza com 2 graus, morre com 3 graus de falha somados. |
 | Impedido, Imóvel, Cego, Desatento | ✅ Automático | Impedido e Imóvel limitam o movimento; Cego e Desatento dão -5 nos ataques. Surdo é só lembrete |
 | Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
+| Capangas | ✅ Automático | Marque Capanga na aba Informações da ficha (Capanga e Invocar já criam a ficha marcada). Capanga não rola crítico contra quem não é capanga, é atacado com teste de rotina (10) e sofre o pior grau ao falhar num salvamento. Iniciativa em grupo e Intimidar o grupo ficam com a mesa. |
 
 A aba **Condições** da ficha mostra as condições ativas com ícone e regra, um resumo do que vale agora e permite aplicar ou retirar condições.
 

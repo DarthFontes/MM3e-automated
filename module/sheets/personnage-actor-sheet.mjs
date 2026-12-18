@@ -5,6 +5,7 @@ import { openConstrutor, openVantagem } from '../helpers/construtor.mjs';
 import { conditionsContext } from '../helpers/conditions.mjs';
 import { movementText } from '../helpers/movimento.mjs';
 import { npContext } from '../helpers/np.mjs';
+import { isMinion, bindMinion } from '../helpers/capangas.mjs';
 import { setStatus as applyStatus, deleteStatus as removeStatus } from '../helpers/common.mjs';
 import {
   xml2json,
@@ -49,6 +50,7 @@ export class PersonnageActorSheet extends ActorSheet {
 
     context.condicoes = conditionsContext(this.actor);
     context.limitesNP = npContext(this.actor);
+    context.isMinion = isMinion(this.actor);
 
     // Em combate: quanto o personagem já andou no turno
     const combat = game.combat;
@@ -82,6 +84,7 @@ export class PersonnageActorSheet extends ActorSheet {
 
     toggler.init(this.id, html);
     accessibility(this.actor, html);
+    bindMinion(html, this.actor);
 
     // Aba Condições: aplicar e retirar
     html.find('.mm3-cond-remove').click(ev => removeStatus(this.actor, ev.currentTarget.dataset.id));

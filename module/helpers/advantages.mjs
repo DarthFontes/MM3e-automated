@@ -129,7 +129,7 @@ async function companion(actor, preset, multiplier) {
 
   if(!game.user.can('ACTOR_CREATE')) return ui.notifications.warn(t('SeguidorSem'));
 
-  const created = await Actor.create({name:`${actor.name} (${t(`${preset}.Nom`)})`, type:'personnage', ownership:actor.ownership, system:{pp:{base:points}}});
+  const created = await Actor.create({name:`${actor.name} (${t(`${preset}.Nom`)})`, type:'personnage', ownership:actor.ownership, system:{pp:{base:points}}, flags:{[SCOPE]:{capanga:preset === 'capanga'}}});
 
   await actor.setFlag(SCOPE, 'seguidores', {...(actor.getFlag(SCOPE, 'seguidores') ?? {}), [preset]:created.id});
   await say(actor, t(`${preset}.Nom`), [t('SeguidorCriado', {...data, name:esc(created.name)}), rule]);
