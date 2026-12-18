@@ -122,8 +122,8 @@
     },
     "PP":{
       "Total":"Power Point Totals",
-      "Depart":"Starting Power Points",
-      "Gagner":"Earned Power Points"
+      "Depart":"Power Points at the start",
+      "Gagner":"Power Points gained in play"
     },
     "DEFENSE":{
       "Label":"Defense",
@@ -149,9 +149,9 @@
       "Attaquedefensive":"Defensive Attack",
       "Attaquepuissance":"Power Attack",
       "Etats":"Conditions",
-      "Changement":"Changing maneuver limits",
+      "Changement":"Adjusting maneuver limits",
       "Limite":"Maneuver limits",
-      "Save":"Save maneuver limits",
+      "Save":"Store maneuver limits",
       "Reset":"Reset maneuvers"
     },
     "BONUS":{
@@ -226,7 +226,7 @@
       "Equipements":"Equipment"
     },
     "TALENT":{
-      "Equipement":"Gives equipment points"
+      "Equipement":"Grants equipment points"
     },
     "TAILLE":{
       "Descomunal":"Gargantuan",
@@ -248,35 +248,35 @@
       "Standard1d20":"Standard 1D20",
       "Guide3d20":"3D20 GM Guide",
       "3d6":"Sum 3D6",
-      "DCRoll":"Shortcut for DC request",
-      "DCRollHint":"Sets the shortcut to open the DC request window in a roll, the other option will allow a roll to be made without this window appearing.",
+      "DCRoll":"Shortcut to ask for a DC",
+      "DCRollHint":"Chooses the shortcut that opens the window asking for the DC when rolling; the other option rolls straight away without showing the window.",
       "Clicgauche":"Left Click",
       "ShiftClicgauche":"Shift + Left Click",
-      "SpeedAutocalc":"Automatic calculation of speed in rounds and km/h or mph",
-      "SpeedAutocalcHint":"It can be disabled to allow custom values to be entered.",
+      "SpeedAutocalc":"Calculate speed automatically in rounds and km/h or mph",
+      "SpeedAutocalcHint":"Turn it off to type your own values.",
       "CaractéristiquesAbsentes":"Absent Abilities",
-      "ForceFont":"Force fonts throughout the system",
-      "Pause": "Change the pause icon",
-      "PauseHint": "Pause icons are sorted from most animated to least animated",
+      "ForceFont":"Apply fonts across the whole system",
+      "Pause": "Pick the pause icon",
+      "PauseHint": "Icons go from the most animated to the least animated.",
       "Pause1": "Pause icon 1",
       "Pause2": "Pause icon 2",
       "Pause3": "Pause icon 3",
       "Menu":"Change menu color",
-      "MenuHint":"This color will affect the right-hand menu and the players' menu.",
+      "MenuHint":"The color applies to the right-hand menu and the players menu.",
       "Defaut":"Default",
       "BleuClair":"Light-blue",
       "VioletClair":"Light-Purple",
       "Violet":"Purple",
       "BleuFonce":"Dark-Blue",
       "MeasureSystem":"Measuring system",
-      "MeasureSystemHint":"Choose between the metric or imperial system.",
+      "MeasureSystemHint":"Pick the metric or the imperial system.",
       "Metric":"Metric",
       "Imperial":"Imperial",
-      "StackedDmg":"Using Valiant's stacked damage rule",
-      "StackedDmgHint":"Allows you to apply the optional stacked damage rule presented in Valiant, as well as lethal / non-lethal damage.",
+      "StackedDmg":"Use Valiant's cumulative damage",
+      "StackedDmgHint":"Turns on Valiant's optional cumulative damage rule, with lethal and non-lethal damage.",
       "DiagonalMovement":{
         "Name": "Diagonal Movement",
-        "Hint": "Configures which diagonal movement rule will be used in the system.",
+        "Hint": "Sets the diagonal movement rule for the system.",
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Equidistant (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
@@ -284,8 +284,8 @@
     },
     "ROLL":{
       "AttSuccess":"The attack hits !",
-      "AttFail":"The attack misses  !",
-      "Success":"The roll succeeds !",
+      "AttFail":"The attack fails!",
+      "Success":"The roll is a success!",
       "Fail":"The roll fails !",
       "DegreReussite":"Degree of success",
       "DegresReussite":"Degrees of success",
@@ -303,7 +303,7 @@
       "Typeattaque":"Type of attack",
       "ModEsquive":"Dodge roll mod",
       "BaseEsquive":"Dodge roll base",
-      "SubitBlessure":"Suffers {value} injury(ies) {type}",
+      "SubitBlessure":"Takes {value} wound(s) {type}",
       "TypeBlessureNL":"non-lethal",
       "TypeBlessureL":"lethal",
       "TYPE":{
@@ -320,30 +320,30 @@
         "Volonte":"Will roll"
       },
       "ECHEC":{
-        "Undegre":"One degree of failure",
-        "Deuxdegre":"Two degrees of failure",
-        "Troisdegre":"Three degrees of failure"
+        "Undegre":"1 degree of failure",
+        "Deuxdegre":"2 degrees of failure",
+        "Troisdegre":"3 degrees of failure"
       }
     },
     "IMPORTATIONS":{
-      "Herolab":"Import From Hero Lab",
-      "Warningherolab":"Warning, if there is other data on the sheet, it will be kept or replaced as appropriate. The character will thus be a mix of existing and new data, without the possibility of predicting what will be replaced or retained.",
+      "Herolab":"Hero Lab import",
+      "Warningherolab":"Warning: if the sheet already has data, it is kept or overwritten case by case. The character ends up with a mix of old and new data, and you cannot predict what is kept or replaced.",
       "Portfolio": "Import a Portfolio",
-      "ChoosePortfolio": "Choose the Herolab's Portfolio",
+      "ChoosePortfolio": "Select the Hero Lab portfolio",
       "Import": "Import",
-      "PortfolioError": "Portfolio import error, check file"
+      "PortfolioError": "Could not import the portfolio; check the file"
     },
     "ACCESSIBILITE":{
       "Label":"Accessibility",
-      "Font":"Font modification for long texts",
-      "FontOther":"Font modification for other texts"
+      "Font":"Font used for long texts",
+      "FontOther":"Font used for other texts"
     },
     "DIALOG":{
-      "AskDD":"Is there a DC? Leave at 0 if no",
-      "AskDelete":"Are you sure you want to delete this?",
-      "TitleMod":"Is there a modifier?",
-      "AskMod":"Do you want to add a modifier to this roll?",
-      "DD":"What is the difficulty class?"
+      "AskDD":"Is there a DC? Leave 0 if not.",
+      "AskDelete":"Do you really want to delete this?",
+      "TitleMod":"Any modifier?",
+      "AskMod":"Want to add a modifier to this roll?",
+      "DD":"What is the DC?"
     },
     "VITESSE":{
       "Vitesses":"Speeds",
@@ -360,11 +360,11 @@
       "ReplierTout":"Show All",
       "CompLie":"Linked to a skill",
       "PwrLie":"Linked to a power",
-      "AbyLie":"Linked to an ability"
+      "AbyLie":"Tied to an ability"
     },
     "ASTUCE":{
-      "Shift":"You can hold down the Shift key when clicking on abilities, skills and defenses to add a DC to the roll.",
-      "Alt":"You can hold down the Alt key when clicking on a roll to be able to add a modifier."
+      "Shift":"Hold Shift while clicking abilities, skills or defenses to set a DC for the roll.",
+      "Alt":"Hold Alt while clicking a roll to add a modifier."
     },
     "PRESET":{
       "Variavel":"Variable",
@@ -830,18 +830,18 @@
       "VariantesEffets":"Effect variants",
       "Bonus":"Simple modifier",
       "Surcharge":"Replacement",
-      "SurchargeRanks":"Replacement by rank",
+      "SurchargeRanks":"Override by rank",
       "Ranks":"Mod. by rank",
       "Variante":"Variant",
       "STRATEGIE":{
-        "AttaqueprecisionAttaque":"Accurate attack limit (Attack)",
-        "AttaqueoutranceAttaque":"All-out attack limit (Attack)",
-        "AttaquedefensiveAttaque":"Defensive attack limit (Attack)",
-        "AttaquepuissanceAttaque":"Power attack limit (Attack)",
-        "AttaqueprecisionEffet":"Accurate attack limit (Effect)",
-        "AttaqueoutranceDefense":"All-out attack limit (Defense)",
-        "AttaquedefensiveDefense":"Defensive attack limit (Defense)",
-        "AttaquepuissanceEffet":"Power attack limit (Effect)"
+        "AttaqueprecisionAttaque":"Accurate attack: Attack limit",
+        "AttaqueoutranceAttaque":"All-out attack: Attack limit",
+        "AttaquedefensiveAttaque":"Defensive attack: Attack limit",
+        "AttaquepuissanceAttaque":"Power attack: Attack limit",
+        "AttaqueprecisionEffet":"Accurate attack: Effect limit",
+        "AttaqueoutranceDefense":"All-out attack: Defense limit",
+        "AttaquedefensiveDefense":"Defensive attack: Defense limit",
+        "AttaquepuissanceEffet":"Power attack: Effect limit"
       }
     },
     "Nom":"Name",
@@ -878,7 +878,7 @@
     "Etats":"Notes & Conditions",
     "Heroisme":"Hero Points",
     "Blessures":"Injuries",
-    "BlessuresStacked":"Lethal / Non-lethal wounds",
+    "BlessuresStacked":"Lethal and non-lethal wounds",
     "BlessuresL":"Lethal wounds",
     "BlessuresNL":"Non-lethal wounds",
     "DegatsL":"Lethal damage",
@@ -895,18 +895,18 @@
     "Coutactuel":"Actual cost",
     "Couttotal":"Total cost",
     "Couttotalsiprincipal":"Total cost (main)",
-    "Couttotalsisecondaire":"Total cost (secondary)",
-    "Couttotaltheorique":"Theoretical total cost",
+    "Couttotalsisecondaire":"Secondary total cost",
+    "Couttotaltheorique":"Total theoretical cost",
     "Couttotalfinal":"Final total cost",
     "Details":"Details",
     "Choisir":"Choose",
     "Min-short":"Min",
     "Max-short":"Max",
-    "Pointsequipementsused":"Equipment points used",
-    "Coutvitesse":"Base Movement Effect cost",
+    "Pointsequipementsused":"Equipment points spent",
+    "Coutvitesse":"Basic movement effect cost",
     "Vitesse":"Speed",
     "Particularites":"Features",
-    "Editadvanced":"Edit advanced settings",
+    "Editadvanced":"Edit advanced options",
     "Adefinir":"To define",
     "Non":"No",
     "Mod":"Modifier",

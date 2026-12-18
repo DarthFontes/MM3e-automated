@@ -122,8 +122,8 @@
     },
     "PP":{
       "Total":"Puntos de poder totales",
-      "Depart":"Puntos de poder iniciales",
-      "Gagner":"Puntos de poder obtenidos"
+      "Depart":"Puntos de poder al inicio",
+      "Gagner":"Puntos de poder ganados en juego"
     },
     "DEFENSE":{
       "Label":"Defensa",
@@ -149,9 +149,9 @@
       "Attaquedefensive":"Ataque Defensivo",
       "Attaquepuissance":"Ataque Poderoso",
       "Etats":"Condiciones",
-      "Changement":"Cambiando los límites de las maniobras",
+      "Changement":"Ajustando los límites de las maniobras",
       "Limite":"Límites de maniobras",
-      "Save":"Salva los límites de las maniobras",
+      "Save":"Guardar los límites de las maniobras",
       "Reset":"Restablecer maniobras"
     },
     "BONUS":{
@@ -226,7 +226,7 @@
       "Equipements":"Equipos"
     },
     "TALENT":{
-      "Equipement":"Otorga puntos de equipo"
+      "Equipement":"Da puntos de equipo"
     },
     "TAILLE":{
       "Descomunal":"Gargantuesco",
@@ -248,35 +248,35 @@
       "Standard1d20":"Estándar 1D20",
       "Guide3d20":"3D20 - Libro del Maestro",
       "3d6":"Suma de 3D6",
-      "DCRoll":"Acceso directo para la solicitud de CD",
-      "DCRollHint":"Establece el acceso directo para abrir la ventana de solicitud de DC en una tirada, la otra opción permitirá realizar una tirada sin que aparezca la ventana.",
+      "DCRoll":"Atajo para pedir la CD",
+      "DCRollHint":"Elige el atajo que abre la ventana para indicar la CD al tirar; la otra opción tira directamente sin mostrarla.",
       "Clicgauche":"Click Izquierdo",
       "ShiftClicgauche":"Shift + Click Izquierdo",
-      "SpeedAutocalc":"Cálculo automático de velocidad en rondas y km/h o mph",
-      "SpeedAutocalcHint":"Se puede desactivar para permitir que se introduzcan valores personalizados.",
+      "SpeedAutocalc":"Calcular la velocidad automáticamente en rondas y km/h o mph",
+      "SpeedAutocalcHint":"Desactívalo para escribir tus propios valores.",
       "CaractéristiquesAbsentes":"Habilidades Faltantes",
-      "ForceFont":"Forzar fuentes para todo el sistema",
-      "Pause":"Cambiar el icono de pausa",
-      "PauseHint":"Los íconos de pausa están ordenados de los más animados a los menos animados.",
+      "ForceFont":"Aplicar las fuentes en todo el sistema",
+      "Pause":"Elegir el icono de pausa",
+      "PauseHint":"Los iconos van del más animado al menos animado.",
       "Pause1":"Icono de pausa 1",
       "Pause2":"Icono de pausa 2",
       "Pause3":"Icono de pausa 3",
       "Menu":"Cambiar el color del menú",
-      "MenuHint":"Este color afectará al menú de la derecha y al menú del jugador.",
+      "MenuHint":"El color se aplica al menú de la derecha y al de los jugadores.",
       "Defaut":"Estándar",
       "BleuClair":"Azul claro",
       "VioletClair":"Púrpura claro",
       "Violet":"Púrpura",
       "BleuFonce":"Azul oscuro",
       "MeasureSystem":"Sistema de medición",
-      "MeasureSystemHint":"Elige entre el sistema métrico o imperial.",
+      "MeasureSystemHint":"Elige el sistema métrico o el imperial.",
       "Metric":"Métrico",
       "Imperial":"Imperial",
-      "StackedDmg":"Utilice la regla de daño acumulativo de Valiant",
-      "StackedDmgHint":"Permite aplicar la regla de daño acumulativo opcional introducida en Valiant, así como daño letal/no letal.",
+      "StackedDmg":"Usar el daño acumulativo de Valiant",
+      "StackedDmgHint":"Activa la regla opcional de daño acumulativo de Valiant, con daño letal y no letal.",
       "DiagonalMovement":{
         "Name": "Movimiento Diagonal",
-        "Hint": "Configura qué regla de movimiento diagonal se usará en el sistema.",
+        "Hint": "Define la regla de movimiento diagonal del sistema.",
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Equidistante (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
@@ -284,8 +284,8 @@
     },
     "ROLL":{
       "AttSuccess":"El ataque golpea !",
-      "AttFail":"El ataque falla  !",
-      "Success":"La tirada tiene éxito !",
+      "AttFail":"¡El ataque falla!",
+      "Success":"¡La tirada sale bien!",
       "Fail":"La tirada falla !",
       "DegreReussite":"Grado de éxito",
       "DegresReussite":"Grados de éxito",
@@ -303,7 +303,7 @@
       "Typeattaque":"Tipo de ataque",
       "ModEsquive":"Mod. de esquivar",
       "BaseEsquive":"Base de tirada de esquiva",
-      "SubitBlessure":"Sufre {value} lesión(es) {type}",
+      "SubitBlessure":"Recibe {value} herida(s) {type}",
       "TypeBlessureNL":"no letal(es)",
       "TypeBlessureL":"letal(es)",
       "TYPE":{
@@ -320,30 +320,30 @@
         "Volonte":"Tirada de Voluntad"
       },
       "ECHEC":{
-        "Undegre":"Un rango de fracaso",
-        "Deuxdegre":"Dos rangos de fracaso",
-        "Troisdegre":"Tres rangos del fracaso"
+        "Undegre":"1 grado de fallo",
+        "Deuxdegre":"2 grados de fallo",
+        "Troisdegre":"3 grados de fallo"
       }
     },
     "IMPORTATIONS":{
-      "Herolab":"Importar de Hero Lab",
-      "Warningherolab":"Advertencia, si existen otros datos en el formulario, serán conservados o reemplazados, según corresponda. El carácter será entonces una mezcla de datos existentes y nuevos, sin forma de predecir qué se reemplazará o conservará.",
+      "Herolab":"Importación desde Hero Lab",
+      "Warningherolab":"Atención: si la hoja ya tiene datos, se conservan o se sobrescriben según el caso. El personaje quedará con una mezcla de datos antiguos y nuevos, y no se puede prever qué se conserva o se sustituye.",
       "Portfolio": "Importar un portafolio",
-      "ChoosePortfolio": "Elegir Portafolio de Herolab",
+      "ChoosePortfolio": "Selecciona el portafolio de Hero Lab",
       "Import": "Importar",
-      "PortfolioError": "Error al importar el portafolio, verificar archivo"
+      "PortfolioError": "No se pudo importar el portafolio; revisa el archivo"
     },
     "ACCESSIBILITE":{
       "Label":"Accesibilidad",
-      "Font":"Modificación de fuentes para textos largos",
-      "FontOther":"Modificación de la fuente para otros textos"
+      "Font":"Fuente usada en los textos largos",
+      "FontOther":"Fuente usada en los demás textos"
     },
     "DIALOG":{
-      "AskDD":"¿Hay un DC? Deje en 0 si no",
-      "AskDelete":"¿Estás seguro que quieres eliminar esto?",
-      "TitleMod":"¿Hay algún modificador?",
-      "AskMod":"¿Quieres añadir un modificador a esta tirada?",
-      "DD":"¿Cuál es la clase de dificultad?"
+      "AskDD":"¿Hay una CD? Deja 0 si no la hay.",
+      "AskDelete":"¿Seguro que quieres eliminar esto?",
+      "TitleMod":"¿Algún modificador?",
+      "AskMod":"¿Quieres sumar un modificador a esta tirada?",
+      "DD":"¿Cuál es la CD?"
     },
     "VITESSE":{
       "Vitesses":"Velocidades",
@@ -360,11 +360,11 @@
       "ReplierTout":"Mostrar todo",
       "CompLie":"Vinculado a una habilidad",
       "PwrLie":"Vinculado a un poder",
-      "AbyLie":"Vinculado a una habilidad"
+      "AbyLie":"Asociado a una característica"
     },
     "ASTUCE":{
-      "Shift":"Puedes mantener presionada la tecla Shift al hacer clic en habilidades, destrezas y defensas para agregar una CD a la tirada.",
-      "Alt":"Puedes mantener presionada la tecla Alt al hacer clic en un rollo para poder agregar un modificador."
+      "Shift":"Mantén Shift al hacer clic en características, habilidades o defensas para fijar una CD en la tirada.",
+      "Alt":"Mantén Alt al hacer clic en una tirada para sumar un modificador."
     },
     "PRESET":{
       "Variavel":"Variable",
@@ -830,18 +830,18 @@
       "VariantesEffets":"Variantes de efectos",
       "Bonus":"Modificador simple",
       "Surcharge":"Reemplazo",
-      "SurchargeRanks":"Reemplazo por graduación",
+      "SurchargeRanks":"Sustituir por graduación",
       "Ranks":"Mod. por graduación",
       "Variante":"Variante",
       "STRATEGIE":{
-        "AttaqueprecisionAttaque":"Límite de ataque preciso (Ataque)",
-        "AttaqueoutranceAttaque":"Límite de ataque imprudente (Ataque)",
-        "AttaquedefensiveAttaque":"Límite de ataque defensivo (ataque)",
-        "AttaquepuissanceAttaque":"Límite de ataque poderoso (ataque)",
-        "AttaqueprecisionEffet":"Límite de ataque preciso (efecto)",
-        "AttaqueoutranceDefense":"Límite de ataque imprudente (Defensa)",
-        "AttaquedefensiveDefense":"Límite de ataque defensivo (defensa)",
-        "AttaquepuissanceEffet":"Límite de ataque poderoso (efecto)"
+        "AttaqueprecisionAttaque":"Ataque preciso: límite de Ataque",
+        "AttaqueoutranceAttaque":"Ataque imprudente: límite de Ataque",
+        "AttaquedefensiveAttaque":"Ataque defensivo: límite de Ataque",
+        "AttaquepuissanceAttaque":"Ataque poderoso: límite de Ataque",
+        "AttaqueprecisionEffet":"Ataque preciso: límite de Efecto",
+        "AttaqueoutranceDefense":"Ataque imprudente: límite de Defensa",
+        "AttaquedefensiveDefense":"Ataque defensivo: límite de Defensa",
+        "AttaquepuissanceEffet":"Ataque poderoso: límite de Efecto"
       }
     },
     "Nom":"Nombre",
@@ -878,7 +878,7 @@
     "Etats":"Notas & Condiciones",
     "Heroisme":"Puntos de Héroe",
     "Blessures":"Lesiones",
-    "BlessuresStacked":"Lesiones letales/no letales",
+    "BlessuresStacked":"Lesiones letales y no letales",
     "BlessuresL":"Lesiones letales",
     "BlessuresNL":"Lesiones no letales",
     "DegatsL":"Daño letal",
@@ -895,18 +895,18 @@
     "Coutactuel":"Costo real",
     "Couttotal":"Costo total",
     "Couttotalsiprincipal":"Costo total (principal)",
-    "Couttotalsisecondaire":"Costo total (secundario)",
-    "Couttotaltheorique":"Costo total teórico",
+    "Couttotalsisecondaire":"Costo total secundario",
+    "Couttotaltheorique":"Costo teórico total",
     "Couttotalfinal":"Costo total final",
     "Details":"Detalles",
     "Choisir":"Escoge",
     "Min-short":"Min",
     "Max-short":"Máx",
-    "Pointsequipementsused":"Puntos de equipo utilizados",
-    "Coutvitesse":"Costo base del efecto de movimiento",
+    "Pointsequipementsused":"Puntos de equipo gastados",
+    "Coutvitesse":"Costo del efecto de movimiento básico",
     "Vitesse":"Velocidad",
     "Particularites":"Características",
-    "Editadvanced":"Editar ajustes avanzados",
+    "Editadvanced":"Editar opciones avanzadas",
     "Adefinir":"A definir",
     "Non":"No",
     "Mod":"Modificador",

@@ -14,6 +14,3 @@
 ### Alterações
 - Custos de veículos e quartéis-generais e a Defesa por tamanho foram corrigidos.
 - Removidos o importador de builds de terceiros e a migração de dados do sistema original.
-
-### Antes de 1.58.0
-O histórico do sistema original foi removido deste arquivo. Ele está no repositório de Zakarik.
