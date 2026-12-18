@@ -68,6 +68,7 @@ function stateOf(item) {
     mods:mods,
     forma:flags.attaqueOptions?.forma ?? 'explosao',
     defesa:flags.attaqueOptions?.defesa ?? 'esquive',
+    portee:item.system.portee,
   };
 }
 
@@ -150,6 +151,9 @@ function content(state, sheet=false) {
     <div class="form-group trait" style="${state.effect === AUGMENTE ? '' : 'display:none'}"><label>${t('Traco')}</label><select data-field="trait">
       ${traits.map(([p, label]) => `<option value="${p}" ${p === state.trait ? 'selected' : ''}>${esc(label)}</option>`).join('')}
     </select></div>
+    ${sheet ? '' : `<div class="form-group"><label>${esc(game.i18n.localize('MM3.POUVOIR.PORTEE.Label'))}</label><select data-field="portee">
+      ${Object.entries(CONFIG.MM3.pouvoirs.portees).map(([id, key]) => `<option value="${id}" ${id === state.portee ? 'selected' : ''}>${esc(game.i18n.localize(key))}</option>`).join('')}
+    </select></div>`}
     <div class="form-group"><label>${t('Graduacao')}</label><input type="number" data-field="rank" min="1" value="${state.rank}" /></div>
     <div class="form-group"><label>${t('CustoBase')}</label><input type="number" data-field="base" value="${state.base}" /></div>
     <p style="font-size:0.85em">${t('Ajuda')}</p>
@@ -191,6 +195,7 @@ function readState(html) {
     mods:mods,
     forma:field('forma').val() || 'explosao',
     defesa:field('defesa').val() || 'esquive',
+    portee:field('portee').val() || undefined,
   };
 }
 
@@ -250,6 +255,16 @@ function bindBuilder(html, reserve, onChange=null) {
     }
 
     if(field === 'trait') box.find('[data-field="base"]').val(traitCost(ev.currentTarget.value));
+
+    // O alcance sugerido acompanha o efeito e Distância Aumentada / Alcance Reduzido
+    const mod = ev.currentTarget.dataset.mod;
+
+    if(field === 'effect' || mod === 'distanciaAumentada' || mod === 'alcanceReduzido') {
+      const state = readState(html);
+      const entry = entryById(state.effect);
+
+      if(entry && box.find('[data-field="portee"]').length) box.find('[data-field="portee"]').val(porteeFor(state, entry));
+    }
 
     refresh(html, reserve);
     onChange?.(field, ev.currentTarget.value);
@@ -344,7 +359,7 @@ async function createPower(actor, state, options={}) {
     img:'systems/mm3e-automated/assets/icons/pouvoir.svg',
     system:{
       ...params,
-      ...(entry ? {portee:porteeFor(state, entry)} : {}),
+      portee:state.portee || (entry ? porteeFor(state, entry) : params.portee),
       type:entry?.type ?? 'generaux',
       // Um poder do Variável só liga pela configuração.
       activate:!options.variable,
@@ -413,8 +428,11 @@ async function editPower(item, state, previous, opts={}) {
     update[`flags.${SCOPE}.attaqueOptions.defesa`] = state.defesa;
   }
 
-  // Sem trocar de efeito, o alcance ainda acompanha os modificadores.
-  if(entry) update['system.portee'] = porteeFor(state, entry);
+  // O alcance escolhido pelo usuário é mantido; só se refaz quando o efeito ou os modificadores de alcance mudam.
+  const rangeMods = s => ['distanciaAumentada', 'alcanceReduzido'].map(id => id in s.mods).join();
+
+  if(state.portee) update['system.portee'] = state.portee;
+  else if(entry && (changed || rangeMods(state) !== rangeMods(previous))) update['system.portee'] = porteeFor(state, entry);
 
   await item.update(update);
 
@@ -437,7 +455,7 @@ async function editPower(item, state, previous, opts={}) {
  */
 export function openConstrutor(actor, item=null, options={}) {
   const reserve = options.reserve ?? (item ? reserveFor(item) : null);
-  const previous = item ? stateOf(item) : {effect:CUSTOM, trait:enhancedPaths()[0] ?? '', name:'', rank:1, base:1, mods:{}};
+  const previous = item ? stateOf(item) : {effect:CUSTOM, trait:enhancedPaths()[0] ?? '', name:'', rank:1, base:1, mods:{}, portee:'personnelle'};
   let autoName = previous.name;
 
   const dialog = new Dialog({
