@@ -1,3 +1,12 @@
+## Versão 1.58.3
+### Novidades
+- Menu "Montar" para os efeitos ligados: mostra o que pode ser ligado, bloqueia combinações proibidas e resume o conjunto (custo, ação mais longa e alcance comum).
+- Ligado completo: salvamentos do mesmo tipo usam um único dado e um efeito ligado não pode mais ser usado sozinho.
+- Modificadores exclusivos que faltavam: Permanente (Criar, Crescimento e Intangibilidade), Percepção, Perto, Ataque de Morfar e Sustentado de Nulificar.
+
+### Correções
+- Opções dos menus de seleção ilegíveis nos diálogos do tema escuro (fundo e texto claros).
+
 ## Versão 1.58.2
 ### Novidades
 - Marca de Capanga na aba Informações e regras de capanga: sem crítico contra quem não é capanga, teste de rotina contra capangas e pior grau ao falhar num salvamento. Capanga e Invocar criam a ficha já marcada.
