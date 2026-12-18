@@ -1623,99 +1623,29 @@ body.mm3-dark section.sheet-bottom {
   border: 1px solid #5f6672;
   border-top-color: #c3c8d0;
 }
-body.mm3-dark .mm3-roll {
+body.mm3-dark .mm3-roll,
+body.mm3-dark .mm3-rollpwr,
+body.mm3-dark .mm3-msgdata {
   background: #1f2228;
-}
-body.mm3-dark .mm3-roll h4.formula {
-  background: #d6dae1;
-  color: #1f2228;
+  color: #d6dae1;
 }
 body.mm3-dark .mm3-roll h4.tgtName {
-  border-bottom: 1px solid #5f6672;
-}
-body.mm3-dark .mm3-roll h4.result {
   color: #d6dae1;
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
+}
+body.mm3-dark .mm3-roll h4.result,
+body.mm3-dark .mm3-rollpwr h4.result {
+  background: #2b2f36;
+  color: #d6dae1;
 }
 body.mm3-dark .mm3-roll h4.attack {
   color: #d6dae1;
-  border-top: 1px solid #c3c8d0;
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-roll h4.critique {
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-roll div.dice-tooltip {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-roll div.dataAttack div.inner span {
-  color: #d6dae1;
-}
-body.mm3-dark .mm3-roll div.btn {
-  color: #d6dae1;
-  border-top: 1px solid #c3c8d0;
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-roll span.text {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-rollpwr {
-  background: #1f2228;
-}
-body.mm3-dark .mm3-rollpwr h4.formula {
-  background: #d6dae1;
-  color: #1f2228;
-}
-body.mm3-dark .mm3-rollpwr h4.result {
-  color: #d6dae1;
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
 }
 body.mm3-dark .mm3-rollpwr h4.header {
   color: #d6dae1;
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-rollpwr h4.critique {
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-rollpwr div.dice-tooltip {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-rollpwr div.data {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-rollpwr div.descripteurs {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-rollpwr span.text {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-  border-top: 1px solid #c3c8d0;
-}
-body.mm3-dark .mm3-msgdata {
-  background: #1f2228;
 }
 body.mm3-dark .mm3-msgdata h4.rank {
-  background: #d6dae1;
-  color: #1f2228;
-}
-body.mm3-dark .mm3-msgdata span.text {
-  border-left: 1px solid #c3c8d0;
-  border-right: 1px solid #c3c8d0;
-  border-top: 1px solid #c3c8d0;
+  background: #2b2f36;
+  color: #d6dae1;
 }
 body.mm3-dark .chat-message {
   background: #1f2228;
@@ -1968,6 +1898,21 @@ body.mm3-dark .mm3-badge {
 }
 body.mm3-dark div.personnage section.sheet-body div.informations div.complications textarea.cpl-desc {
   background: transparent;
+}
+
+/* Cartões de rolagem: textos discretos mais claros e destaque dourado do crítico */
+body.mm3-dark .mm3-roll h4.formula,
+body.mm3-dark .mm3-rollpwr h4.formula,
+body.mm3-dark .mm3-roll div.dataAttack,
+body.mm3-dark .mm3-roll div.dataAttack div.inner span {
+  color: #9aa3b2;
+}
+body.mm3-dark .mm3-roll h4.result.critique {
+  background: linear-gradient(180deg, #7a5a00, #9a7400);
+  color: #fff3c4;
+}
+body.mm3-dark .mm3-roll h4.attack:not(.ok):not(.ko) {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* Aba ativa um pouco mais clara */

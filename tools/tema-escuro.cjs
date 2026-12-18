@@ -352,6 +352,21 @@ body.mm3-dark div.personnage section.sheet-body div.informations div.complicatio
   background: transparent;
 }
 
+/* Cartões de rolagem: textos discretos mais claros e destaque dourado do crítico */
+body.mm3-dark .mm3-roll h4.formula,
+body.mm3-dark .mm3-rollpwr h4.formula,
+body.mm3-dark .mm3-roll div.dataAttack,
+body.mm3-dark .mm3-roll div.dataAttack div.inner span {
+  color: #9aa3b2;
+}
+body.mm3-dark .mm3-roll h4.result.critique {
+  background: linear-gradient(180deg, #7a5a00, #9a7400);
+  color: #fff3c4;
+}
+body.mm3-dark .mm3-roll h4.attack:not(.ok):not(.ko) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);

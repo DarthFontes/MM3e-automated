@@ -22,7 +22,7 @@
         {{/if}}
         {{#if isCombat}}
             {{#if result}}
-            <h4 class="dice-total attack">
+            <h4 class="dice-total attack {{#if isSuccess}}ok{{else}}ko{{/if}}">
                 {{#if isSuccess}}
                     {{localize "MM3.ROLL.AttSuccess"}}
                 {{else}}
@@ -54,7 +54,7 @@
             {{/if}}
         {{/if}}
         {{#if vs}}
-            <h4 class="dice-total attack">
+            <h4 class="dice-total attack {{#if isSuccess}}ok{{else}}ko{{/if}}">
                 {{#if isSuccess}}
                     {{localize "MM3.ROLL.Success"}}
                 {{else}}

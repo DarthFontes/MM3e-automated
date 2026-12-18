@@ -23,7 +23,7 @@
         <h4 class="header">{{localize "MM3.POUVOIR.Descripteurs"}}</h4>
         <div class="descripteurs">
             {{#each descripteurs as | kDesc desc |}}
-                <span>{{#unless @first}}/{{/unless}} {{kDesc}}</span>
+                <span>{{kDesc}}</span>
             {{/each}}
         </div>
         {{/if}}

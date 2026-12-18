@@ -1,460 +1,315 @@
-.mm3-roll {
-    cursor:pointer;
-    background:$fond;
-
-    h4 {
-        line-height: 24px;
-
-        &.flavor {
-            box-shadow: none;
-            background:$imgbg $blue;
-            font-family: "Sriracha";
-            text-align: center;
-            line-height: 36px;
-            background-blend-mode: overlay, multiply;
-            background-size: 500px;
-            background-repeat: no-repeat;
-            color: $fond;
-            font-size: 18px;
-            padding-left: 2px;
-            padding-right: 2px;
-            text-shadow: 2px 2px 0px $orange, 1px 1px 0px $color;
-            border: 0px;
-            border-radius: 15px 15px 0px 0px;
-            letter-spacing: 1px;
-        }
-
-        &.formula {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:$color;
-            color:$fond;
-            letter-spacing: 1px;
-        }
-
-        &.tgtName {
-            border-bottom: 1px solid $grey;
-            font-size:10px;
-        }
-
-        &.result {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:transparent;
-            color:$color;
-            font-weight:bold;
-            border-radius:0px;
-            border:0px;
-            border-left: 1px solid $black;;
-            border-right: 1px solid $black;
-        }
-
-        &.attack {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:transparent;
-            color:$color;
-            font-weight:bold;
-            border-radius:0px;
-            border:0px;
-            border-top:1px solid $black;
-            border-left: 1px solid $black;;
-            border-right: 1px solid $black;
-        }
-
-        &.bottom {
-            margin: 0px;
-
-            &::after {
-                content: "";
-                display: grid;
-                grid-template-columns: 1fr;
-                height: 0.5rem;
-                width: 100%;
-                border-width: 2px;
-                border-radius: 0px 0px 15px 15px;
-                background-blend-mode: overlay, multiply;
-                background: $imgbg $blue;
-            }
-        }
-
-        &.critique {
-            border-top: 1px solid $black;
-            color:$green;
-        }
-    }
-
-    div {
-        &.dice-tooltip {
-            grid-template-rows: auto;
-            border-left:1px solid $black;
-            border-right:1px solid $black;
-
-            header {
-                padding-left: 5px;
-            }
-
-            ol {
-                margin-bottom: 0px;
-                padding-bottom: 5px;
-                padding-left: 5px;
-                border-bottom: 1px solid var(--color-border-light-primary);
-            }
-
-            span {
-                &.part-total {
-                    border-right: 0px;
-                    border-top: 0px;
-                    border-bottom: 0px;
-                }
-            }
-        }
-
-        &.dataAttack {
-            div {
-                &.inner {
-                    display:grid;
-                    grid-template-columns: 1fr 1fr;
-                    padding-left: 5px;
-                    padding-right: 5px;
-
-                    span {
-                        box-shadow: none;
-                        font-family: "Sriracha";
-                        font-size: 0.8em;
-                        border:0px;
-                        border-radius:0px;
-                        background:transparent;
-                        color:$color;
-                        letter-spacing: 1px;
-                    }
-                }
-            }
-
-        }
-
-        &.btn {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:transparent;
-            color:$color;
-            font-weight:bold;
-            border-radius:0px;
-            border:0px;
-            border-top:1px solid $black;
-            border-left: 1px solid $black;;
-            border-right: 1px solid $black;
-            text-align: center;
-
-            button {
-                box-shadow:none;
-                width:max-content;
-                border:0px;
-                background:$blue;
-                font-weight:bold;
-                margin-top: 2px;
-                margin-bottom: 2px;
-                font-variant: small-caps;
-                font-size: 1em;
-                font-family: "Sriracha";
-                color:$fond;
-                letter-spacing: 1px;
-
-                background:$imgbg $blue;
-                background-blend-mode: overlay, multiply;
-                text-shadow: 2px 2px 0px $orange, 1px 1px 0px $color;
-                background-size: 500px;
-            }
-
-            &.special {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                grid-gap: 5px;
-
-                button {
-                    width: 100%;
-                    padding: 0px;
-                }
-            }
-        }
-    }
-
-    span {
-        &.text {
-            display:block;
-            text-align: justify;
-            width:100%;
-            border-left: 1px solid $black;
-            border-right: 1px solid $black;
-            padding-left: 5px;
-            padding-right: 5px;
-            font-family: "Sriracha";
-            border-top: 1px solid $black;
-        }
-    }
-}
-
-.mm3-rollpwr {
-    cursor:pointer;
-    background:$fond;
-
-    h4 {
-        line-height: 24px;
-
-        &.flavor {
-            box-shadow: none;
-            background:$imgbg $blue;
-            font-family: "Sriracha";
-            text-align: center;
-            line-height: 36px;
-            background-blend-mode: overlay, multiply;
-            background-size: 500px;
-            background-repeat: no-repeat;
-            color: $fond;
-            font-size: 18px;
-            padding-left: 2px;
-            padding-right: 2px;
-            text-shadow: 2px 2px 0px $orange, 1px 1px 0px $color;
-            border: 0px;
-            border-radius: 15px 15px 0px 0px;
-            letter-spacing: 1px;
-        }
-
-        &.formula {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:$color;
-            color:$fond;
-            letter-spacing: 1px;
-        }
-
-        &.result {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:transparent;
-            color:$color;
-            font-weight:bold;
-            border-radius:0px;
-            border:0px;
-            border-left: 1px solid $black;;
-            border-right: 1px solid $black;
-        }
-
-        &.header {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1.2em;
-            border:0px;
-            border-radius:0px;
-            background:transparent;
-            color:$color;
-            font-weight:bold;
-            border-radius:0px;
-            border:0px;
-            border-left: 1px solid $black;;
-            border-right: 1px solid $black;
-            border-top: 1px solid $black;
-            text-transform: uppercase;
-            text-align: center;
-            margin: 0px;
-        }
-
-        &.bottom {
-            margin: 0px;
-
-            &::after {
-                content: "";
-                display: grid;
-                grid-template-columns: 1fr;
-                height: 0.5rem;
-                width: 100%;
-                border-width: 2px;
-                border-radius: 0px 0px 15px 15px;
-                background-blend-mode: overlay, multiply;
-                background: $imgbg $blue;
-            }
-        }
-
-        &.critique {
-            border-top: 1px solid $black;
-            color:$green;
-        }
-    }
-
-    div {
-        &.dice-tooltip {
-            grid-template-rows: auto;
-            border-left:1px solid $black;
-            border-right:1px solid $black;
-
-            header {
-                padding-left: 5px;
-            }
-
-            ol {
-                margin-bottom: 0px;
-                padding-bottom: 5px;
-                padding-left: 5px;
-                border-bottom: 1px solid var(--color-border-light-primary);
-            }
-
-            span {
-                &.part-total {
-                    border-right: 0px;
-                    border-top: 0px;
-                    border-bottom: 0px;
-                }
-            }
-        }
-
-        &.data {
-            display:grid;
-            grid-template-columns: 1fr 1fr;
-            padding-left: 5px;
-            padding-right: 5px;
-            width:100%;
-            border-left: 1px solid $black;
-            border-right: 1px solid $black;
-            border-top: 1px solid $black;
-            grid-gap: 2px;
-
-            span {
-                font-family: "Sriracha";
-
-                &:first-of-type {
-                    grid-column-start: 1;
-                    grid-column-end: 3;
-
-                    text-align: center;
-                }
-            }
-        }
-
-        &.descripteurs {
-            display:block;
-            grid-template-columns: 1fr 1fr;
-            padding-left: 5px;
-            padding-right: 5px;
-            width:100%;
-            border-left: 1px solid $black;
-            border-right: 1px solid $black;
-            border-top: 1px solid $black;
-            grid-gap: 2px;
-            min-height:10px;
-            text-align: justify;
-
-            span {
-                font-family: "Sriracha";
-            }
-        }
-    }
-
-    span {
-        &.text {
-            display:block;
-            text-align: justify;
-            width:100%;
-            border-left: 1px solid $black;
-            border-right: 1px solid $black;
-            padding-left: 5px;
-            padding-right: 5px;
-            padding-bottom: 1px;
-            font-family: "Kalam";
-            letter-spacing: 0.5px;
-            border-top: 1px solid $black;
-            min-height:10px;
-        }
-    }
-}
-
+/* Cartões de rolagem do chat: iniciativa, testes, ataques, poderes e mensagens de dados */
+.mm3-roll,
+.mm3-rollpwr,
 .mm3-msgdata {
-    background:$fond;
+  background: #EBEBEB;
+  color: #363B44;
+  border: 1px solid rgba(54, 59, 68, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
 
-    h4 {
-        &.flavor {
-            box-shadow: none;
-            background:$imgbg $blue;
-            font-family: "Sriracha";
-            text-align: center;
-            line-height: 36px;
-            background-blend-mode: overlay, multiply;
-            background-size: 500px;
-            background-repeat: no-repeat;
-            color: $fond;
-            font-size: 18px;
-            padding-left: 2px;
-            padding-right: 2px;
-            text-shadow: 2px 2px 0px $orange, 1px 1px 0px $color;
-            border: 0px;
-            border-radius: 15px 15px 0px 0px;
-            letter-spacing: 1px;
-            margin:0px;
-        }
+.mm3-roll,
+.mm3-rollpwr {
+  cursor: pointer;
+}
 
-        &.rank {
-            box-shadow: none;
-            font-family: "Sriracha";
-            font-size: 1em;
-            border:0px;
-            border-radius:0px;
-            background:$color;
-            color:$fond;
-            letter-spacing: 1px;
-            margin:0px;
-            text-align: center;
-        }
+/* Título: faixa azul com pontilhado e filete vermelho */
+.mm3-roll h4.flavor,
+.mm3-rollpwr h4.flavor,
+.mm3-msgdata h4.flavor {
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 3px solid #DA3A2F;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #274064;
+  background-image: url("../assets/fundo-pontos.svg"), linear-gradient(135deg, #274064, #4E7FC8);
+  background-size: 24px, auto;
+  color: #fefefe;
+  font-family: "Sriracha";
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
 
-        &.bottom {
-            margin: 0px;
+/* Fórmula: linha pequena e discreta acima do resultado */
+.mm3-roll h4.formula,
+.mm3-rollpwr h4.formula {
+  margin: 0;
+  padding: 6px 10px 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #5a6270;
+  font-family: "Sriracha";
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
 
-            &::after {
-                content: "";
-                display: grid;
-                grid-template-columns: 1fr;
-                height: 0.5rem;
-                width: 100%;
-                border-width: 2px;
-                border-radius: 0px 0px 15px 15px;
-                background-blend-mode: overlay, multiply;
-                background: $imgbg $blue;
-            }
-        }
-    }
+.mm3-roll h4.tgtName {
+  margin: 0;
+  padding: 4px 10px;
+  border-bottom: 1px solid rgba(54, 59, 68, 0.15);
+  background: rgba(78, 127, 200, 0.14);
+  color: #363B44;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: none;
+}
 
-    span {
-        &.text {
-            display:block;
-            text-align: justify;
-            width:100%;
-            border-left: 1px solid $black;
-            border-right: 1px solid $black;
-            padding-left: 5px;
-            padding-right: 5px;
-            padding-bottom: 1px;
-            font-family: "Kalam";
-            letter-spacing: 0.5px;
-            border-top: 1px solid $black;
-            min-height:10px;
-            margin:0px;        }
-    }
+/* Dados sorteados (bloco nativo do Foundry) */
+.mm3-roll div.dice-tooltip,
+.mm3-rollpwr div.dice-tooltip {
+  margin: 4px 12px 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(54, 59, 68, 0.07);
+}
+.mm3-roll div.dice-tooltip .part-formula,
+.mm3-roll div.dice-tooltip .part-total,
+.mm3-rollpwr div.dice-tooltip .part-formula,
+.mm3-rollpwr div.dice-tooltip .part-total {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Resultado: número grande dentro de uma pílula */
+.mm3-roll h4.result,
+.mm3-rollpwr h4.result {
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 3.2em;
+  max-width: calc(100% - 24px);
+  margin: 8px auto;
+  padding: 2px 18px;
+  border: 3px solid #4E7FC8;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  color: #363B44;
+  font-family: "Sriracha";
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1.3;
+  text-align: center;
+}
+.mm3-roll h4.result.critique {
+  border-color: #E0AC00;
+  background: linear-gradient(180deg, #fff3c4, #ffe08a);
+  color: #6b4f00;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Desfecho do ataque ou do teste */
+.mm3-roll h4.attack {
+  margin: 6px 12px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  background: rgba(54, 59, 68, 0.1);
+  color: #363B44;
+  font-family: "Sriracha";
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.mm3-roll h4.attack.ok {
+  background: #1b8f3a;
+  color: #fefefe;
+}
+.mm3-roll h4.attack.ko {
+  background: #c62828;
+  color: #fefefe;
+}
+
+.mm3-roll div.dataAttack {
+  margin: 0 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5a6270;
+}
+.mm3-roll div.dataAttack div.inner {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 5px;
+}
+.mm3-roll div.dataAttack div.inner span {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #5a6270;
+  font-family: "Sriracha";
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Botões de defesa e de ferimento */
+.mm3-roll div.btn {
+  margin: 0;
+  padding: 4px 12px 8px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+.mm3-roll div.btn.special {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.mm3-roll div.btn button {
+  width: auto;
+  min-width: 60%;
+  margin: 0;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5b8ed4, #3f6dad);
+  box-shadow: 0 2px 0 #274064;
+  color: #fefefe;
+  font-family: "Sriracha";
+  font-size: 13px;
+  font-variant: small-caps;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  text-shadow: none;
+  cursor: pointer;
+}
+.mm3-roll div.btn.special button {
+  width: 100%;
+  min-width: 0;
+}
+.mm3-roll div.btn button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.mm3-roll div.btn button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Textos */
+.mm3-roll span.text,
+.mm3-rollpwr span.text,
+.mm3-msgdata span.text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-top: 1px solid rgba(54, 59, 68, 0.15);
+  min-height: 10px;
+  text-align: left;
+}
+.mm3-roll span.text {
+  font-family: "Sriracha";
+}
+.mm3-rollpwr span.text,
+.mm3-msgdata span.text {
+  font-family: "Kalam";
+  letter-spacing: 0.5px;
+}
+
+/* Poder: seções, dados e descritores */
+.mm3-rollpwr h4.header {
+  margin: 8px 12px 2px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid #DA3A2F;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #363B44;
+  font-family: "Sriracha";
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: left;
+  text-transform: uppercase;
+}
+.mm3-rollpwr div.data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 0;
+  font-family: "Sriracha";
+  font-size: 13px;
+}
+.mm3-rollpwr div.data span:first-of-type {
+  grid-column: 1/3;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+.mm3-rollpwr div.descripteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 12px 6px;
+  border: 0;
+  min-height: 10px;
+}
+.mm3-rollpwr div.descripteurs span {
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(78, 127, 200, 0.2);
+  font-family: "Sriracha";
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Mensagem de dados (nível do poder) */
+.mm3-msgdata h4.rank {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 8px auto;
+  padding: 2px 16px;
+  border: 2px solid #4E7FC8;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: none;
+  color: #363B44;
+  font-family: "Sriracha";
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Rodapé: filete colorido */
+.mm3-roll h4.bottom,
+.mm3-rollpwr h4.bottom,
+.mm3-msgdata h4.bottom {
+  height: 5px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(90deg, #DA3A2F, #E0AC00, #4E7FC8);
+}
+.mm3-roll h4.bottom::after,
+.mm3-rollpwr h4.bottom::after,
+.mm3-msgdata h4.bottom::after {
+  content: none;
 }
 
 .chat-message {
