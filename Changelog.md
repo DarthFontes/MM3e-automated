@@ -1,3 +1,16 @@
+## Versão 1.58.2
+### Novidades
+- Marca de Capanga na aba Informações e regras de capanga: sem crítico contra quem não é capanga, teste de rotina contra capangas e pior grau ao falhar num salvamento. Capanga e Invocar criam a ficha já marcada.
+- Extra Ligado automático: escolha na ficha do poder quais poderes se ligam a ele; depois de um único acerto, os efeitos ligados chegam juntos ao alvo.
+- Capanga e Parceiro criam e atualizam o personagem a partir do botão Vantagens.
+- Botão Poderes para Alongamento, Membros Extras, Morfar, Sentidos e Supervelocidade.
+- Contagioso lista os contagiados e não contagia duas vezes; Indireto avisa quando ignora a cobertura.
+- Editor de ataque redesenhado, com texto legível no tema escuro.
+
+### Correções
+- Condição Atordoado aparecia com o nome da chave de tradução em alguns diálogos.
+- Rótulos "Ligado a uma perícia" e "Usar uma habilidade" no editor de ataque, para não se confundirem.
+
 ## Versão 1.58.1
 ### Novidades
 - Visual próprio: ícones, banners, fundos e animações de pausa refeitos em SVG/CSS.
