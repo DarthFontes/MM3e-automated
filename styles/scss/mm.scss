@@ -311,7 +311,7 @@ div.mm3-dialog-mod {
     section##{$img} {
         >header:first-of-type:before {
             content:"";
-            background:url("../assets/banners/#{$img}_Banner.png");
+            background:url("../assets/banners/#{$img}_Banner.svg");
             height: 53px;
             display: block;
             width: 100%;
