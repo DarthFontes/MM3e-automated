@@ -1,7 +1,7 @@
 <div class="tab condicoes" data-group="primary" data-tab="condicoes">
     <div class="mm3-condicoes" style="padding:8px">
         {{#if condicoes.resumo.length}}
-        <div class="mm3-cond-resumo" style="border:2px solid #a00;border-radius:6px;padding:6px 10px;margin-bottom:10px">
+        <div class="mm3-cond-resumo">
             <b>{{localize "MM3.CONDICAO.Resumo"}}</b>
             <ul style="margin:4px 0 0 18px;padding:0">
                 {{#each condicoes.resumo}}<li>{{this}}</li>{{/each}}
@@ -13,7 +13,7 @@
         <div class="mm3-cond-list" style="display:grid;grid-template-columns:1fr;gap:6px">
             {{#each condicoes.list}}
             <div class="mm3-cond" style="display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid #999;padding-bottom:6px">
-                <img src="{{img}}" width="32" height="32" style="flex:0 0 32px;border:0;background:#333;border-radius:4px" />
+                <img src="{{img}}" width="32" height="32" class="mm3-cond-ico" />
                 <div style="flex:1">
                     <b>{{name}}</b>
                     {{#if regra}}<div style="font-weight:normal;font-size:0.9em">{{regra}}</div>{{/if}}

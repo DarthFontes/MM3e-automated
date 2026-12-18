@@ -330,6 +330,28 @@ body.mm3-dark .chat-message a {
   color: #ffd75e;
 }
 
+/* Avisos de limite, condições e contadores: vermelho e verde mais claros no fundo escuro */
+body.mm3-dark .mm3-bad,
+body.mm3-dark .mm3-over-row {
+  color: #ff8a80;
+}
+body.mm3-dark .mm3-ok {
+  color: #81c995;
+}
+body.mm3-dark .mm3-cond-resumo {
+  border-color: #ff8a80;
+}
+body.mm3-dark .mm3-over-row {
+  background: rgba(255, 90, 80, 0.18);
+}
+body.mm3-dark .mm3-badge {
+  background: #d9453a;
+  color: #fff;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications textarea.cpl-desc {
+  background: transparent;
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);

@@ -4,9 +4,9 @@
             <p>
                 {{localize "MM3.NP.Intro"}} <b>{{limitesNP.np}}</b>.
                 {{#if limitesNP.count}}
-                    <span style="color:#a00;font-weight:bold">{{localize "MM3.NP.Acima"}} {{limitesNP.count}}</span>
+                    <span class="mm3-bad">{{localize "MM3.NP.Acima"}} {{limitesNP.count}}</span>
                 {{else}}
-                    <span style="color:#060;font-weight:bold"><i class="fas fa-check"></i> {{localize "MM3.NP.Tudo"}}</span>
+                    <span class="mm3-ok"><i class="fas fa-check"></i> {{localize "MM3.NP.Tudo"}}</span>
                 {{/if}}
             </p>
             {{#each limitesNP.groups}}
@@ -14,7 +14,7 @@
             <table style="width:100%;border-collapse:collapse">
                 <tbody>
                     {{#each rows}}
-                    <tr style="{{#if over}}background:rgba(200,0,0,0.15);color:#a00;font-weight:bold{{/if}}">
+                    <tr class="{{#if over}}mm3-over-row{{/if}}">
                         <td style="padding:2px 4px">{{#if over}}<i class="fas fa-triangle-exclamation"></i> {{/if}}{{label}}</td>
                         <td style="padding:2px 4px;font-weight:normal;opacity:0.8">{{detail}}</td>
                         <td style="padding:2px 4px;text-align:right;white-space:nowrap">{{value}} / {{limit}}</td>

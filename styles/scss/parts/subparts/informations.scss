@@ -91,14 +91,19 @@ div {
                         }
                     }
 
-                    &.editor {
-                        border-top-style: dashed;
+                }
 
-                        &:last-of-type {
-                            border-bottom:1px solid;
-                            border-bottom-color: $color;
-                        }
-                    }
+                textarea.cpl-desc {
+                    width:100%;
+                    min-height:60px;
+                    resize:vertical;
+                    border:0px;
+                    border-top:1px dashed;
+                    border-bottom:1px solid $color;
+                    border-radius:0px;
+                    background:transparent;
+                    font-family:"Kalam";
+                    color:$color;
                 }
 
                 a.add {

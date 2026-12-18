@@ -122,7 +122,7 @@ function render(parent) {
   const active = activeKey(parent);
   const rows = configurations(parent).map(config => {
     const used = total(config.items);
-    const over = used > pool(parent) ? ' style="color:#a00"' : '';
+    const over = used > pool(parent) ? ' class="mm3-bad"' : '';
     const names = config.items.map(i => `<a data-action="edit" data-item="${i.id}">${esc(i.name)} <i class="fas fa-pen-to-square"></i></a>`).join(', ');
 
     return `<li>

@@ -39,6 +39,12 @@ body.mm3-dark div.personnage section.sheet-body div.informations div.complicatio
   border-bottom: 1px solid #d6dae1;
   color: #d6dae1;
 }
+body.mm3-dark .mm3-badge {
+  color: #2b2f36;
+}
+body.mm3-dark .mm3-cond-ico {
+  background: #d0d4da;
+}
 body.mm3-dark div.personnage section.sheet-body div.informations div.complications a.add {
   border-bottom: 2px solid #121418;
   border-color: #5a616d;
@@ -1934,6 +1940,28 @@ body.mm3-dark .chat-message :not(h4.rank):not(h4.rank *):not(h4.formula):not(h4.
 }
 body.mm3-dark .chat-message a {
   color: #ffd75e;
+}
+
+/* Avisos de limite, condições e contadores: vermelho e verde mais claros no fundo escuro */
+body.mm3-dark .mm3-bad,
+body.mm3-dark .mm3-over-row {
+  color: #ff8a80;
+}
+body.mm3-dark .mm3-ok {
+  color: #81c995;
+}
+body.mm3-dark .mm3-cond-resumo {
+  border-color: #ff8a80;
+}
+body.mm3-dark .mm3-over-row {
+  background: rgba(255, 90, 80, 0.18);
+}
+body.mm3-dark .mm3-badge {
+  background: #d9453a;
+  color: #fff;
+}
+body.mm3-dark div.personnage section.sheet-body div.informations div.complications textarea.cpl-desc {
+  background: transparent;
 }
 
 /* Aba ativa um pouco mais clara */
