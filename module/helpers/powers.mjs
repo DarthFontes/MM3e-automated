@@ -2,7 +2,7 @@
  * Bouton "Poderes" : jets et calculs propres aux effets qui ne sont ni une attaque,
  * ni un bonus, ni un déplacement. Les effets narratifs affichent un rappel.
  */
-import { EFFECT_ACTIONS } from "./power-effects.mjs";
+import { EFFECT_ACTIONS, distanceText } from "./power-effects.mjs";
 import { getDices, setStatus } from "./common.mjs";
 import { modValue } from "./modifiers-list.mjs";
 import { POWERS } from "./powers-list.mjs";
@@ -201,7 +201,15 @@ const ACTIONS = {
   comunicacao:info('PorteeInfo'),
   imortalidade:async (actor, item) => say(actor, item.name, [t('Retour', {rank:Math.max(0, 19-rankOf(item))})]),
   moverObjeto:async (actor, item) => (await import("./effects-extra.mjs")).moveObject(actor, item),
-  alongamento:info('AlongamentoInfo'),
+  // Tamanho normal é -2: a graduação do efeito soma a ele na tabela de distâncias
+  alongamento:async (actor, item) => say(actor, item.name, [t('AlongamentoInfo', {rank:rankOf(item), reach:distanceText(rankOf(item)-2)})]),
+  membrosExtras:async (actor, item) => say(actor, item.name, [t('MembrosInfo', {rank:rankOf(item), bonus:Math.min(rankOf(item), 5)})]),
+  morfar:async (actor, item) => say(actor, item.name, [t('MorfarInfo', {forms:t(`Morfar${Math.max(1, Math.min(4, rankOf(item)))}`)})]),
+  sentidos:async (actor, item) => {
+    const marked = Object.entries(item.getFlag(SCOPE, 'sentidos') ?? {}).filter(([, on]) => on).map(([id]) => game.i18n.localize(`MM3.SENTIDOS.${id}`));
+
+    await say(actor, item.name, [marked.length ? t('SentidosInfo', {list:marked.join('; ')}) : t('SentidosNenhum')]);
+  },
 };
 
 // Lido na hora do clique: os módulos se importam em círculo

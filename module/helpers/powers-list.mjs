@@ -3,7 +3,7 @@ export const POWERS = [
   'absorcao', 'alongamento', 'ambiente', 'camuflagem', 'caracteristica', 'compreender', 'comunicacao', 'controleSorte',
   'controleElemento', 'criar', 'deflexao', 'duplicacao', 'formaAlternativa', 'ilusao', 'imitar', 'imortalidade',
   'intangibilidade', 'invisibilidade', 'invocar', 'leituraMental', 'membrosExtras', 'metamorfo', 'morfar', 'moverObjeto',
-  'movimento', 'nulificar', 'poderCarga', 'rapidez', 'sentidos', 'sentidoRemoto', 'teleporte', 'transformacao',
+  'movimento', 'nulificar', 'poderCarga', 'rapidez', 'sentidos', 'sentidoRemoto', 'supervelocidade', 'teleporte', 'transformacao',
 ];
 
 // Effets Variable : le menu et la réserve de points sont partagés

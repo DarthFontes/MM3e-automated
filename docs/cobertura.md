@@ -18,7 +18,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 |---|---|---|
 | Absorção de Energia | ✅ Automático | Escolha a característica no poder: ela sobe sozinha quando você é alvo e cai 1 por turno. |
 | Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
-| Alongamento | 🟡 Parcial | Estica o corpo; +1 por graduação para agarrar (somado em Agarrar). |
+| Alongamento | ✅ Automático | +1 por graduação para agarrar; o botão Poderes mostra o alcance do corpo esticado. |
 | Ambiente | ✅ Automático | Impedir movimento, visibilidade e luz aplicados na área, que segue o token. Calor e frio são lembrete. |
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
 | Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
@@ -52,9 +52,9 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
 | Leitura Mental | ✅ Automático | Teste oposto por Vontade contra o alvo marcado. |
 | Magia | ✅ Automático | Rajada mágica à distância. |
-| Membros Extras | 🟡 Parcial | Membros adicionais; até +5 para agarrar (somado em Agarrar). |
+| Membros Extras | ✅ Automático | Até +5 para agarrar; o botão Poderes mostra os membros inábeis. |
 | Metamorfo | ✅ Automático | Formas salvas e cópia das características físicas do alvo. Vantagens são manuais. |
-| Morfar | 🟡 Parcial | +20 para se disfarçar (aparece em Enganação). |
+| Morfar | ✅ Automático | +20 em Enganação para se disfarçar; o botão Poderes mostra as formas permitidas pela graduação. |
 | Mover Objeto | ✅ Automático | Erguer, arremessar, agarrar, derrubar e desarmar à distância. |
 | Movimento | 🟡 Parcial | Queda Segura e Deslizar aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
 | Natação | ✅ Automático | Linha de deslocamento |
@@ -71,7 +71,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe. A visão em si não é deslocada. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |
-| Supervelocidade | 🟡 Parcial | +4 de iniciativa por graduação e velocidade enquanto ativo. |
+| Supervelocidade | ✅ Automático | +4 de iniciativa por graduação, linha de velocidade e Rapidez pelo botão Poderes. |
 | Teleporte | ✅ Automático | Clique no destino dentro do alcance; estendido deixa tonto e vulnerável. Portal e passageiros ficam com a mesa. |
 | Transformação | ✅ Automático | Limite de massa e teste de Esquiva para itens segurados. |
 | Variável | ✅ Automático | Botão Configurações na linha do poder: menu (montado no construtor, com a reserva) e montagem na hora, com limite da reserva; limites de NP não são conferidos |

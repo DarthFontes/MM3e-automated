@@ -457,7 +457,7 @@ async function controleElemento(actor, item) {
   await say(actor, item.name, lines, [a, d]);
 }
 
-export const EFFECT_ACTIONS = {teleporte, intangibilidade, criar, ambiente, movimento, rapidez, poderCarga, sentidoRemoto, transformacao, controleElemento};
+export const EFFECT_ACTIONS = {teleporte, intangibilidade, criar, ambiente, movimento, rapidez, supervelocidade:rapidez, poderCarga, sentidoRemoto, transformacao, controleElemento};
 
 export function registerPowerEffects() {
   Hooks.once('ready', () => game.socket.on(SOCKET, async data => {
