@@ -1,12 +1,5 @@
-## 2. Ataques automáticos
-
-- [ ] Modelos extras: Armadilha, Sono, Sufocamento, Controle Mental, Pasmar, Golpe, Rajada Mental, Aura, Controle de Energia, Magia. Cada um deve criar o ataque certo.
-- [ ] Mudar o modelo de um poder já criado: o ataque se ajusta sem duplicar.
-
 ## 3. Aflições
 
-- [ ] Criar Aflição: escolher os graus no poder.
-- [ ] Acertar e falhar no teste de resistência: o alvo recebe as condições do grau.
 - [ ] Passar de turno: o alvo faz o teste de recuperação.
 - [ ] Aflições com graus fixos (Sono, Pasmar etc.): recuperação conforme o modelo.
 
@@ -18,7 +11,6 @@
 
 ## 5. Manobras de combate (dentro das perícias)
 
-- [ ] Não há mais botão Manobras no topo da ficha.
 - [ ] Clicar numa perícia de Combate Corpo a Corpo (ou na característica Luta): Agarrar, Derrubar, Desarmar e Mirar (perto) aparecem como usos; o total clicado é o bônus de ataque.
 - [ ] Combate à Distância (ou Destreza): Mirar (à distância).
 - [ ] Enganação: Fintar (e Finta Ágil), Zombar e Tontear. Intimidação: Desmoralizar, Assustar e Tontear.

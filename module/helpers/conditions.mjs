@@ -71,9 +71,40 @@ export async function canAct(actor) {
 
   const limit = limiting(actor);
 
-  if(limit) ui.notifications.info(t('Limitado', {name:actor.name, cond:statusName(limit), regra:t(limit)}));
+  if(!limit) return true;
+
+  ui.notifications.info(t('Limitado', {name:actor.name, cond:statusName(limit), regra:t(limit)}));
+
+  // No combate, no turno de quem está limitado: só uma ação por turno.
+  // Conta como ação cada uso de poder, ataque ou teste fora de defesa.
+  const used = countAction(actor);
+
+  if(used > 1) {
+    return Dialog.confirm({
+      title:statusName(limit),
+      content:`<p>${t('AcaoGasta', {name:foundry.utils.escapeHTML(actor.name), cond:statusName(limit)})}</p>`,
+      yes:() => true,
+      no:() => false,
+      defaultYes:false,
+    });
+  }
 
   return true;
+}
+
+// Ações já feitas no turno atual do personagem (0 fora do combate ou fora do turno dele)
+export function countAction(actor) {
+  const combat = game.combat;
+
+  if(!combat?.started || combat.combatant?.actor?.id !== actor.id) return 0;
+
+  const data = actor.getFlag(SCOPE, 'acoes');
+  const same = data && data.combat === combat.id && data.round === combat.round && data.turn === combat.turn;
+  const n = (same ? data.n : 0)+1;
+
+  actor.setFlag(SCOPE, 'acoes', {combat:combat.id, round:combat.round, turn:combat.turn, n:n});
+
+  return n;
 }
 
 /* ---------- Moribundo ---------- */

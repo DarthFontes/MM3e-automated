@@ -56,7 +56,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Metamorfo | ✅ Automático | Formas salvas e cópia das características físicas do alvo. Vantagens são manuais. |
 | Morfar | ✅ Automático | +20 em Enganação para se disfarçar; o botão Poderes mostra as formas permitidas pela graduação. |
 | Mover Objeto | ✅ Automático | Erguer, arremessar, agarrar, derrubar e desarmar à distância. |
-| Movimento | 🟡 Parcial | Queda Segura e Deslizar aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
+| Movimento | 🟡 Parcial | Queda Segura, Deslizar e Estabilidade (reduz a penalidade de velocidade de Ambiente) aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
 | Natação | ✅ Automático | Linha de deslocamento |
 | Nulificar | ✅ Automático | Ataque à distância, teste oposto e o efeito escolhido é desligado. |
 | Pasmar | ✅ Automático | Sobrecarrega um sentido do alvo. |
@@ -234,7 +234,7 @@ Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os constr
 | Vulnerável / Indefeso | ✅ Automático | Esquiva e Aparar pela metade / em 0; acerto contra Indefeso é crítico. |
 | Caído | ✅ Automático | −5 nos ataques corpo a corpo dele; contra ele +5 de perto e −5 à distância. |
 | Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Morto | ✅ Automático | Rolar uma ação pede confirmação (defesas rolam livres). |
-| Tonto, Compelido, Controlado | 🟡 Parcial | Aviso das ações limitadas; o limite não é contado. |
+| Tonto, Compelido, Controlado | ✅ Automático | Aviso das ações limitadas; no turno do personagem em combate, a segunda ação pede confirmação (poder, ataque ou teste, fora defesa). |
 | Moribundo | ✅ Automático | Fortitude CD 15 ao ganhar a condição e a cada rodada no turno dele; estabiliza com 2 graus, morre com 3 graus de falha somados. |
 | Impedido, Imóvel, Cego, Desatento | ✅ Automático | Impedido e Imóvel limitam o movimento; Cego e Desatento dão -5 nos ataques. Surdo é só lembrete |
 | Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
@@ -280,7 +280,8 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 
 | Regra | Situação | Observação |
 |---|---|---|
-| Queda | ✅ Automático | Calcula o Dano e gera o salvamento de Resistência; Queda Segura fica por conta da mesa |
+| Queda | ✅ Automático | Calcula o Dano e gera o salvamento de Resistência; Queda Segura zera o dano |
+| Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro e aplicam fadiga ou condição; fogo gera o salvamento de dano. Imunidades conferidas |
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |

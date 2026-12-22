@@ -11,11 +11,13 @@ import { syncAttaque } from "./attaques.mjs";
 import { syncDeplacement } from "./deplacements.mjs";
 import { MODIFIERS, modOfEntry, removableCost } from "./modifiers-list.mjs";
 import { reserveFor } from "./variable.mjs";
+import { listTraits } from "./sante.mjs";
 import { listFormas, listAreaDefesas, areaText } from "./area.mjs";
 
 const SCOPE = 'mm3e-automated';
 const CUSTOM = 'custom';
 const AUGMENTE = 'Augmente';
+const ENFRAQUECER = 'Enfaiblir';
 
 const t = (key, data) => data ? game.i18n.format(`MM3.CONSTRUTOR.${key}`, data) : game.i18n.localize(`MM3.CONSTRUTOR.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ''));
@@ -68,6 +70,8 @@ function stateOf(item) {
     mods:mods,
     forma:flags.attaqueOptions?.forma ?? 'explosao',
     defesa:flags.attaqueOptions?.defesa ?? 'esquive',
+    enfTrait:flags.enfaiblir?.trait ?? 'caracteristique.force',
+    enfSave:flags.enfaiblir?.save ?? 'vigueur',
     portee:item.system.portee,
   };
 }
@@ -151,6 +155,12 @@ function content(state, sheet=false) {
     <div class="form-group trait" style="${state.effect === AUGMENTE ? '' : 'display:none'}"><label>${t('Traco')}</label><select data-field="trait">
       ${traits.map(([p, label]) => `<option value="${p}" ${p === state.trait ? 'selected' : ''}>${esc(label)}</option>`).join('')}
     </select></div>
+    <div class="form-group enfraquecer" style="${state.effect === ENFRAQUECER ? '' : 'display:none'}"><label>${esc(game.i18n.localize('MM3.SANTE.Trait'))}</label><select data-field="enfTrait">
+      ${options(listTraits(), state.enfTrait)}
+    </select></div>
+    <div class="form-group enfraquecer" style="${state.effect === ENFRAQUECER ? '' : 'display:none'}"><label>${esc(game.i18n.localize('MM3.AFFLICTION.Resistance'))}</label><select data-field="enfSave">
+      ${options({vigueur:game.i18n.localize('MM3.DEFENSE.Vigueur'), volonte:game.i18n.localize('MM3.DEFENSE.Volonte')}, state.enfSave)}
+    </select></div>
     ${sheet ? '' : `<div class="form-group"><label>${esc(game.i18n.localize('MM3.POUVOIR.PORTEE.Label'))}</label><select data-field="portee">
       ${Object.entries(CONFIG.MM3.pouvoirs.portees).map(([id, key]) => `<option value="${id}" ${id === state.portee ? 'selected' : ''}>${esc(game.i18n.localize(key))}</option>`).join('')}
     </select></div>`}
@@ -195,6 +205,8 @@ function readState(html) {
     mods:mods,
     forma:field('forma').val() || 'explosao',
     defesa:field('defesa').val() || 'esquive',
+    enfTrait:field('enfTrait').val() || 'caracteristique.force',
+    enfSave:field('enfSave').val() || 'vigueur',
     portee:field('portee').val() || undefined,
   };
 }
@@ -205,6 +217,7 @@ function refresh(html, reserve=null) {
   const fixed = cost.fixed ? ` ${cost.fixed > 0 ? '+' : ''}${cost.fixed}` : '';
 
   html.find('.mm3-construtor .trait').toggle(state.effect === AUGMENTE);
+  html.find('.mm3-construtor .enfraquecer').toggle(state.effect === ENFRAQUECER);
 
   let specific = false;
 
@@ -352,6 +365,7 @@ async function createPower(actor, state, options={}) {
   if(entry?.deplacement) flags.deplacement = entry.deplacement;
   if(options.variable) flags.variable = options.variable;
   if('area' in state.mods) flags.attaqueOptions = {forma:state.forma, defesa:state.defesa};
+  if(state.effect === ENFRAQUECER) flags.enfaiblir = {trait:state.enfTrait, save:state.enfSave};
 
   const data = {
     name:state.name || (entry ? effectLabel(entry.id) : t('NovoPoder')),
@@ -426,6 +440,11 @@ async function editPower(item, state, previous, opts={}) {
   if('area' in state.mods) {
     update[`flags.${SCOPE}.attaqueOptions.forma`] = state.forma;
     update[`flags.${SCOPE}.attaqueOptions.defesa`] = state.defesa;
+  }
+
+  if(state.effect === ENFRAQUECER) {
+    update[`flags.${SCOPE}.enfaiblir.trait`] = state.enfTrait;
+    update[`flags.${SCOPE}.enfaiblir.save`] = state.enfSave;
   }
 
   // O alcance escolhido pelo usuário é mantido; só se refaz quando o efeito ou os modificadores de alcance mudam.

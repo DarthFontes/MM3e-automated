@@ -12,6 +12,7 @@
 import { ambientFor } from "./ambient.mjs";
 import { on } from "./conditions.mjs";
 import { speedCalc } from "./common.mjs";
+import { moveRank } from "./power-effects.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.MOVIMENTO.${key}`, data) : game.i18n.localize(`MM3.MOVIMENTO.${key}`);
@@ -39,7 +40,8 @@ export function speedOf(actor) {
   const extra = Number(actor.getFlag?.(SCOPE, 'esforco')?.velocidade) || 0;
 
   // Ambiente que impede o movimento: graduações de velocidade a menos
-  const slow = ambientFor(actor).slow;
+  // Estabilidade reduz essa penalidade em 1 por graduação
+  const slow = Math.max(0, ambientFor(actor).slow-moveRank(actor, 'estabilidade'));
 
   if(game.settings.get(SCOPE, 'speedcalculate') || extra) return Math.max(0, Number(speedCalc((Number(speed.rang) || 0)+extra-slow)) || 0);
 

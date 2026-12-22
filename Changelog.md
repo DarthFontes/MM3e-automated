@@ -1,3 +1,15 @@
+## Versão 1.58.5
+### Novidades
+- Botão Perigos no menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno, radiação e fogo, com o teste de Vigor e a CD do livro, a escada de fadiga e as imunidades.
+- Construtor de poderes: o efeito Enfraquecer agora tem as opções de característica afetada e de resistência (Vigor ou Vontade).
+- Estabilidade (efeito Movimento) reduz a penalidade de velocidade de Ambiente.
+- Quem está Tonto, Compelido ou Controlado recebe confirmação ao tentar uma segunda ação no mesmo turno.
+
+### Alterações
+- Removido o importador do Hero Lab.
+- Textos que estavam em inglês foram traduzidos para francês, espanhol e italiano.
+- Tema escuro com bordas e fundos corrigidos no chat e na janela Ligado.
+
 ## Versão 1.58.4
 ### Novidades
 - Efeito Sentidos completo: todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder.

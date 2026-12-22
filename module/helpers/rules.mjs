@@ -37,6 +37,11 @@ async function fall(actor) {
 
   if(!damage) return say(actor, t('Queda'), [t('SemDano')]);
 
+  return damageCard(actor, t('Queda'), damage, t('DanoCD', {damage:damage, dd:15+damage}));
+}
+
+// Cartão de dano com o botão de salvamento de Resistência (queda, fogo e outros perigos)
+export async function damageCard(actor, title, damage, flavor) {
   const token = actor.token ?? actor.getActiveTokens(false, true)[0];
   // Os mesmos dados que um ataque de Dano leva para o botão de salvamento
   const atk = {
@@ -48,12 +53,12 @@ async function fall(actor) {
     save:{dmg:{type:'robustesse', defense:15, effet:damage}},
   };
 
-  if(!token) return say(actor, t('Queda'), [t('DanoCD', {damage:damage, dd:15+damage})]);
+  if(!token) return say(actor, title, [flavor]);
 
   await ChatMessage.create({
     speaker:ChatMessage.getSpeaker({actor:actor}),
     content:await renderTemplate('systems/mm3e-automated/templates/roll/std.html', {
-      flavor:t('DanoCD', {damage:damage, dd:15+damage}),
+      flavor:flavor,
       isCombat:true,
       isSuccess:true,
       tgtName:token.name,
@@ -190,7 +195,7 @@ export async function canSwitchArray(actor, item) {
 
 /* ---------- Botão da ficha ---------- */
 
-const ACTIONS = {Queda:fall, Equipe:team, Contra:counter};
+const ACTIONS = {Queda:fall, Equipe:team, Contra:counter, Perigos:async actor => (await import("./hazards.mjs")).openHazards(actor)};
 
 export function openRules(actor) {
   new Dialog({
