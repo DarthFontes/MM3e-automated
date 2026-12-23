@@ -104,6 +104,16 @@
     </label>
     {{/each}}
 {{/if}}
+{{#if item.adaptacao}}
+    <label class="presetBonus">
+        <span>{{localize 'MM3.EFEITOS.AdaptacaoMov'}}</span>
+        <input type="checkbox" class="adaptopt" data-key="movimento" {{checked item.adaptacao.movimento}} />
+    </label>
+    <label class="presetBonus">
+        <span>{{localize 'MM3.EFEITOS.AdaptacaoVis'}}</span>
+        <input type="checkbox" class="adaptopt" data-key="visibilidade" {{checked item.adaptacao.visibilidade}} />
+    </label>
+{{/if}}
 {{#if item.movimentos}}
     {{#each item.movimentos}}
     <label class="presetBonus">

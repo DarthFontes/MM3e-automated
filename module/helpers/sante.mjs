@@ -342,13 +342,15 @@ export async function endTurn(actor) {
   await regenerate(actor, 1);
 }
 
-// Hors combat : une minute vaut dix rounds
+// Hors combat : une minute vaut dix rounds. Aflições (doença, veneno): um teste de recuperação por minuto.
 export async function passMinute(actor) {
   await restoreWeaken(actor, 10);
   await regenerate(actor, 10);
+
+  if((actor.getFlag(SCOPE, 'afflictions') ?? []).length) await (await import("./afflictions.mjs")).recoverAfflictions(actor);
 }
 
-export const needsTime = actor => !!(actor.getFlag(SCOPE, 'affaibli') ?? []).length || (regeneration(actor) > 0 && injured(actor));
+export const needsTime = actor => !!(actor.getFlag(SCOPE, 'affaibli') ?? []).length || !!(actor.getFlag(SCOPE, 'afflictions') ?? []).length || (regeneration(actor) > 0 && injured(actor));
 
 /* ---------- Immunité ---------- */
 

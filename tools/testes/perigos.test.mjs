@@ -61,4 +61,32 @@ setDie(5);
 await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
 check(actor.ids(), ['stun'], 'doença: três graus sem condição no 3º usa a do 2º');
 
+// A doença fica registrada para o teste de recuperação (CD da doença, Vigor)
+actor = makeActor({defense:0});
+setDie(18);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+const record = actor.flags.afflictions[0];
+check([record.statuses, record.dc, record.defense, record.degre], [['slow'], 20, 'vigueur', 1], 'doença registrada para recuperação');
+
+// Passar um minuto faz o teste de recuperação: passou, a condição sai
+const { passMinute } = await import("../../module/helpers/sante.mjs");
+setDie(20);
+await passMinute(actor);
+check(actor.ids(), [], 'recuperou ao passar um minuto');
+check(actor.flags.afflictions, [], 'registro de aflição encerrado');
+
+// Falhou na recuperação: continua doente
+actor = makeActor({defense:0});
+setDie(18);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+setDie(2);
+await passMinute(actor);
+check(actor.ids(), ['slow'], 'falhou na recuperação: continua com a condição');
+
+// Terceiro grau: sem testes de recuperação
+actor = makeActor({defense:0});
+setDie(1);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', 'stun']});
+check((actor.flags.afflictions ?? []).length, 0, 'grau 3 não registra recuperação');
+
 finish('perigos');

@@ -56,7 +56,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Metamorfo | ✅ Automático | Formas salvas e cópia das características físicas do alvo. Vantagens são manuais. |
 | Morfar | ✅ Automático | +20 em Enganação para se disfarçar; o botão Poderes mostra as formas permitidas pela graduação. |
 | Mover Objeto | ✅ Automático | Erguer, arremessar, agarrar, derrubar e desarmar à distância. |
-| Movimento | 🟡 Parcial | Queda Segura, Deslizar e Estabilidade (reduz a penalidade de velocidade de Ambiente) aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
+| Movimento | 🟡 Parcial | Queda Segura, Deslizar, Estabilidade (reduz a penalidade de velocidade de Ambiente) e Adaptação ao Ambiente (uma graduação por ambiente do efeito Ambiente que impede o movimento ou reduz a visibilidade, marcado na aba Automação) aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
 | Natação | ✅ Automático | Linha de deslocamento |
 | Nulificar | ✅ Automático | Ataque à distância, teste oposto e o efeito escolhido é desligado. |
 | Pasmar | ✅ Automático | Sobrecarrega um sentido do alvo. |
@@ -281,7 +281,7 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 | Regra | Situação | Observação |
 |---|---|---|
 | Queda | ✅ Automático | Calcula o Dano e gera o salvamento de Resistência; Queda Segura zera o dano |
-| Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
+| Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha (com teste de Vigor de recuperação no fim de cada turno, ou um por clique em Passar um minuto) ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |

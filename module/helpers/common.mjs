@@ -2259,6 +2259,9 @@ export function loadEffectsContext(context) {
     ? sensesContext(context.item)
     : null;
   context.item.ligados = ligadoContext(context.item);
+  context.item.adaptacao = context.item.getFlag('mm3e-automated', 'preset') === 'movimento' && Number(context.item.getFlag('mm3e-automated', 'movimentos')?.adaptacao) > 0
+    ? {rank:Number(context.item.getFlag('mm3e-automated', 'movimentos').adaptacao), ...context.item.getFlag('mm3e-automated', 'adaptacao')}
+    : null;
   context.item.movimentos = context.item.getFlag('mm3e-automated', 'preset') === 'movimento'
     ? MOVES.map(id => ({id:id, label:`MM3.EFEITOS.Mov_${id}`, value:Number(context.item.getFlag('mm3e-automated', 'movimentos')?.[id]) || 0}))
     : null;
@@ -2317,6 +2320,14 @@ export function loadEffectsHTML(html, item, permanent=false, single=false) {
 
     await item.setFlag('mm3e-automated', `enfaiblir.${target.data('key')}`, target.val());
     await syncAttaque(item);
+  });
+
+  html.find('.adaptopt').change(async ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const target = $(ev.currentTarget);
+
+    await item.setFlag('mm3e-automated', `adaptacao.${target.data('key')}`, target.is(':checked'));
   });
 
   html.find('.movopt').change(async ev => {

@@ -367,3 +367,12 @@ Com o combate iniciado, no turno do personagem.
 
 - [ ] A aba **Importar** não existe mais na ficha, e o botão de importação no diretório de atores também não.
 - [ ] No tema escuro: cartões do chat (rolagem, dados do ataque) e a janela do Ligado legíveis, com bordas visíveis.
+
+## Recuperação de doenças e Adaptação ao Ambiente
+
+- [ ] Perigos → doença com Aflição e uma condição de 1º ou 2º grau: a condição entra no teste de Vigor de recuperação. Em combate, passar o turno do personagem rola o teste; passou, a condição sai.
+- [ ] Fora de combate, o botão Poderes → Passar um minuto rola um teste de recuperação por clique.
+- [ ] Doença no 3º grau: nenhum teste de recuperação.
+- [ ] Efeito Movimento com Adaptação ao Ambiente (graduação 1): a aba Automação mostra duas caixas (Ambiente que impede o movimento, Ambiente que reduz a visibilidade).
+- [ ] Marcar "impede o movimento" dentro de um Ambiente que reduz a velocidade: a velocidade do personagem não cai. Desmarcar: volta a cair.
+- [ ] Com graduação 1 e as duas caixas marcadas, só a primeira vale; com graduação 2, as duas valem.

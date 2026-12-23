@@ -5,7 +5,7 @@
  */
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
 import { hasImmunity, applyWeaken, listWeakenTraits } from "./sante.mjs";
-import { ETATS } from "./afflictions.mjs";
+import { ETATS, recordAffliction } from "./afflictions.mjs";
 import { has } from "./advantages.mjs";
 import { degreesAgainst, damageCard } from "./rules.mjs";
 
@@ -107,7 +107,7 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
 
     await setStatus(actor, id);
     lines.push(t('Aeroembolismo'), t('Fica', {condition:statusName(id)}));
-  } else await sicken(actor, lines, {title, degrees, difference:dd-roll.total, rank, options});
+  } else await sicken(actor, lines, {title, kind, dd, degrees, difference:dd-roll.total, rank, options});
 
   if(hazard.freq) lines.push(t('Frequencia'));
 
@@ -115,7 +115,7 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
 }
 
 // Doença, veneno e radiação: Aflição (condições por grau de falha) ou Enfraquecer (pontos perdidos)
-async function sicken(actor, lines, {title, degrees, difference, rank, options}) {
+async function sicken(actor, lines, {title, kind, dd, degrees, difference, rank, options}) {
   if(options.effect === 'enfraquecer' && options.trait) {
     await applyWeaken(actor, options.trait, Math.max(1, difference), Math.max(1, rank));
     lines.push(t('Enfraqueceu', {kind:title.toLowerCase()}));
@@ -136,6 +136,10 @@ async function sicken(actor, lines, {title, degrees, difference, rank, options})
   if(chosen) {
     await setStatus(actor, chosen);
     lines.push(t('Fica', {condition:statusName(chosen)}));
+
+    // O alvo testa Vigor de novo no fim de cada turno (ou a cada minuto, fora de combate) até se recuperar
+    await recordAffliction(actor, {_id:`perigo-${kind}`, exc:{cumulativo:true}, save:{affliction:{type:'vigueur'}}}, [chosen], dd, level);
+    lines.push(t('Recuperacao'));
   }
 }
 
