@@ -36,7 +36,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Criar | ✅ Automático | Coloca na cena um objeto atacável com Resistência (e Impenetrável). Cobertura e aprisionamento ficam com a mesa. |
 | Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |
 | Dano | ✅ Automático | Cria o ataque |
-| Deflexão | ✅ Automático | Botão Defletir nos ataques à distância diretos acertados: rola a Deflexão (mínimo 11 no dado) contra o ataque. Com o extra Reflexão, o ataque defletido pode ser refletido (e redirecionado). A distância até o alvo do ataque dá -2 (médio) ou -5 (longo), com o alcance da graduação de Deflexão; além do longo, não defletem. Se a deflexão der certo, os botões de resistência da mensagem do ataque somem para todos. |
+| Deflexão | ✅ Automático | Botão Defletir nos ataques à distância diretos acertados: rola a Deflexão (mínimo 11 no dado) contra o ataque. Com o extra Reflexão, o ataque defletido pode ser refletido (e redirecionado). A distância até o alvo do ataque dá -2 (médio) ou -5 (longo), com o alcance da graduação de Deflexão; além do longo, não defletem. Havendo mais de um personagem seu com Deflexão ligada, o botão pergunta quem defende. Se a deflexão der certo, os botões de resistência da mensagem do ataque somem para todos. |
 | Duplicação | ✅ Automático | Cria uma cópia do personagem (exige permissão de criar atores). |
 | Encolhimento | ✅ Automático | Sem velocidade e tamanho |
 | Enfraquecer | ✅ Automático | Habilidades, defesas, perícias (2 graduações por ponto) e um poder do alvo (a graduação cai e volta junto com os pontos) |

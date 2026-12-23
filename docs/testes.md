@@ -22,10 +22,10 @@
 
 ## 6. Saúde
 
-- [ ] **Enfraquecer:** escolher a característica ou defesa; o valor cai e se recupera um ponto por turno.
+- [ ] **Enfraquecer:** no construtor, escolher a característica, defesa, perícia ou "um poder do alvo" e a resistência (Vigor ou Vontade); o valor cai e se recupera um ponto por turno.
 - [ ] **Cura:** botão Poderes → Curar cura o alvo marcado; remove a pior condição por grau. Passar um minuto também fica no botão Poderes.
 - [ ] **Regeneração:** remove penalidades e condições com o tempo (passar de turno e passar um minuto).
-- [ ] **Imunidade:** crítico, Vigor, Vontade, Resistência e por descritor; o alvo imune recebe a mensagem e não sofre.
+- [ ] **Imunidade:** crítico, Vigor, Vontade, Resistência e por descritor; o alvo imune recebe a mensagem e não sofre. Veja também a seção Imunidade e Reflexão.
 
 ## 7. Poder Variável
 
@@ -179,7 +179,7 @@
 - [ ] Caído atacando corpo a corpo: −5. Atacar um alvo Caído: +5 de perto, −5 à distância.
 - [ ] Acertar um alvo Indefeso: o acerto vira crítico (a não ser que ele seja imune a crítico).
 - [ ] Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Moribundo ou Morto: rolar perícia/ataque/poder pede confirmação. O teste de defesa rola direto.
-- [ ] Tonto, Compelido ou Controlado: rola normal, com aviso das ações limitadas.
+- [ ] Tonto, Compelido ou Controlado: rola normal, com aviso das ações limitadas. Veja também a seção Limite de ações.
 - [ ] Aplicar Moribundo: o teste de Fortitude CD 15 sai na hora. Dois graus de sucesso estabilizam; falhas somam e, com 3 graus, o personagem fica Morto.
 - [ ] Em combate, o Moribundo rola de novo no turno dele. Com Duro de Matar, estabiliza sem rolar.
 - [ ] Manobras (Agarrar, Derrubar, Desarmar e as opostas) também sofrem as penalidades e o Caído dos dois lados.
@@ -230,9 +230,8 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 
 ## 19. Geral
 
-- [ ] Outros idiomas: trocar para inglês e conferir que os textos aparecem sem chaves cruas (`MM3.…`).
+- [ ] Outros idiomas: trocar para inglês, francês, espanhol e italiano e conferir que os textos aparecem sem chaves cruas (`MM3.…`) nem em inglês onde não deveria.
 - [ ] Ator do tipo veículo e QG continuam abrindo normalmente.
-- [ ] Importar um personagem antigo do sistema original (se houver) e conferir que nada quebra.
 - [ ] Console sem erros durante todo o teste.
 
 ## Conhecidos e limitações
@@ -303,3 +302,68 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 - [ ] Atacar um quartel-general não dá erro (CD 10, teste de Resistência)
 - [ ] Arma de veículo rola ataque; arma de área pede Esquiva com CD 10 + Área
 - [ ] Arrastar um veículo para a ficha do personagem pergunta os pontos e cria o equipamento
+
+## Limite de ações (Tonto, Compelido, Controlado)
+
+Com o combate iniciado, no turno do personagem.
+
+- [ ] Personagem Tonto usa um poder: aparece o aviso das ações limitadas, sem pedir confirmação.
+- [ ] Ele usa uma segunda coisa diferente (outro poder, outro ataque ou uma perícia): pede confirmação; recusar cancela.
+- [ ] Repetir a mesma ação (clicar de novo no mesmo poder ou ataque) não pede confirmação.
+- [ ] Teste de defesa nunca pede.
+- [ ] No turno seguinte, a contagem zera. Fora do combate ou fora do turno dele, nunca pede.
+
+## Perigos (botão Regras → Perigos)
+
+- [ ] A janela lista calor, frio, fome e sede, sufocamento, vácuo, doença, veneno, radiação e fogo.
+- [ ] Calor ou frio: o teste de Vigor sai com CD 10 mais os testes anteriores; falhar deixa Fatigado, depois Exausto, Incapacitado e Moribundo (a condição nova substitui a anterior).
+- [ ] Passar no teste: nada muda. A mensagem repete a frequência dos testes.
+- [ ] Sufocamento: mostra por quantas rodadas segura o fôlego (10 mais o dobro do Vigor); falhar deixa Incapacitado e, na falha seguinte, Moribundo.
+- [ ] Vácuo (CD 20): um grau de falha deixa Atordoado; dois ou mais, Incapacitado.
+- [ ] Personagem com a Imunidade certa (ex.: calor, frio, vácuo, suporte vital): a mensagem diz que é imune e não rola.
+- [ ] Tolerância Maior: +5 automático em calor, frio, fome e sufocamento (aparece na mensagem). O campo de bônus soma Tratamento ou outro valor.
+- [ ] Doença, veneno e radiação com Aflição: a condição do grau de falha é aplicada e as dos graus menores saem; sem condição escolhida, só mostra os graus de falha.
+- [ ] Doença, veneno e radiação com Enfraquecer: o personagem perde pontos da característica escolhida (veja a ficha).
+- [ ] Fogo: sai o cartão de dano com o botão de Resistência (CD 15 mais a graduação).
+
+## Deflexão, Refletir e Imunidade com Reflexão
+
+- [ ] Atacar à distância um personagem (ou aliado) com o poder Deflexão ligado: o botão **Defletir** aparece na mensagem do ataque para o dono da Deflexão.
+- [ ] Defletir com sucesso (resultado maior que o ataque): a mensagem do ataque perde os botões de resistência e mostra "Ataque defletido". Em outro cliente aberto, o mesmo.
+- [ ] Defletir sem sucesso: nada muda, o ataque acerta normalmente.
+- [ ] Atacante em distância média: -2 na deflexão; longa: -5; além da longa: avisa que está fora de alcance e não rola.
+- [ ] Mais de um personagem seu com Deflexão ligada: o botão pergunta quem defende (o alvo vem marcado).
+- [ ] Deflexão com o extra Reflexão e sucesso: aparece a mensagem com o botão **Refletir o ataque**; o botão rola um ataque normal contra o atacante.
+- [ ] Deflexão com Redirecionar e outro alvo marcado: o ataque refletido vai contra o alvo marcado.
+- [ ] Imunidade (ex.: veneno) com o extra Reflexão: ao ser atacado por algo a que é imune, a mensagem de imunidade tem o botão **Refletir o ataque**.
+- [ ] Contra um ataque de área, o ataque refletido vira um ataque comum contra um só alvo.
+- [ ] Sem o extra Reflexão, nenhum desses botões aparece. Só o dono do personagem vê o Refletir.
+
+## Imunidade e Sentidos (1.58.4)
+
+- [ ] Imunidade: a ficha do poder agrupa as opções por custo; só pede o descritor onde o livro exige; a graduação do poder acompanha a soma.
+- [ ] Imunidade por descritor (também os da lista do poder atacante): veneno, doença, envelhecimento, sufocamento e suporte vital.
+- [ ] Sentidos: todas as opções do livro, com quantidade e total de graduações usadas contra a graduação do poder.
+- [ ] Sentidos no ataque: acurado, ultravisão e visão na penumbra, penetra camuflagem e infravisão mudam as penalidades de camuflagem e escuridão.
+- [ ] Botão Poderes do Sentidos: teste de Percepção com a penalidade de distância, Sentido de Perigo e Rastrear.
+
+## Ligado e Efeito Alternativo no mesmo poder
+
+- [ ] No poder com Ligado, o botão **Montar** abre o menu e bloqueia o que as regras proíbem (Alternativos diferentes, alcance diferente, o mesmo efeito ligado a si mesmo).
+- [ ] Usar um efeito ligado sozinho é bloqueado; usar o principal dispara todos juntos com um resumo.
+- [ ] Salvamentos do mesmo tipo usam o mesmo dado.
+
+## Movimento: Estabilidade
+
+- [ ] Efeito Movimento com **Estabilidade** (graduação 1 ou mais) dentro de um Ambiente que impede o movimento: a velocidade perde graduações a menos (1 por graduação de Estabilidade).
+
+## Enfraquecer em perícias e poderes
+
+- [ ] Enfraquecer escolhendo uma perícia: cada ponto perdido tira 2 graduações dela; a rolagem da perícia usa o valor menor.
+- [ ] Enfraquecer escolhendo "um poder do alvo": quem aplica escolhe o poder; a graduação cai e volta 1 por rodada, e inteira ao acabar.
+- [ ] Ao enfraquecer um poder, o custo dele na ficha cai enquanto estiver enfraquecido (esperado).
+
+## Importador e janelas novas
+
+- [ ] A aba **Importar** não existe mais na ficha, e o botão de importação no diretório de atores também não.
+- [ ] No tema escuro: cartões do chat (rolagem, dados do ataque) e a janela do Ligado legíveis, com bordas visíveis.

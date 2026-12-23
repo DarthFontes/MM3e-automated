@@ -1,9 +1,9 @@
-import { makeActor, check, finish, chat, setDie } from "./preparo.mjs";
+import { makeActor, check, finish, chat, setDie, dialogAnswers } from "./preparo.mjs";
 
 // A cena de mentira: o atacante e o alvo do ataque
 globalThis.canvas = {scene:{tokens:{find:fn => [{id:'origem', actor:{uuid:'Actor.atacante'}}, {id:'alvo', actor:{uuid:'Actor.alvo'}}].find(fn)}}};
 
-const { deflect, deflectOutcome, deflectRange, deflector, deflectedBy } = await import("../../module/helpers/talents-combat.mjs");
+const { deflect, deflectOutcome, deflectRange, deflector, deflectedBy, chooseGuard } = await import("../../module/helpers/talents-combat.mjs");
 
 // Faixas de alcance da Deflexão (graduação 8: 60 m, 120 m e 240 m)
 check(deflectRange(8, 60), {penalty:0, out:false}, 'curto');
@@ -75,5 +75,14 @@ check(chat.at(-1).flags, undefined, 'falha não marca nada');
 // Quem lê o chat descobre se o ataque foi defletido
 const messages = [{id:'a', flags:{}}, {id:'b', flags:{'mm3e-automated':{defletido:'a'}}}];
 check([deflectedBy(messages, 'a'), deflectedBy(messages, 'b')], [true, false], 'ataque defletido é reconhecido');
+
+// Escolha de quem defende: nenhum, um só (direto) ou vários (o jogador escolhe)
+const tokens = [{id:'t1', name:'Ana', actor:{}}, {id:'t2', name:'Bia', actor:{}}];
+check(await chooseGuard([], 't1'), null, 'ninguém com Deflexão');
+check((await chooseGuard([tokens[0]], 't2')).id, 't1', 'um só defende sem perguntar');
+dialogAnswers.push('t2');
+check((await chooseGuard(tokens, 't1')).id, 't2', 'com vários, vale a escolha');
+dialogAnswers.push(undefined);
+check(await chooseGuard(tokens, 't1'), null, 'cancelar não defende');
 
 finish('deflexao');

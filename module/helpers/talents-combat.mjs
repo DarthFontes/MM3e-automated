@@ -207,6 +207,21 @@ async function interpose(data, actor) {
 // Poder Deflexão ligado de um personagem (o seu ou o de quem defende os outros)
 export const deflector = actor => [...actor?.items ?? []].find(i => i.type === 'pouvoir' && i.getFlag(SCOPE, 'preset') === 'deflexao' && i.system.activate) ?? null;
 
+// Quem defende: um só personagem com Deflexão ligada defende direto; havendo vários, o jogador escolhe (o alvo vem marcado)
+export async function chooseGuard(guards, targetId) {
+  if(guards.length <= 1) return guards[0] ?? null;
+
+  const rows = guards.map(tk => `<option value="${tk.id}" ${tk.id === targetId ? 'selected' : ''}>${esc(tk.name ?? tk.actor?.name)}</option>`).join('');
+  const id = await Dialog.prompt({
+    title:t('Defletir'),
+    content:`<div class="form-group"><label>${t('QuemDefende')}</label><select name="guard">${rows}</select></div>`,
+    callback:html => html.find('[name="guard"]').val(),
+    rejectClose:false,
+  });
+
+  return guards.find(tk => tk.id === id) ?? null;
+}
+
 // Alcance da Deflexão (graduação x 7,5 m curto, x 15 m médio, x 30 m longo): -2 no médio, -5 no longo, nada além
 export function deflectRange(rank, metres) {
   if(metres <= rank*7.5) return {penalty:0, out:false};
@@ -452,9 +467,15 @@ function buttonsFor(data, message) {
 
     // Deflexão: ataque à distância direto; quem tem o poder ligado, o alvo ou outro personagem seu
     if(direct && atk.type === 'combatdistance' && data.total) {
-      const guard = canvas.scene.tokens.find(tk => tk.actor?.isOwner && tk.actor.uuid !== data.actor && deflector(tk.actor));
+      const guards = canvas.scene.tokens.filter(tk => tk.actor?.isOwner && tk.actor.uuid !== data.actor && deflector(tk.actor));
 
-      if(guard) list.push(['Defletir', () => deflect(data, guard.actor, deflector(guard.actor), {token:guard, messageId:message?.id})]);
+      if(guards.length) {
+        list.push(['Defletir', async () => {
+          const guard = await chooseGuard(guards, data.target);
+
+          if(guard) await deflect(data, guard.actor, deflector(guard.actor), {token:guard, messageId:message?.id});
+        }]);
+      }
     }
 
     if(direct) {

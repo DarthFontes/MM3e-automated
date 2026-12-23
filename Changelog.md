@@ -9,6 +9,7 @@
 - Deflexão: botão Defletir nos ataques à distância acertados, com a penalidade de distância do livro e Reflexão e Redirecionar quando o poder tem esses extras.
 - Estabilidade (efeito Movimento) reduz a penalidade de velocidade de Ambiente.
 - Quem está Tonto, Compelido ou Controlado recebe confirmação ao tentar uma segunda ação diferente no mesmo turno; repetir a mesma ação não conta.
+- Defletir pergunta quem defende quando há mais de um personagem com Deflexão ligada.
 - Deflexão bem-sucedida esconde os botões de resistência da mensagem do ataque.
 
 ### Alterações
