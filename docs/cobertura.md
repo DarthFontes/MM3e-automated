@@ -39,7 +39,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Deflexão | ✅ Automático | Role a defesa por um aliado ou por você (mínimo 11 no dado). |
 | Duplicação | ✅ Automático | Cria uma cópia do personagem (exige permissão de criar atores). |
 | Encolhimento | ✅ Automático | Sem velocidade e tamanho |
-| Enfraquecer | ✅ Automático | Habilidades e defesas; perícias e poderes não |
+| Enfraquecer | ✅ Automático | Habilidades, defesas, perícias (2 graduações por ponto) e um poder do alvo (a graduação cai e volta junto com os pontos) |
 | Escavação | ✅ Automático | Linha de deslocamento |
 | Forma Alternativa | ✅ Automático | Formas salvas no botão Variável, trocadas com Ativar. |
 | Golpe | ✅ Automático | Dano corpo-a-corpo somado à Força. |

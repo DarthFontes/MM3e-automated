@@ -1,5 +1,5 @@
 import { speedCalc } from '../../helpers/common.mjs';
-import { weakened } from "../../helpers/sante.mjs";
+import { weakened, weakenedSkill } from "../../helpers/sante.mjs";
 import { isSurcharge } from '../../helpers/common-model-management.mjs';
 import { getFullCarac } from '../../helpers/common.mjs';
 
@@ -723,7 +723,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                     });
 
                     Object.defineProperty(cList[list], 'total', {
-                        value: isSurcharge(Math.max(currentCmp.surcharge, surchargeRanksValue), getCarac, cList[list].rang, cList[list].autre, currentCmp.bonuses, ranksValue),
+                        value: weakenedSkill(this.actor, c, isSurcharge(Math.max(currentCmp.surcharge, surchargeRanksValue), getCarac, cList[list].rang, cList[list].autre, currentCmp.bonuses, ranksValue), cList[list].rang),
                     });
                 }
             } else {
@@ -734,7 +734,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                 });
 
                 Object.defineProperty(currentCmp, 'total', {
-                    value: isSurcharge(Math.max(currentCmp.surcharge, surchargeRanksValue), this.caracteristique[getFullCarac(dataCmp.car)].total, currentCmp.rang, currentCmp.autre, currentCmp.bonuses, ranksValue),
+                    value: weakenedSkill(this.actor, c, isSurcharge(Math.max(currentCmp.surcharge, surchargeRanksValue), this.caracteristique[getFullCarac(dataCmp.car)].total, currentCmp.rang, currentCmp.autre, currentCmp.bonuses, ranksValue), currentCmp.rang),
                 });
             }
         }

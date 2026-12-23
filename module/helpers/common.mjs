@@ -11,7 +11,7 @@ import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
 import { ligadoContext, openLigado, postLinked, blockedAlone, groupStamp, sharedDie, rememberDie } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
-import { applyWeaken, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
+import { applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
@@ -2238,7 +2238,7 @@ export function loadEffectsContext(context) {
   context.item.attaqueOptions = context.item.attaqueSelected ? getOptions(context.item) : null;
   context.item.enfaiblir = context.item.attaqueSelected.startsWith('enfaiblir') ? {
     ...getWeaken(context.item),
-    traits:listTraits(),
+    traits:listWeakenTraits(),
     saves:{vigueur:game.i18n.localize('MM3.DEFENSE.Vigueur'), volonte:game.i18n.localize('MM3.DEFENSE.Volonte')},
   } : null;
   context.item.immunite = context.item.getFlag('mm3e-automated', 'preset') === 'immunite' ? {

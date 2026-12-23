@@ -11,7 +11,7 @@ import { syncAttaque } from "./attaques.mjs";
 import { syncDeplacement } from "./deplacements.mjs";
 import { MODIFIERS, modOfEntry, removableCost } from "./modifiers-list.mjs";
 import { reserveFor } from "./variable.mjs";
-import { listTraits } from "./sante.mjs";
+import { listWeakenTraits } from "./sante.mjs";
 import { listFormas, listAreaDefesas, areaText } from "./area.mjs";
 
 const SCOPE = 'mm3e-automated';
@@ -156,7 +156,7 @@ function content(state, sheet=false) {
       ${traits.map(([p, label]) => `<option value="${p}" ${p === state.trait ? 'selected' : ''}>${esc(label)}</option>`).join('')}
     </select></div>
     <div class="form-group enfraquecer" style="${state.effect === ENFRAQUECER ? '' : 'display:none'}"><label>${esc(game.i18n.localize('MM3.SANTE.Trait'))}</label><select data-field="enfTrait">
-      ${options(listTraits(), state.enfTrait)}
+      ${options(listWeakenTraits(), state.enfTrait)}
     </select></div>
     <div class="form-group enfraquecer" style="${state.effect === ENFRAQUECER ? '' : 'display:none'}"><label>${esc(game.i18n.localize('MM3.AFFLICTION.Resistance'))}</label><select data-field="enfSave">
       ${options({vigueur:game.i18n.localize('MM3.DEFENSE.Vigueur'), volonte:game.i18n.localize('MM3.DEFENSE.Volonte')}, state.enfSave)}

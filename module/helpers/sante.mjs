@@ -18,8 +18,12 @@ const say = (actor, title, lines) => ChatMessage.create({
 const CARACS = ['force', 'endurance', 'agilite', 'dexterite', 'combativite', 'intelligence', 'sensibilite', 'presence'];
 const DEFENSES = ['esquive', 'parade', 'vigueur', 'robustesse', 'volonte'];
 
-const traitLabel = trait => {
+const traitLabel = (trait, actor=null) => {
   const [type, key] = trait.split('.');
+
+  // Perícia (competence.x) e poder (pouvoir, ou pouvoir.id de um poder do alvo)
+  if(type === 'competence') return game.i18n.localize(CONFIG.MM3.competences[key] ?? key);
+  if(type === 'pouvoir') return key ? (actor?.items.get(key)?.name ?? key) : t('PoderQualquer');
 
   return game.i18n.localize(type === 'defense' ? CONFIG.MM3.defenses[key] : CONFIG.MM3.caracteristiques[key]);
 };
@@ -30,7 +34,59 @@ export function listTraits() {
   return Object.fromEntries(list.map(trait => [trait, traitLabel(trait)]));
 }
 
-const ranksLost = (trait, points) => trait.startsWith('caracteristique.') ? Math.floor(points/2) : points;
+// Custo por graduação de um poder do personagem (pelo menos 1)
+const powerCost = item => Math.max(1, (Number(item?.system?.cout?.parrang) || 0)+(Number(item?.system?.cout?.modrang) || 0));
+
+// Pontos de poder perdidos viram graduações: característica custa 2 por graduação, perícia 1 por 2 graduações
+const ranksLost = (trait, points, actor=null) => {
+  if(trait.startsWith('caracteristique.')) return Math.floor(points/2);
+  if(trait.startsWith('competence.')) return points*2;
+  if(trait.startsWith('pouvoir.')) return Math.floor(points/powerCost(actor?.items.get(trait.split('.')[1])));
+
+  return points;
+};
+
+// Traços que o Enfraquecer escolhe: características, defesas, perícias e um poder do alvo
+export function listWeakenTraits() {
+  const skills = (CONFIG.MM3.LIST?.Competences ?? []).filter(c => c !== 'new').map(c => `competence.${c}`);
+
+  return Object.fromEntries([...Object.entries(listTraits()), ...[...skills, 'pouvoir'].map(trait => [trait, traitLabel(trait)])]);
+}
+
+// Perícia enfraquecida: perde 2 graduações por ponto, no máximo as que o personagem tem
+export function weakenedSkill(actor, skill, total, ranks) {
+  const entry = (actor?.getFlag?.(SCOPE, 'affaibli') ?? []).find(e => e.trait === `competence.${skill}`);
+
+  return entry ? total-Math.min(ranksLost(entry.trait, entry.points), Math.max(0, Number(ranks) || 0)) : total;
+}
+
+// Poder enfraquecido: a graduação do poder cai e volta aos poucos
+async function syncPower(actor, entry) {
+  const item = actor.items.get(entry.trait.split('.')[1]);
+
+  if(!item || entry.base === undefined) return;
+
+  await item.update({'system.cout.rang':Math.max(0, entry.base-Math.min(entry.base, ranksLost(entry.trait, entry.points, actor)))});
+}
+
+async function pickPower(actor) {
+  const powers = actor.items.filter(i => i.type === 'pouvoir' && i.system.special !== 'dynamique' && Number(i.system.cout?.rang) > 0);
+
+  if(!powers.length) {
+    ui.notifications.warn(t('SemPoder', {name:actor.name}));
+
+    return null;
+  }
+
+  const id = await Dialog.prompt({
+    title:t('Affaiblir'),
+    content:`<p><label>${t('PoderEscolher', {name:foundry.utils.escapeHTML(actor.name)})}</label> <select name="power">${powers.map(i => `<option value="${i.id}">${foundry.utils.escapeHTML(i.name)} (${i.system.cout.rang})</option>`).join('')}</select></p>`,
+    callback:html => html.find('[name="power"]').val(),
+    rejectClose:false,
+  });
+
+  return id ? `pouvoir.${id}` : null;
+}
 
 // Valeur après affaiblissement : -5 au plus bas pour une caractéristique, 0 pour une défense
 export function weakened(actor, trait, total) {
@@ -53,18 +109,32 @@ export function weakened(actor, trait, total) {
 
 // La différence entre le DD et le jet donne les points perdus, cumulés jusqu'au rang.
 export async function applyWeaken(actor, trait, difference, max) {
+  // Enfraquecer um poder: quem aplica escolhe qual poder do alvo perde graduações
+  if(trait === 'pouvoir') {
+    trait = await pickPower(actor);
+
+    if(!trait) return;
+  }
+
   const list = foundry.utils.deepClone(actor.getFlag(SCOPE, 'affaibli') ?? []);
   let entry = list.find(e => e.trait === trait);
 
   if(!entry) {
     entry = {trait:trait, points:0};
+
+    // Guarda a graduação de antes para devolvê-la
+    if(trait.startsWith('pouvoir.')) entry.base = Number(actor.items.get(trait.split('.')[1])?.system.cout.rang) || 0;
+
     list.push(entry);
   }
 
   entry.points = Math.max(entry.points, Math.min(entry.points+Math.min(difference, max), max));
 
   await actor.setFlag(SCOPE, 'affaibli', list);
-  await say(actor, t('Affaiblir'), [t('Perte', {trait:traitLabel(trait), points:entry.points})]);
+
+  if(trait.startsWith('pouvoir.')) await syncPower(actor, entry);
+
+  await say(actor, t('Affaiblir'), [t('Perte', {trait:traitLabel(trait, actor), points:entry.points})]);
 }
 
 export async function restoreWeaken(actor, points) {
@@ -74,9 +144,16 @@ export async function restoreWeaken(actor, points) {
 
   // Enquanto um Enfraquecer Progressivo continua, o traço não volta
   const held = (actor.getFlag(SCOPE, 'afflictions') ?? []).map(a => a.weaken).filter(Boolean);
-  const next = list.map(e => ({trait:e.trait, points:held.includes(e.trait) ? e.points : e.points-points})).filter(e => e.points > 0);
+  const next = list.map(e => ({...e, points:held.includes(e.trait) ? e.points : e.points-points})).filter(e => e.points > 0);
 
   await actor.setFlag(SCOPE, 'affaibli', next);
+
+  // Poderes: a graduação volta junto com os pontos (inteira quando acaba)
+  for(const e of list.filter(e => e.trait.startsWith('pouvoir.'))) {
+    const left = next.find(n => n.trait === e.trait);
+
+    await syncPower(actor, left ?? {...e, points:0});
+  }
 
   if(!next.length) await say(actor, t('Affaiblir'), [t('Recupere')]);
 }

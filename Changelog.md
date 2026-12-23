@@ -4,6 +4,7 @@
 - Construtor de poderes: o efeito Enfraquecer agora tem as opções de característica afetada e de resistência (Vigor ou Vontade).
 - A ficha do poder mostra as escolhas do efeito (Enfraquecer, Absorção, Imunidade, Sentidos...) assim que o efeito é trocado no construtor.
 - Perigos: doença, veneno e radiação aplicam a condição do grau de falha ou enfraquecem uma característica; campo de bônus (Tratamento) e +5 automático de Tolerância Maior contra calor, frio, fome e sufocamento.
+- Enfraquecer também afeta perícias e um poder do alvo (quem aplica escolhe o poder); a graduação do poder volta junto com os pontos.
 - Estabilidade (efeito Movimento) reduz a penalidade de velocidade de Ambiente.
 - Quem está Tonto, Compelido ou Controlado recebe confirmação ao tentar uma segunda ação no mesmo turno.
 

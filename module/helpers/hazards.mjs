@@ -4,7 +4,7 @@
  * Vigor com a CD certa e aplica a fadiga ou a condição do livro.
  */
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
-import { hasImmunity, applyWeaken, listTraits } from "./sante.mjs";
+import { hasImmunity, applyWeaken, listWeakenTraits } from "./sante.mjs";
 import { ETATS } from "./afflictions.mjs";
 import { has } from "./advantages.mjs";
 import { degreesAgainst, damageCard } from "./rules.mjs";
@@ -141,7 +141,7 @@ async function sicken(actor, lines, {title, degrees, difference, rank, options})
 
 export async function openHazards(actor) {
   const stateOptions = level => `<option value="">—</option>${ETATS[`d${level}`].map(id => `<option value="${id}">${statusName(id)}</option>`).join('')}`;
-  const traits = Object.entries(listTraits()).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
+  const traits = Object.entries(listWeakenTraits()).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
   const options = Object.keys(HAZARDS).map(id => `<option value="${id}">${t(`Tipo_${id}`)}</option>`).join('');
   const picked = await Dialog.prompt({
     title:t('Titre'),
