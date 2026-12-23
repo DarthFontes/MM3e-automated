@@ -2,6 +2,7 @@
 ### Novidades
 - Botão Perigos no menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno, radiação e fogo, com o teste de Vigor e a CD do livro, a escada de fadiga e as imunidades.
 - Construtor de poderes: o efeito Enfraquecer agora tem as opções de característica afetada e de resistência (Vigor ou Vontade).
+- A ficha do poder mostra as escolhas do efeito (Enfraquecer, Absorção, Imunidade, Sentidos...) assim que o efeito é trocado no construtor.
 - Estabilidade (efeito Movimento) reduz a penalidade de velocidade de Ambiente.
 - Quem está Tonto, Compelido ou Controlado recebe confirmação ao tentar uma segunda ação no mesmo turno.
 

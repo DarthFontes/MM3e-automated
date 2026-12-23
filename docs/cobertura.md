@@ -9,8 +9,8 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
-| Efeitos de poder | 50 | 7 | 4 | 61 |
-| Vantagens | 58 | 13 | 3 | 74 |
+| Efeitos de poder | 54 | 3 | 4 | 61 |
+| Vantagens | 61 | 10 | 3 | 74 |
 
 ## Efeitos de poder
 

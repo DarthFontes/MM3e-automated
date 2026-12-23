@@ -467,7 +467,11 @@ async function editPower(item, state, previous, opts={}) {
   // As escolhas do efeito (Enfraquecer, Absorção, Imunidade, Sentidos...) aparecem na aba Automação já na troca
   if(opts.inSheet && changed && needsSetup(entry)) {
     ui.notifications.info(t('VejaAutomacao'));
-    item.sheet?.render(false);
+    // Quem está digitando num campo de texto da ficha não perde o que escreveu: o redesenho espera
+    const field = item.sheet?.element?.[0] ?? item.sheet?.element;
+    const typing = field?.contains?.(document.activeElement) && document.activeElement?.matches?.('input:not([type=checkbox]):not([type=number]), textarea');
+
+    if(!typing) item.sheet?.render(false);
   }
 }
 
