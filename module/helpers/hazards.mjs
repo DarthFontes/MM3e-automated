@@ -4,7 +4,9 @@
  * Vigor com a CD certa e aplica a fadiga ou a condição do livro.
  */
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
-import { hasImmunity } from "./sante.mjs";
+import { hasImmunity, applyWeaken, listTraits } from "./sante.mjs";
+import { ETATS } from "./afflictions.mjs";
+import { has } from "./advantages.mjs";
 import { degreesAgainst, damageCard } from "./rules.mjs";
 
 const t = (key, data) => data ? game.i18n.format(`MM3.PERIGOS.${key}`, data) : game.i18n.localize(`MM3.PERIGOS.${key}`);
@@ -26,6 +28,9 @@ export const HAZARDS = {
   radiacao:{type:'doenca', base:10, rank:true, immune:['radiacaoAmbiente', 'suporteVital']},
   fogo:{type:'dano', rank:true, immune:[]},
 };
+
+// Tolerância Maior: +5 contra fadiga, fôlego, fome, calor e frio
+const TOLERANCE = ['calor', 'frio', 'fome', 'sufocamento'];
 
 export const holdBreath = stamina => 10+2*Math.max(0, Number(stamina) || 0);
 
@@ -52,7 +57,11 @@ const say = (actor, title, lines, rolls) => ChatMessage.create({
   ...(rolls?.length ? {rolls:rolls, sound:CONFIG.sounds.dice} : {}),
 });
 
-export async function runHazard(actor, kind, prior, rank) {
+/**
+ * options: bonus (Tratamento ou outro), effect ('aflicao' ou 'enfraquecer'), trait e
+ * states (as condições do 1º, 2º e 3º grau de falha) para doença, veneno e radiação.
+ */
+export async function runHazard(actor, kind, prior, rank, options={}) {
   const hazard = HAZARDS[kind];
   const title = t(`Tipo_${kind}`);
 
@@ -63,7 +72,9 @@ export async function runHazard(actor, kind, prior, rank) {
   }
 
   const dd = hazard.type === 'vacuo' ? hazard.base : hazard.base+(hazard.rank ? Math.max(0, rank) : Math.max(0, prior));
-  const roll = new Roll(`${getDices().dices} + ${Number(actor.system.defense?.vigueur?.total) || 0}`);
+  const tolerance = TOLERANCE.includes(kind) && has(actor, 'toleranciaMaior') ? 5 : 0;
+  const bonus = (Number(options.bonus) || 0)+tolerance;
+  const roll = new Roll(`${getDices().dices} + ${(Number(actor.system.defense?.vigueur?.total) || 0)+bonus}`);
 
   await roll.evaluate();
 
@@ -75,6 +86,8 @@ export async function runHazard(actor, kind, prior, rank) {
 
     lines.push(t('Folego', {rounds:holdBreath(stamina)}));
   }
+
+  if(bonus) lines.push(t('Bonus', {value:bonus > 0 ? `+${bonus}` : bonus}));
 
   lines.push(t('Teste', {total:roll.total, dd:dd}));
 
@@ -94,23 +107,60 @@ export async function runHazard(actor, kind, prior, rank) {
 
     await setStatus(actor, id);
     lines.push(t('Aeroembolismo'), t('Fica', {condition:statusName(id)}));
-  } else lines.push(t('Efeito', {kind:title.toLowerCase(), degrees:Math.abs(degrees)}));
+  } else await sicken(actor, lines, {title, degrees, difference:dd-roll.total, rank, options});
 
   if(hazard.freq) lines.push(t('Frequencia'));
 
   await say(actor, title, lines, [roll]);
 }
 
+// Doença, veneno e radiação: Aflição (condições por grau de falha) ou Enfraquecer (pontos perdidos)
+async function sicken(actor, lines, {title, degrees, difference, rank, options}) {
+  if(options.effect === 'enfraquecer' && options.trait) {
+    await applyWeaken(actor, options.trait, Math.max(1, difference), Math.max(1, rank));
+    lines.push(t('Enfraqueceu', {kind:title.toLowerCase()}));
+
+    return;
+  }
+
+  const states = (options.states ?? []).filter(Boolean).length ? options.states : [];
+
+  if(!states.length) return lines.push(t('Efeito', {kind:title.toLowerCase(), degrees:Math.abs(degrees)}));
+
+  // O grau de falha escolhe a condição; as dos graus menores saem
+  const level = Math.min(Math.abs(degrees), 3);
+  const chosen = states[level-1] || [...states.slice(0, level)].reverse().find(Boolean);
+
+  for(const id of states.filter(s => s && s !== chosen)) if(hasStatus(actor, id)) await deleteStatus(actor, id);
+
+  if(chosen) {
+    await setStatus(actor, chosen);
+    lines.push(t('Fica', {condition:statusName(chosen)}));
+  }
+}
+
 export async function openHazards(actor) {
+  const stateOptions = level => `<option value="">—</option>${ETATS[`d${level}`].map(id => `<option value="${id}">${statusName(id)}</option>`).join('')}`;
+  const traits = Object.entries(listTraits()).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
   const options = Object.keys(HAZARDS).map(id => `<option value="${id}">${t(`Tipo_${id}`)}</option>`).join('');
   const picked = await Dialog.prompt({
     title:t('Titre'),
     content:`<p><label>${t('Tipo')}</label> <select name="kind">${options}</select></p>
       <p><label>${t('Anteriores')}</label> <input type="number" name="prior" value="0" min="0"/></p>
-      <p><label>${t('Graduacao')}</label> <input type="number" name="rank" value="0" min="0"/></p>`,
-    callback:html => ({kind:html.find('[name="kind"]').val(), prior:Number(html.find('[name="prior"]').val()) || 0, rank:Number(html.find('[name="rank"]').val()) || 0}),
+      <p><label>${t('Graduacao')}</label> <input type="number" name="rank" value="0" min="0"/></p>
+      <p><label>${t('Bonus')}</label> <input type="number" name="bonus" value="0"/></p>
+      <fieldset><legend>${t('DoencaLegenda')}</legend>
+        <p><label>${t('EfeitoTipo')}</label> <select name="effect"><option value="aflicao">${t('Aflicao')}</option><option value="enfraquecer">${t('Enfraquecer')}</option></select></p>
+        <p><label>${t('Grau')} 1</label> <select name="d1">${stateOptions(1)}</select></p>
+        <p><label>${t('Grau')} 2</label> <select name="d2">${stateOptions(2)}</select></p>
+        <p><label>${t('Grau')} 3</label> <select name="d3">${stateOptions(3)}</select></p>
+        <p><label>${t('Trait')}</label> <select name="trait">${traits}</select></p>
+      </fieldset>`,
+    callback:html => ({kind:html.find('[name="kind"]').val(), prior:Number(html.find('[name="prior"]').val()) || 0, rank:Number(html.find('[name="rank"]').val()) || 0,
+      options:{bonus:Number(html.find('[name="bonus"]').val()) || 0, effect:html.find('[name="effect"]').val(), trait:html.find('[name="trait"]').val(),
+        states:['d1', 'd2', 'd3'].map(k => html.find(`[name="${k}"]`).val())}}),
     rejectClose:false,
   });
 
-  if(picked) await runHazard(actor, picked.kind, picked.prior, picked.rank);
+  if(picked) await runHazard(actor, picked.kind, picked.prior, picked.rank, picked.options);
 }
