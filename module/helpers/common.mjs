@@ -545,7 +545,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
     if(isImmune(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk))) {
       const back = reflection(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk));
-      const offer = back.reflect && data?.from?.token && !dataAtk.area?.has ? {from:data.from, atk:JSON.stringify(dataAtk), str:JSON.stringify(data.str ?? {}), redirect:back.redirect} : null;
+      const offer = back.reflect && data?.from?.token ? {from:data.from, atk:JSON.stringify(dataAtk), str:JSON.stringify(data.str ?? {}), redirect:back.redirect} : null;
 
       return sayImmune(actor, immuneNotes(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk)), offer);
     }
@@ -990,6 +990,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     target:tgt,
     name:name,
     str:JSON.stringify(dataStr),
+    total:roll.total,
     score:total+Number(dataStr.attaque)+mod-proneMod(actor, token?.actor, data.attaque)-hidden.mod,
   }}};
   const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);

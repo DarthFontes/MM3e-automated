@@ -12,6 +12,7 @@ import { proneMod, penalty, on } from "./conditions.mjs";
 import { speedOf } from "./movimento.mjs";
 import { isObject, objectDefense } from "./bases.mjs";
 import { hasImmunity } from "./sante.mjs";
+import { modValue } from "./modifiers-list.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.TALENTO.${key}`, data) : game.i18n.localize(`MM3.TALENTO.${key}`);
@@ -183,6 +184,34 @@ async function interpose(data, actor) {
 
   await say(actor, t('Interpor'), [t('Interposto', {name:esc(actor.name), ally:esc(ally.name)})]);
   await postSave(attacker, {name:data.name, btn:data.btn, atk:data.atk, str:data.str, target:mine.id});
+}
+
+/* ---------- Deflexão ---------- */
+
+// Poder Deflexão ligado de um personagem (o seu ou o de quem defende os outros)
+const deflector = actor => [...actor?.items ?? []].find(i => i.type === 'pouvoir' && i.getFlag(SCOPE, 'preset') === 'deflexao' && i.system.activate) ?? null;
+
+// Deflexão no lugar da defesa ativa: o d20 de 10 ou menos conta 10 a mais; ganha quem passa o ataque
+async function deflect(data, actor, item) {
+  const rank = Number(item.system.cout?.rang) || 0;
+  const r = await roll(rank+penalty(actor));
+  const total = r.die <= 10 ? r.total+10 : r.total;
+  const success = total > Number(data.total);
+
+  await say(actor, t('Defletir'), [`<b>${total}</b> / ${data.total}`, t(success ? 'Defletido' : 'NaoDefletido')], [r.roll]);
+
+  // Reflexão (e Redirecionar): depois de defletir, o ataque volta ao atacante
+  if(!success || modValue(item, 'refletir') === null) return;
+
+  const origin = canvas.scene.tokens.find(tk => tk.actor?.uuid === data.actor);
+
+  if(!origin) return;
+
+  await ChatMessage.create({
+    speaker:ChatMessage.getSpeaker({actor:actor}),
+    content:`<h3>${t('Defletir')}</h3><p>${t('PodeRefletir')}</p>`,
+    flags:{[SCOPE]:{refletir:{actor:actor.uuid, from:{token:origin.id}, atk:data.atk, str:data.str, redirect:modValue(item, 'redirecionar') !== null}}},
+  });
 }
 
 async function redirect(data) {
@@ -380,6 +409,13 @@ function buttonsFor(data) {
     if(attacker.isOwner && unarmed && has(attacker, 'agarrarRapido')) list.push(['AgarrarRapido', () => quickGrab(data)]);
     if(attacker.isOwner && direct && has(attacker, 'ataqueDomino')) list.push(['Domino', () => domino(data)]);
 
+    // Deflexão: ataque à distância direto; quem tem o poder ligado, o alvo ou outro personagem seu
+    if(direct && atk.type === 'combatdistance' && data.total) {
+      const guard = canvas.scene.tokens.find(tk => tk.actor?.isOwner && tk.actor.uuid !== data.actor && deflector(tk.actor));
+
+      if(guard) list.push(['Defletir', () => deflect(data, guard.actor, deflector(guard.actor))]);
+    }
+
     if(direct) {
       const mine = canvas.scene.tokens.find(tk => tk.actor?.isOwner && tk.id !== data.target && tk.actor.uuid !== data.actor && has(tk.actor, 'interpor'));
 
@@ -407,7 +443,10 @@ async function reflectBack(data) {
 
   const skills = skillsOf(defender, atk.type === 'combatdistance' ? 'combatdistance' : 'combatcontact').map(s => s.total);
 
-  await strikeAgain({actor:data.actor, atk:data.atk, str:data.str, score:Math.max(...skills)+penalty(defender)}, token, t('Refletir'));
+  // Um ataque de área refletido vira um ataque comum contra um só alvo
+  if(atk.area?.has) atk.area = {...atk.area, has:false};
+
+  await strikeAgain({actor:data.actor, atk:JSON.stringify(atk), str:data.str, score:Math.max(...skills)+penalty(defender)}, token, t('Refletir'));
 }
 
 export function registerTalents() {

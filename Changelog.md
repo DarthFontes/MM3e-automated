@@ -5,7 +5,8 @@
 - A ficha do poder mostra as escolhas do efeito (Enfraquecer, Absorção, Imunidade, Sentidos...) assim que o efeito é trocado no construtor.
 - Perigos: doença, veneno e radiação aplicam a condição do grau de falha ou enfraquecem uma característica; campo de bônus (Tratamento) e +5 automático de Tolerância Maior contra calor, frio, fome e sufocamento.
 - Enfraquecer também afeta perícias e um poder do alvo (quem aplica escolhe o poder); a graduação do poder volta junto com os pontos.
-- Imunidade com Reflexão: botão Refletir na mensagem de imunidade, que rola o ataque de volta contra o atacante (ou o alvo marcado, com Redirecionar).
+- Imunidade com Reflexão: botão Refletir na mensagem de imunidade, que rola o ataque de volta contra o atacante (ou o alvo marcado, com Redirecionar); vale também para ataques de área, que voltam como ataque comum.
+- Deflexão: botão Defletir nos ataques à distância acertados, com Reflexão e Redirecionar quando o poder tem esses extras.
 - Estabilidade (efeito Movimento) reduz a penalidade de velocidade de Ambiente.
 - Quem está Tonto, Compelido ou Controlado recebe confirmação ao tentar uma segunda ação no mesmo turno.
 

@@ -36,7 +36,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Criar | ✅ Automático | Coloca na cena um objeto atacável com Resistência (e Impenetrável). Cobertura e aprisionamento ficam com a mesa. |
 | Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |
 | Dano | ✅ Automático | Cria o ataque |
-| Deflexão | ✅ Automático | Role a defesa por um aliado ou por você (mínimo 11 no dado). |
+| Deflexão | ✅ Automático | Botão Defletir nos ataques à distância diretos acertados: rola a Deflexão (mínimo 11 no dado) contra o ataque. Com o extra Reflexão, o ataque defletido pode ser refletido (e redirecionado). A penalidade de distância não é aplicada. |
 | Duplicação | ✅ Automático | Cria uma cópia do personagem (exige permissão de criar atores). |
 | Encolhimento | ✅ Automático | Sem velocidade e tamanho |
 | Enfraquecer | ✅ Automático | Habilidades, defesas, perícias (2 graduações por ponto) e um poder do alvo (a graduação cai e volta junto com os pontos) |
@@ -46,7 +46,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
 | Imitar | ✅ Automático | Copiar do alvo: características, perícias e poderes viram uma forma. Vantagens são manuais. |
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
-| Imunidade | ✅ Automático | Escolhas do livro, agrupadas por custo, com a graduação do poder igual à soma. O descritor só é pedido onde o livro exige. Conferidos: críticos, resistências (Fortitude, Vontade, Resistência), descritores (também os da lista do poder atacante), veneno, doença, envelhecimento, sufocamento, suporte vital e interação. Com o extra Reflexão, a mensagem de imunidade ganha o botão Refletir: ataque normal com o seu modificador contra o atacante (com Redirecionar, contra o alvo marcado); não vale para ataques de área. Os demais, como condições ambientais, ficam como lembrete. |
+| Imunidade | ✅ Automático | Escolhas do livro, agrupadas por custo, com a graduação do poder igual à soma. O descritor só é pedido onde o livro exige. Conferidos: críticos, resistências (Fortitude, Vontade, Resistência), descritores (também os da lista do poder atacante), veneno, doença, envelhecimento, sufocamento, suporte vital e interação. Com o extra Reflexão, a mensagem de imunidade ganha o botão Refletir: ataque normal com o seu modificador contra o atacante (com Redirecionar, contra o alvo marcado); um ataque de área refletido vira um ataque comum. Os demais, como condições ambientais, ficam como lembrete. |
 | Intangibilidade | ✅ Automático | Ligar e desligar a forma; dano físico não atinge (pergunta se é energia nas formas 2 e 3). Falta de Força fica com a mesa. |
 | Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |
