@@ -18,7 +18,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 |---|---|---|
 | Absorção de Energia | ✅ Automático | Escolha a característica no poder: ela sobe sozinha quando você é alvo e cai 1 por turno. |
 | Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
-| Alongamento | ✅ Automático | +1 por graduação para agarrar; o botão Poderes mostra o alcance do corpo esticado. |
+| Alongamento | ✅ Automático | +1 por graduação para agarrar; o botão Poderes mostra o alcance do corpo esticado (soma Crescimento e Encolhimento ligados; o bônus de agarrar é limitado pelo NP). |
 | Ambiente | ✅ Automático | Impedir movimento, visibilidade e luz aplicados na área, que segue o token. Calor e frio são lembrete. |
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
 | Aura de Energia | ✅ Automático | Dano em quem tocar; role quando acontecer. |
@@ -54,7 +54,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Magia | ✅ Automático | Rajada mágica à distância. |
 | Membros Extras | ✅ Automático | Até +5 para agarrar; o botão Poderes mostra os membros inábeis. |
 | Metamorfo | ✅ Automático | Formas salvas e cópia das características físicas do alvo. Vantagens são manuais. |
-| Morfar | ✅ Automático | +20 em Enganação para se disfarçar; o botão Poderes mostra as formas permitidas pela graduação. |
+| Morfar | ✅ Automático | +20 em Enganação para se disfarçar; o botão Poderes mostra as formas permitidas pela graduação e lembra Metamorfo, Ataque e Resistível. |
 | Mover Objeto | ✅ Automático | Erguer, arremessar, agarrar, derrubar e desarmar à distância. |
 | Movimento | 🟡 Parcial | Queda Segura, Deslizar, Estabilidade (reduz a penalidade de velocidade de Ambiente) e Adaptação ao Ambiente (uma graduação por ambiente do efeito Ambiente que impede o movimento ou reduz a visibilidade, marcado na aba Automação) aplicados; Escalar e Permear mostram a velocidade; os demais são lembrete. |
 | Natação | ✅ Automático | Linha de deslocamento |
@@ -238,7 +238,7 @@ Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os constr
 | Moribundo | ✅ Automático | Fortitude CD 15 ao ganhar a condição e a cada rodada no turno dele; estabiliza com 2 graus, morre com 3 graus de falha somados. |
 | Impedido, Imóvel, Cego, Desatento | ✅ Automático | Impedido e Imóvel limitam o movimento; Cego e Desatento dão -5 nos ataques. Surdo é só lembrete |
 | Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
-| Capangas | ✅ Automático | Marque Capanga na aba Informações da ficha (Capanga e Invocar já criam a ficha marcada). Capanga não rola crítico contra quem não é capanga, é atacado com teste de rotina (10) e sofre o pior grau ao falhar num salvamento. Iniciativa em grupo e Intimidar o grupo ficam com a mesa. |
+| Capangas | ✅ Automático | Marque Capanga na aba Informações da ficha (Capanga e Invocar já criam a ficha marcada). Capanga não rola crítico contra quem não é capanga, é atacado com teste de rotina (10) e sofre o pior grau ao falhar num salvamento. Capangas do mesmo ator rolam uma iniciativa só e não gastam pontos heroicos. Intimidar o grupo fica com a mesa. |
 
 A aba **Condições** da ficha mostra as condições ativas com ícone e regra, um resumo do que vale agora e permite aplicar ou retirar condições.
 

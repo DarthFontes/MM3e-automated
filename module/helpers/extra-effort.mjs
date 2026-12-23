@@ -5,6 +5,7 @@
  */
 import { setStatus, deleteStatus, hasStatus } from "./common.mjs";
 import { has, spendHeroPoint } from "./advantages.mjs";
+import { isMinion } from "./capangas.mjs";
 
 const SCOPE = 'mm3e-automated';
 const LADDER = ['tired', 'exhausted', 'neutralized'];
@@ -109,7 +110,7 @@ export async function payExtraEffort(actor) {
 
   let levels = Number(state.levels) || 1;
 
-  while(levels > 0 && Number(actor.system.heroisme) > 0) {
+  while(levels > 0 && Number(actor.system.heroisme) > 0 && !isMinion(actor)) {
     const spend = await Dialog.confirm({title:t('Titre'), content:`<p>${t('PontoHeroico', {name:esc(actor.name)})}</p>`, defaultYes:false});
 
     if(!spend || !await spendHeroPoint(actor)) break;

@@ -23,7 +23,18 @@ const known = actor => actor.items.filter(i => i.type === 'pouvoir' && POWERS.in
 export function grabBonus(actor) {
   const best = preset => Math.max(0, ...actor.items.filter(i => i.type === 'pouvoir' && presetOf(i) === preset && i.system.activate).map(rankOf));
 
-  return best('alongamento')+Math.min(best('membrosExtras'), 5);
+  // O bônus de Alongamento é limitado pelo NP
+  const np = Number(actor.system?.puissance) || 0;
+  const stretch = best('alongamento');
+
+  return (np ? Math.min(stretch, np) : stretch)+Math.min(best('membrosExtras'), 5);
+}
+
+// Mudança de tamanho por Crescimento (+1 por graduação) e Encolhimento (−1), só com o efeito ligado
+export function sizeShift(actor) {
+  const sum = preset => actor.items.filter(i => i.type === 'pouvoir' && presetOf(i) === preset && i.system.activate).reduce((total, i) => total+rankOf(i), 0);
+
+  return sum('croissance')-sum('retrecissement');
 }
 
 export const morphBonus = actor => actor.items.some(i => i.type === 'pouvoir' && presetOf(i) === 'morfar' && i.system.activate) ? 20 : 0;
@@ -247,9 +258,24 @@ const ACTIONS = {
   imortalidade:async (actor, item) => say(actor, item.name, [t('Retour', {rank:Math.max(0, 19-rankOf(item))})]),
   moverObjeto:async (actor, item) => (await import("./effects-extra.mjs")).moveObject(actor, item),
   // Tamanho normal é -2: a graduação do efeito soma a ele na tabela de distâncias
-  alongamento:async (actor, item) => say(actor, item.name, [t('AlongamentoInfo', {rank:rankOf(item), reach:distanceText(rankOf(item)-2)})]),
+  alongamento:async (actor, item) => {
+    const shift = sizeShift(actor);
+    const lines = [t('AlongamentoInfo', {rank:rankOf(item), reach:distanceText(rankOf(item)+shift-2)})];
+
+    if(shift) lines.push(t('AlongamentoTamanho', {shift:`${shift > 0 ? '+' : ''}${shift}`}));
+
+    return say(actor, item.name, lines);
+  },
   membrosExtras:async (actor, item) => say(actor, item.name, [t('MembrosInfo', {rank:rankOf(item), bonus:Math.min(rankOf(item), 5)})]),
-  morfar:async (actor, item) => say(actor, item.name, [t('MorfarInfo', {forms:t(`Morfar${Math.max(1, Math.min(4, rankOf(item)))}`)})]),
+  morfar:async (actor, item) => {
+    const lines = [t('MorfarInfo', {forms:t(`Morfar${Math.max(1, Math.min(4, rankOf(item)))}`)})];
+
+    if(modValue(item, 'metamorfose') !== null) lines.push(t('MorfarMetamorfo', {sets:modValue(item, 'metamorfose') || 1}));
+    if(modValue(item, 'ataqueMorfar') !== null) lines.push(t('MorfarAtaque'));
+    if(modValue(item, 'resistivel') !== null) lines.push(t('MorfarResistivel'));
+
+    return say(actor, item.name, lines);
+  },
   sentidos:async (actor, item) => senses(actor, item),
 };
 

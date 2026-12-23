@@ -26,6 +26,53 @@ export const minionNotes = {
   worst:() => t('PiorGrau'),
 };
 
+// Iniciativa em grupo: o mestre rola uma vez para todos os capangas do mesmo ator.
+// info: [{id, actorId, minion, initiative}]; ids: combatentes a rolar.
+// Devolve {roll: ids que rolam de verdade, follow: [{id, leader}] que copiam a iniciativa do líder}.
+export function minionGroups(info, ids) {
+  const wanted = new Set(ids);
+  const leaders = new Map();
+  const roll = [];
+  const follow = [];
+
+  for(const id of ids) {
+    const entry = info.find(c => c.id === id);
+
+    if(!entry?.minion) roll.push(id);
+    else if(leaders.has(entry.actorId)) follow.push({id:id, leader:leaders.get(entry.actorId)});
+    else {
+      leaders.set(entry.actorId, id);
+      roll.push(id);
+    }
+  }
+
+  // Colegas do grupo que ainda não rolaram acompanham o líder
+  for(const entry of info) {
+    if(entry.minion && leaders.has(entry.actorId) && !wanted.has(entry.id) && entry.initiative == null) follow.push({id:entry.id, leader:leaders.get(entry.actorId)});
+  }
+
+  return {roll:roll, follow:follow};
+}
+
+export function registerMinions() {
+  const proto = CONFIG.Combat.documentClass.prototype;
+  const original = proto.rollInitiative;
+
+  proto.rollInitiative = async function(ids, options) {
+    const list = Array.isArray(ids) ? ids : [ids];
+    const info = this.combatants.map(c => ({id:c.id, actorId:c.actorId, minion:isMinion(c.actor), initiative:c.initiative}));
+    const {roll, follow} = minionGroups(info, list);
+    const result = await original.call(this, roll, options);
+    const updates = follow
+      .map(f => ({_id:f.id, initiative:this.combatants.get(f.leader)?.initiative}))
+      .filter(u => u.initiative != null);
+
+    if(updates.length) await this.updateEmbeddedDocuments('Combatant', updates);
+
+    return result;
+  };
+}
+
 export function bindMinion(html, actor) {
   html.find('input.mm3-minion').change(ev => setMinion(actor, ev.currentTarget.checked));
 }

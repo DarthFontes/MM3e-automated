@@ -1,5 +1,8 @@
 ## Versão 1.58.5
 ### Novidades
+- Capangas: a iniciativa é rolada uma vez para todos os capangas do mesmo ator (rolar para um já dá o mesmo valor aos colegas sem iniciativa), e capangas não gastam pontos heroicos (nem para evitar fadiga).
+- Alongamento: o alcance do botão Poderes soma o tamanho de Crescimento e Encolhimento ligados, e o bônus de agarrar fica limitado pelo NP.
+- Morfar: o botão Poderes também lembra os extras Metamorfo (conjuntos alternativos), Ataque e a falha Resistível.
 - Botão Perigos no menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno, radiação e fogo, com o teste de Vigor e a CD do livro, a escada de fadiga e as imunidades.
 - Construtor de poderes: o efeito Enfraquecer agora tem as opções de característica afetada e de resistência (Vigor ou Vontade).
 - A ficha do poder mostra as escolhas do efeito (Enfraquecer, Absorção, Imunidade, Sentidos...) assim que o efeito é trocado no construtor.

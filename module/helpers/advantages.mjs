@@ -3,6 +3,7 @@
  * et effets au fil des tours. Les talents narratifs n'affichent qu'un rappel.
  */
 import { deleteStatus, setStatus, hasStatus, getDices } from "./common.mjs";
+import { isMinion } from "./capangas.mjs";
 
 import { ADVANTAGES } from "./advantages-list.mjs";
 import { penalty } from "./conditions.mjs";
@@ -68,6 +69,12 @@ export async function aim(actor, close) {
 /* ---------- Points héroïques ---------- */
 
 export async function spendHeroPoint(actor) {
+  // Capangas não têm pontos heroicos
+  if(isMinion(actor)) {
+    ui.notifications.warn(game.i18n.localize('MM3.CAPANGA.SemPH'));
+    return false;
+  }
+
   const points = Number(actor.system.heroisme) || 0;
 
   if(points < 1) {

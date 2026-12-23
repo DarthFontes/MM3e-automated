@@ -377,3 +377,10 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Efeito Movimento com Adaptação ao Ambiente (graduação 1): a aba Automação mostra duas caixas (Ambiente que impede o movimento, Ambiente que reduz a visibilidade).
 - [ ] Marcar "impede o movimento" dentro de um Ambiente que reduz a velocidade: a velocidade do personagem não cai. Desmarcar: volta a cair.
 - [ ] Com graduação 1 e as duas caixas marcadas, só a primeira vale; com graduação 2, as duas valem.
+
+## Capangas, Alongamento e Morfar
+- [ ] Combate com 3 tokens do mesmo capanga: "Rolar todos" dá a mesma iniciativa aos três.
+- [ ] Rolar a iniciativa de só um capanga: os outros do mesmo ator sem iniciativa recebem o mesmo valor.
+- [ ] Capanga tentando gastar ponto heroico (Esforço Extra, rolar de novo): avisa que capangas não têm pontos heroicos.
+- [ ] Alongamento com Crescimento ligado: a mensagem do botão Poderes mostra o tamanho e o alcance maior.
+- [ ] Morfar com Metamorfo, Ataque ou Resistível: a mensagem lembra cada extra e falha.
