@@ -464,7 +464,11 @@ async function editPower(item, state, previous, opts={}) {
   await syncDeplacement(item);
 
   if(!opts.inSheet && (reopen || (changed && needsSetup(entry)))) item.sheet.render(true);
-  if(opts.inSheet && changed && needsSetup(entry)) ui.notifications.info(t('VejaAutomacao'));
+  // As escolhas do efeito (Enfraquecer, Absorção, Imunidade, Sentidos...) aparecem na aba Automação já na troca
+  if(opts.inSheet && changed && needsSetup(entry)) {
+    ui.notifications.info(t('VejaAutomacao'));
+    item.sheet?.render(false);
+  }
 }
 
 /**
