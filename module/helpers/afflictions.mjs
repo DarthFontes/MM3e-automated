@@ -138,7 +138,11 @@ export async function recordWeaken(actor, atk, dc, max) {
 
 const statusName = id => game.i18n.localize(CONFIG.statusEffects.find(e => e.id === id)?.name ?? id);
 
-export async function recoverAfflictions(actor) {
+/**
+ * Teste de recuperação de cada aflição. attempts > 1 (fora de combate, passando um minuto):
+ * repete o teste, uma vez por rodada, até recuperar.
+ */
+export async function recoverAfflictions(actor, attempts=1) {
   const list = actor?.getFlag(SCOPE, 'afflictions') ?? [];
 
   if(!list.length) return;
@@ -148,49 +152,60 @@ export async function recoverAfflictions(actor) {
   const ended = [];
   const lines = [];
 
-  for(const aff of list) {
+  for(let aff of list) {
     // État déjà retiré à la main : plus rien à tester.
     if(!aff.weaken && !aff.statuses.some(s => hasStatus(actor, s))) continue;
 
     const names = aff.weaken ? game.i18n.localize('MM3.SANTE.Affaiblir') : aff.statuses.map(statusName).join(', ');
+    let keep = true;
 
-    // Recuperação Instantânea: termina sem teste
-    if(aff.instantanea) {
-      lines.push(`<p><b>${names}</b> — ${game.i18n.localize('MM3.AFFLICTION.Automatica')}</p>`);
-      ended.push(...aff.statuses);
-      continue;
+    for(let turn = 1; turn <= attempts && keep; turn++) {
+      // Recuperação Instantânea: termina sem teste
+      if(aff.instantanea) {
+        lines.push(`<p><b>${names}</b> — ${game.i18n.localize('MM3.AFFLICTION.Automatica')}</p>`);
+        ended.push(...aff.statuses);
+        keep = false;
+        break;
+      }
+
+      const score = actor.system.defense?.[aff.defense]?.total ?? 0;
+      const roll = new Roll(`${dices.dices} + ${score}`);
+      await roll.evaluate();
+
+      const success = roll.total >= aff.dc;
+      const result = game.i18n.localize(success ? 'MM3.AFFLICTION.Reussite' : 'MM3.AFFLICTION.Echec');
+      const when = attempts > 1 ? ` (${turn}/${attempts})` : '';
+
+      lines.push(`<p><b>${names}</b>${when} : ${roll.total} / ${aff.dc} (${game.i18n.localize(CONFIG.MM3.defenses[aff.defense])}) — ${result}</p>`);
+
+      if(success) {
+        ended.push(...aff.statuses);
+        keep = false;
+        break;
+      }
+
+      if(aff.weaken) await applyWeaken(actor, aff.weaken, aff.dc-roll.total, aff.max);
+
+      // Progressivo: falhar sobe um grau
+      if(aff.progressivo && aff.degre < aff.cap) {
+        const degre = aff.degre+1;
+        const added = aff.levels[degre-1] ?? [];
+
+        for(const status of added) await setStatus(actor, status);
+
+        lines.push(`<p>${game.i18n.format('MM3.AFFLICTION.Piorou', {degre:degre, list:added.map(statusName).join(', ')})}</p>`);
+
+        // No terceiro grau os testes param
+        if(degre > 2) {
+          keep = false;
+          break;
+        }
+
+        aff = {...aff, degre:degre, statuses:[...new Set([...aff.statuses, ...added])]};
+      }
     }
 
-    const score = actor.system.defense?.[aff.defense]?.total ?? 0;
-    const roll = new Roll(`${dices.dices} + ${score}`);
-    await roll.evaluate();
-
-    const success = roll.total >= aff.dc;
-    const result = game.i18n.localize(success ? 'MM3.AFFLICTION.Reussite' : 'MM3.AFFLICTION.Echec');
-
-    lines.push(`<p><b>${names}</b> : ${roll.total} / ${aff.dc} (${game.i18n.localize(CONFIG.MM3.defenses[aff.defense])}) — ${result}</p>`);
-
-    if(success) {
-      ended.push(...aff.statuses);
-      continue;
-    }
-
-    if(aff.weaken) await applyWeaken(actor, aff.weaken, aff.dc-roll.total, aff.max);
-
-    // Progressivo: falhar sobe um grau
-    if(aff.progressivo && aff.degre < aff.cap) {
-      const degre = aff.degre+1;
-      const added = aff.levels[degre-1] ?? [];
-
-      for(const status of added) await setStatus(actor, status);
-
-      lines.push(`<p>${game.i18n.format('MM3.AFFLICTION.Piorou', {degre:degre, list:added.map(statusName).join(', ')})}</p>`);
-
-      // No terceiro grau os testes param
-      if(degre > 2) continue;
-
-      remaining.push({...aff, degre:degre, statuses:[...new Set([...aff.statuses, ...added])]});
-    } else remaining.push(aff);
+    if(keep) remaining.push(aff);
   }
 
   await actor.setFlag(SCOPE, 'afflictions', remaining);

@@ -3,7 +3,7 @@ import { makeActor, check, finish, chat, setDie, dialogAnswers } from "./preparo
 // A cena de mentira: o atacante e o alvo do ataque
 globalThis.canvas = {scene:{tokens:{find:fn => [{id:'origem', actor:{uuid:'Actor.atacante'}}, {id:'alvo', actor:{uuid:'Actor.alvo'}}].find(fn)}}};
 
-const { deflect, deflectOutcome, deflectRange, deflector, deflectedBy, chooseGuard } = await import("../../module/helpers/talents-combat.mjs");
+const { deflect, deflectOutcome, deflectRange, deflector, deflectedBy, chooseGuard, gapBetween, tokenMetres } = await import("../../module/helpers/talents-combat.mjs");
 
 // Faixas de alcance da Deflexão (graduação 8: 60 m, 120 m e 240 m)
 check(deflectRange(8, 60), {penalty:0, out:false}, 'curto');
@@ -84,5 +84,17 @@ dialogAnswers.push('t2');
 check((await chooseGuard(tokens, 't1')).id, 't2', 'com vários, vale a escolha');
 dialogAnswers.push(undefined);
 check(await chooseGuard(tokens, 't1'), null, 'cancelar não defende');
+
+// Distância entre tokens (grade de 100 px; 1 casa = 1,5 m, ou seja, 66,67 px por metro)
+const perMetre = 100/1.5;
+const at = (x, y, w = 1, h = 1) => ({x, y, width:w, height:h});
+check(gapBetween(at(0, 0), at(0, 0), 100), 0, 'mesmo lugar');
+check(gapBetween(at(0, 0), at(100, 0), 100), 0, 'tokens encostados');
+check(gapBetween(at(0, 0), at(400, 0), 100), 300, 'três casas de vão na horizontal');
+check(gapBetween(at(0, 0), at(0, 400), 100), 300, 'três casas de vão na vertical');
+check(gapBetween(at(0, 0), at(400, 200), 100), 300, 'na diagonal vale o maior vão');
+check(gapBetween(at(0, 0, 2, 2), at(500, 0), 100), 300, 'token grande: conta a borda');
+check(Math.round(tokenMetres(at(0, 0), at(400, 0), 100, perMetre)*10)/10, 4.5, 'três casas são 4,5 m');
+check(tokenMetres(null, at(0, 0), 100, perMetre), 0, 'sem token, distância zero');
 
 finish('deflexao');

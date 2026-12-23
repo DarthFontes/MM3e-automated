@@ -83,6 +83,28 @@ setDie(2);
 await passMinute(actor);
 check(actor.ids(), ['slow'], 'falhou na recuperação: continua com a condição');
 
+// Um minuto são 10 rodadas: o teste se repete até recuperar, tudo numa mensagem só
+actor = makeActor({defense:0});
+setDie(18);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+chat.length = 0;
+setDie(2);
+await passMinute(actor);
+check(chat.length, 1, 'uma mensagem só para o minuto inteiro');
+check(chat.at(-1).content.includes('(10/10)'), true, 'sem recuperar: tenta as 10 rodadas');
+check(actor.ids(), ['slow'], 'continua com a condição');
+
+// Recupera na quarta tentativa: os testes seguintes não acontecem
+actor = makeActor({defense:0});
+setDie(18);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+chat.length = 0;
+let calls = 0;
+globalThis.Roll = class { constructor(f) { this.f = f; } async evaluate() { calls++; this.total = calls === 4 ? 25 : 3; return this; } };
+await passMinute(actor);
+check(calls, 4, 'para no primeiro sucesso');
+check(actor.ids(), [], 'recuperou');
+
 // Terceiro grau: sem testes de recuperação
 actor = makeActor({defense:0});
 setDie(1);

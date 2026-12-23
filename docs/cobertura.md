@@ -281,7 +281,7 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 | Regra | Situação | Observação |
 |---|---|---|
 | Queda | ✅ Automático | Calcula o Dano e gera o salvamento de Resistência; Queda Segura zera o dano |
-| Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha (com teste de Vigor de recuperação no fim de cada turno, ou um por clique em Passar um minuto) ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
+| Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha (com teste de Vigor de recuperação no fim de cada turno, ou até 10 testes, um por rodada, em Passar um minuto) ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |

@@ -16,4 +16,13 @@ check([...adaptedKinds(actor(movement(2, {movimento:true, visibilidade:true})))]
 check([...adaptedKinds(actor(movement(2, {visibilidade:true})))], ['visibilidade'], 'só o marcado');
 check([...adaptedKinds(actor(movement(2, {movimento:true}, false)))], [], 'poder desligado não adapta');
 
+// Pixels por metro conforme a unidade da cena (casa de 100 px = 1,5 m)
+const { pxPerMetre } = await import("../../module/helpers/area.mjs");
+const scene = units => { globalThis.canvas = {dimensions:{size:100, distance:1.5}, scene:{grid:{units}}}; };
+
+scene('m');
+check(Math.round(pxPerMetre()*100)/100, 66.67, 'cena em metros');
+scene('ft');
+check(Math.round(pxPerMetre()*10)/10, 218.7, 'cena em pés: mais pixels por metro');
+
 finish('ambiente');

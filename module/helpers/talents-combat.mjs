@@ -55,12 +55,16 @@ const sceneToken = actor => canvas.scene?.tokens.find(tk => tk.actor?.uuid === a
 const targeted = () => game.user.targets.first()?.document ?? null;
 
 // Espaço entre as bordas dos dois tokens, em pixels
-function gap(a, b) {
-  const size = canvas.grid.size;
+export function gapBetween(a, b, size) {
   const axis = (p, s) => Math.max(0, Math.max(a[p], b[p])-Math.min(a[p]+a[s]*size, b[p]+b[s]*size));
 
   return Math.max(axis('x', 'width'), axis('y', 'height'));
 }
+
+const gap = (a, b) => gapBetween(a, b, canvas.grid.size);
+
+// Distância entre dois tokens em metros: o espaço entre as bordas dividido pelos pixels por metro
+export const tokenMetres = (a, b, size, perMetre) => a && b ? gapBetween(a, b, size)/perMetre : 0;
 
 const adjacent = (a, b) => !!a && !!b && gap(a, b) < canvas.grid.size/2;
 
@@ -232,7 +236,7 @@ export function deflectRange(rank, metres) {
 }
 
 // Distância entre dois tokens, em metros
-const metresBetween = (a, b) => a && b ? gap(a, b)/pxPerMetre() : 0;
+const metresBetween = (a, b) => tokenMetres(a, b, canvas.grid.size, pxPerMetre());
 
 // Resultado da Deflexão: o d20 de 10 ou menos conta 10 a mais; ganha quem passa o ataque (empate é do atacante)
 export const deflectOutcome = (die, bonus, attackTotal) => {

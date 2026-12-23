@@ -7,7 +7,7 @@
 - Enfraquecer também afeta perícias e um poder do alvo (quem aplica escolhe o poder); a graduação do poder volta junto com os pontos.
 - Imunidade com Reflexão: botão Refletir na mensagem de imunidade, que rola o ataque de volta contra o atacante (ou o alvo marcado, com Redirecionar); vale também para ataques de área, que voltam como ataque comum.
 - Deflexão: botão Defletir nos ataques à distância acertados, com a penalidade de distância do livro e Reflexão e Redirecionar quando o poder tem esses extras.
-- Perigos: a condição de doença, veneno ou radiação aplicada entra no teste de recuperação de Vigor (fim de cada turno em combate, ou um teste por clique em Passar um minuto fora dele); o terceiro grau não tem teste.
+- Perigos: a condição de doença, veneno ou radiação aplicada entra no teste de recuperação de Vigor (fim de cada turno em combate, ou até 10 testes, um por rodada, em Passar um minuto fora dele; para no primeiro sucesso); o terceiro grau não tem teste.
 - Adaptação ao Ambiente (efeito Movimento): cada graduação ignora um tipo de efeito Ambiente (impedir movimento ou reduzir visibilidade), marcado na aba Automação.
 - Estabilidade (efeito Movimento) reduz a penalidade de velocidade de Ambiente.
 - Quem está Tonto, Compelido ou Controlado recebe confirmação ao tentar uma segunda ação diferente no mesmo turno; repetir a mesma ação não conta.

@@ -371,8 +371,9 @@ Com o combate iniciado, no turno do personagem.
 ## Recuperação de doenças e Adaptação ao Ambiente
 
 - [ ] Perigos → doença com Aflição e uma condição de 1º ou 2º grau: a condição entra no teste de Vigor de recuperação. Em combate, passar o turno do personagem rola o teste; passou, a condição sai.
-- [ ] Fora de combate, o botão Poderes → Passar um minuto rola um teste de recuperação por clique.
+- [ ] Fora de combate, o botão Poderes → Passar um minuto rola até 10 testes de recuperação (um por rodada) numa mensagem só, e para no primeiro sucesso.
 - [ ] Doença no 3º grau: nenhum teste de recuperação.
+- [ ] Defletir à distância: com tokens a 3 casas de vão e casa de 1,5 m, o alcance medido é 4,5 m; confira a faixa (curta, média, longa) na mensagem com a penalidade.
 - [ ] Efeito Movimento com Adaptação ao Ambiente (graduação 1): a aba Automação mostra duas caixas (Ambiente que impede o movimento, Ambiente que reduz a visibilidade).
 - [ ] Marcar "impede o movimento" dentro de um Ambiente que reduz a velocidade: a velocidade do personagem não cai. Desmarcar: volta a cair.
 - [ ] Com graduação 1 e as duas caixas marcadas, só a primeira vale; com graduação 2, as duas valem.
