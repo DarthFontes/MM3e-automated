@@ -54,7 +54,7 @@ export const limiting = actor => LIMIT.find(id => on(actor, id)) ?? null;
  * Antes de uma ação: quem não pode agir recebe uma confirmação (o mestre pode
  * querer rolar mesmo assim, como numa ação mental de alguém Paralisado).
  */
-export async function canAct(actor) {
+export async function canAct(actor, key='') {
   if(actor?.type !== 'personnage') return true;
 
   const block = blocking(actor);
@@ -77,9 +77,10 @@ export async function canAct(actor) {
 
   // No combate, no turno de quem está limitado: só uma ação por turno.
   // Conta como ação cada uso de poder, ataque ou teste fora de defesa.
-  const used = countAction(actor);
+  const used = countAction(actor, key);
 
-  if(used > 1) {
+  // Repetir a mesma ação (tentar de novo) não é uma ação nova
+  if(used.count > 1 && !used.repeat) {
     return Dialog.confirm({
       title:statusName(limit),
       content:`<p>${t('AcaoGasta', {name:foundry.utils.escapeHTML(actor.name), cond:statusName(limit)})}</p>`,
@@ -92,19 +93,28 @@ export async function canAct(actor) {
   return true;
 }
 
-// Ações já feitas no turno atual do personagem (0 fora do combate ou fora do turno dele)
-export function countAction(actor) {
+// Registro das ações do turno: cada ação diferente conta uma vez; repetir a mesma só tenta de novo
+export function nextActions(previous, turn, key) {
+  const same = previous && previous.combat === turn.combat && previous.round === turn.round && previous.turn === turn.turn;
+  const keys = same ? [...(previous.keys ?? [])] : [];
+  const repeat = keys.includes(key);
+
+  if(!repeat) keys.push(key);
+
+  return {data:{...turn, keys:keys}, count:keys.length, repeat:repeat};
+}
+
+// Ações já feitas no turno atual do personagem (nada fora do combate ou fora do turno dele)
+export function countAction(actor, key='') {
   const combat = game.combat;
 
-  if(!combat?.started || combat.combatant?.actor?.id !== actor.id) return 0;
+  if(!combat?.started || combat.combatant?.actor?.id !== actor.id) return {count:0, repeat:false};
 
-  const data = actor.getFlag(SCOPE, 'acoes');
-  const same = data && data.combat === combat.id && data.round === combat.round && data.turn === combat.turn;
-  const n = (same ? data.n : 0)+1;
+  const result = nextActions(actor.getFlag(SCOPE, 'acoes'), {combat:combat.id, round:combat.round, turn:combat.turn}, String(key));
 
-  actor.setFlag(SCOPE, 'acoes', {combat:combat.id, round:combat.round, turn:combat.turn, n:n});
+  actor.setFlag(SCOPE, 'acoes', result.data);
 
-  return n;
+  return result;
 }
 
 /* ---------- Moribundo ---------- */

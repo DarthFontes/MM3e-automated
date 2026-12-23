@@ -3,7 +3,7 @@ import { makeActor, check, finish, chat, setDie } from "./preparo.mjs";
 // A cena de mentira: o atacante e o alvo do ataque
 globalThis.canvas = {scene:{tokens:{find:fn => [{id:'origem', actor:{uuid:'Actor.atacante'}}, {id:'alvo', actor:{uuid:'Actor.alvo'}}].find(fn)}}};
 
-const { deflect, deflectOutcome, deflectRange, deflector } = await import("../../module/helpers/talents-combat.mjs");
+const { deflect, deflectOutcome, deflectRange, deflector, deflectedBy } = await import("../../module/helpers/talents-combat.mjs");
 
 // Faixas de alcance da Deflexão (graduação 8: 60 m, 120 m e 240 m)
 check(deflectRange(8, 60), {penalty:0, out:false}, 'curto');
@@ -61,5 +61,19 @@ check(chat.at(-1).content.includes('<b>26</b>'), true, 'd20 10 + 8 - 2 + 10 = 26
 chat.length = 0;
 await deflect(attack, makeActor(), power([]), {distance:500});
 check(chat.length, 0, 'fora de alcance não rola');
+
+// A deflexão que deu certo marca a mensagem do ataque; a que falhou não marca
+chat.length = 0;
+setDie(10);
+await deflect(attack, makeActor(), power([]), {distance:10, messageId:'msg1'});
+check(chat.at(-1).flags['mm3e-automated'].defletido, 'msg1', 'sucesso marca a mensagem do ataque');
+chat.length = 0;
+setDie(1);
+await deflect({...attack, total:40}, makeActor(), power([]), {distance:10, messageId:'msg1'});
+check(chat.at(-1).flags, undefined, 'falha não marca nada');
+
+// Quem lê o chat descobre se o ataque foi defletido
+const messages = [{id:'a', flags:{}}, {id:'b', flags:{'mm3e-automated':{defletido:'a'}}}];
+check([deflectedBy(messages, 'a'), deflectedBy(messages, 'b')], [true, false], 'ataque defletido é reconhecido');
 
 finish('deflexao');

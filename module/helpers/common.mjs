@@ -1212,7 +1212,7 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
 
 //ROLL POUVOIR
 export async function rollPwr(actor, id, dataKey={}) {
-  if(!await canAct(actor)) return;
+  if(!await canAct(actor, `pwr:${id}`)) return;
 
   const optDices = game.settings.get("mm3e-automated", "typeroll");
   const pwr = actor.items.filter(item => item.id === id)[0];
@@ -1577,7 +1577,7 @@ export function commonHTML(html, origin, data={}) {
       const streffet = target.data('streffet');
 
       // Quem está Atordoado, Incapacitado etc. não age (o teste de defesa continua livre).
-      if(type !== 'defense' && !await canAct(origin)) return;
+      if(type !== 'defense' && !await canAct(origin, [type, name, id].join(':'))) return;
 
       const atk = game.mm3.getAtk(origin, id)?.data ?? {noAtk:true};
       const hasShift = ev.shiftKey;

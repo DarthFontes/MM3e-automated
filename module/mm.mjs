@@ -1019,7 +1019,7 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
 
   let result = undefined;
 
-  if(type !== 'defense' && !await canAct(actor)) return;
+  if(type !== 'defense' && !await canAct(actor, [type, what, id].join(':'))) return;
 
  let token = canvas.tokens.placeables.filter(token => token.actor && token.actor.id === actor.id)[0];
 

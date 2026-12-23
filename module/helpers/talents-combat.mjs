@@ -22,11 +22,26 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ''));
 // Armas do equipamento que são arremessadas (itens antigos não têm a marca: vale o nome)
 const THROWN = ['azagaia', 'boleadeira', 'bumerangue', 'shuriken'];
 
-const say = (actor, title, lines, rolls) => ChatMessage.create({
+const say = (actor, title, lines, rolls, flags=null) => ChatMessage.create({
   speaker:ChatMessage.getSpeaker({actor:actor}),
   content:`<h3>${title}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
   ...(rolls ? {rolls:rolls, sound:CONFIG.sounds.dice} : {}),
+  ...(flags ? {flags:{[SCOPE]:flags}} : {}),
 });
+
+/* ---------- Ataque defletido ---------- */
+
+// A deflexão que deu certo esconde os botões de resistência da mensagem do ataque, em todos os clientes
+export const deflectedBy = (messages, id) => [...messages].some(m => m.flags?.[SCOPE]?.defletido === id);
+
+function markDeflected(id, root=null) {
+  const box = root ?? $(`[data-message-id="${id}"]`);
+
+  if(!box.length || box.find('.mm3-deflected').length) return;
+
+  box.find('button.btnRoll').parent().remove();
+  box.find('.message-content').append(`<p class="mm3-deflected">${game.i18n.localize('MM3.TALENTO.Defletido')}</p>`);
+}
 
 async function roll(score) {
   const dices = getDices();
@@ -224,7 +239,7 @@ export async function deflect(data, actor, item, options={}) {
   const {total, success} = deflectOutcome(r.die, rank+range.penalty+penalty(actor), data.total);
   const lines = [`<b>${total}</b> / ${data.total}${range.penalty ? ` (${t('PenalidadeDistancia', {value:range.penalty})})` : ''}`, t(success ? 'Defletido' : 'NaoDefletido')];
 
-  await say(actor, t('Defletir'), lines, [r.roll]);
+  await say(actor, t('Defletir'), lines, [r.roll], success && options.messageId ? {defletido:options.messageId} : null);
 
   // Reflexão (e Redirecionar): depois de defletir, o ataque volta ao atacante
   if(!success || modValue(item, 'refletir') === null) return;
@@ -418,7 +433,7 @@ export async function setUp(actor) {
 
 /* ---------- Registro ---------- */
 
-function buttonsFor(data) {
+function buttonsFor(data, message) {
   const attacker = fromUuidSync(data.actor);
   const defender = canvas.scene?.tokens.find(tk => tk.id === data.target)?.actor;
   const list = [];
@@ -439,7 +454,7 @@ function buttonsFor(data) {
     if(direct && atk.type === 'combatdistance' && data.total) {
       const guard = canvas.scene.tokens.find(tk => tk.actor?.isOwner && tk.actor.uuid !== data.actor && deflector(tk.actor));
 
-      if(guard) list.push(['Defletir', () => deflect(data, guard.actor, deflector(guard.actor), {token:guard})]);
+      if(guard) list.push(['Defletir', () => deflect(data, guard.actor, deflector(guard.actor), {token:guard, messageId:message?.id})]);
     }
 
     if(direct) {
@@ -483,6 +498,12 @@ export function registerTalents() {
 
     if(choke) html.find('button.btnEstrangular').click(() => startChoke(choke));
 
+    // Ataque defletido: o resultado da deflexão esconde os botões do ataque; o ataque também se esconde ao ser lido de novo
+    const deflectedId = message.flags?.[SCOPE]?.defletido;
+
+    if(deflectedId) markDeflected(deflectedId);
+    if(deflectedBy(game.messages, message.id)) markDeflected(message.id, html);
+
     const reflect = message.flags?.[SCOPE]?.refletir;
 
     if(reflect && fromUuidSync(reflect.actor)?.isOwner) {
@@ -496,7 +517,7 @@ export function registerTalents() {
 
     if(!data) return;
 
-    for(const [key, action] of buttonsFor(data)) {
+    for(const [key, action] of buttonsFor(data, message)) {
       const button = $(`<button type="button">${t(key)}</button>`);
 
       button.click(action);

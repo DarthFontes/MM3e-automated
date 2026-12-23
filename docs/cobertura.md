@@ -36,7 +36,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Criar | ✅ Automático | Coloca na cena um objeto atacável com Resistência (e Impenetrável). Cobertura e aprisionamento ficam com a mesa. |
 | Cura | ✅ Automático | Botão Poderes → Curar; sem estabilizar à parte, ressurreição, fadiga ou bônus contra doença e veneno |
 | Dano | ✅ Automático | Cria o ataque |
-| Deflexão | ✅ Automático | Botão Defletir nos ataques à distância diretos acertados: rola a Deflexão (mínimo 11 no dado) contra o ataque. Com o extra Reflexão, o ataque defletido pode ser refletido (e redirecionado). A distância até o alvo do ataque dá -2 (médio) ou -5 (longo), com o alcance da graduação de Deflexão; além do longo, não defletem. Os botões de resistência da mensagem original continuam visíveis. |
+| Deflexão | ✅ Automático | Botão Defletir nos ataques à distância diretos acertados: rola a Deflexão (mínimo 11 no dado) contra o ataque. Com o extra Reflexão, o ataque defletido pode ser refletido (e redirecionado). A distância até o alvo do ataque dá -2 (médio) ou -5 (longo), com o alcance da graduação de Deflexão; além do longo, não defletem. Se a deflexão der certo, os botões de resistência da mensagem do ataque somem para todos. |
 | Duplicação | ✅ Automático | Cria uma cópia do personagem (exige permissão de criar atores). |
 | Encolhimento | ✅ Automático | Sem velocidade e tamanho |
 | Enfraquecer | ✅ Automático | Habilidades, defesas, perícias (2 graduações por ponto) e um poder do alvo (a graduação cai e volta junto com os pontos) |
@@ -234,7 +234,7 @@ Os botões **Adicionar poder** e **Adicionar vantagem** da ficha abrem os constr
 | Vulnerável / Indefeso | ✅ Automático | Esquiva e Aparar pela metade / em 0; acerto contra Indefeso é crítico. |
 | Caído | ✅ Automático | −5 nos ataques corpo a corpo dele; contra ele +5 de perto e −5 à distância. |
 | Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Morto | ✅ Automático | Rolar uma ação pede confirmação (defesas rolam livres). |
-| Tonto, Compelido, Controlado | ✅ Automático | Aviso das ações limitadas; no turno do personagem em combate, a segunda ação pede confirmação (poder, ataque ou teste, fora defesa). |
+| Tonto, Compelido, Controlado | ✅ Automático | Aviso das ações limitadas; no turno do personagem em combate, a segunda ação diferente pede confirmação (poder, ataque ou teste, fora defesa); repetir a mesma ação para tentar de novo não conta. |
 | Moribundo | ✅ Automático | Fortitude CD 15 ao ganhar a condição e a cada rodada no turno dele; estabiliza com 2 graus, morre com 3 graus de falha somados. |
 | Impedido, Imóvel, Cego, Desatento | ✅ Automático | Impedido e Imóvel limitam o movimento; Cego e Desatento dão -5 nos ataques. Surdo é só lembrete |
 | Condições combinadas | ✅ Automático | Aplicam as condições básicas que as compõem. |
