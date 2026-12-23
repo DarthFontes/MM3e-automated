@@ -46,7 +46,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
 | Imitar | ✅ Automático | Copiar do alvo: características, perícias e poderes viram uma forma. Vantagens são manuais. |
 | Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
-| Imunidade | ✅ Automático | Escolhas do livro, agrupadas por custo, com a graduação do poder igual à soma. O descritor só é pedido onde o livro exige. Conferidos: críticos, resistências (Fortitude, Vontade, Resistência), descritores (também os da lista do poder atacante), veneno, doença, envelhecimento, sufocamento, suporte vital e interação. Reflexão e Redirecionar aparecem como aviso quando a imunidade vale. Os demais, como condições ambientais, ficam como lembrete. |
+| Imunidade | ✅ Automático | Escolhas do livro, agrupadas por custo, com a graduação do poder igual à soma. O descritor só é pedido onde o livro exige. Conferidos: críticos, resistências (Fortitude, Vontade, Resistência), descritores (também os da lista do poder atacante), veneno, doença, envelhecimento, sufocamento, suporte vital e interação. Com o extra Reflexão, a mensagem de imunidade ganha o botão Refletir: ataque normal com o seu modificador contra o atacante (com Redirecionar, contra o alvo marcado); não vale para ataques de área. Os demais, como condições ambientais, ficam como lembrete. |
 | Intangibilidade | ✅ Automático | Ligar e desligar a forma; dano físico não atinge (pergunta se é energia nas formas 2 e 3). Falta de Força fica com a mesa. |
 | Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
 | Invocar | ✅ Automático | Cria a ficha do capanga com graduação x 15 pontos. |

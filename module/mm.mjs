@@ -776,7 +776,7 @@ Hooks.on('renderChatMessage', (message, html, data) => {
       const saveScore = isObject(tokenActor) ? objectToughness(tokenActor) : tokenData.defense[savetype].total;
       const name = `${game.i18n.localize(CONFIG.MM3.defenses[savetype])}`;
 
-      rollVs(tokenActor, name, saveScore, vs, {typeAtk:typeAtk, atk:dataAtk, str:dataStr, tkn:token}, {alt:hasAlt});
+      rollVs(tokenActor, name, saveScore, vs, {typeAtk:typeAtk, atk:dataAtk, str:dataStr, tkn:token, from:{actor:message.speaker?.actor, token:message.speaker?.token}}, {alt:hasAlt});
   });
 
   html.find('button.btnBlessure').click(async ev => {

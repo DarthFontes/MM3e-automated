@@ -11,7 +11,7 @@ import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
 import { ligadoContext, openLigado, postLinked, blockedAlone, groupStamp, sharedDie, rememberDie } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
-import { applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
+import { reflection, applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
@@ -543,7 +543,12 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 
   // Immunité : le test de résistance est réussi d'office
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
-    if(isImmune(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk))) return sayImmune(actor, immuneNotes(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk)));
+    if(isImmune(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk))) {
+      const back = reflection(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk));
+      const offer = back.reflect && data?.from?.token && !dataAtk.area?.has ? {from:data.from, atk:JSON.stringify(dataAtk), str:JSON.stringify(data.str ?? {}), redirect:back.redirect} : null;
+
+      return sayImmune(actor, immuneNotes(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk)), offer);
+    }
   }
 
   if(typeAtk !== false && !isSuccess) {

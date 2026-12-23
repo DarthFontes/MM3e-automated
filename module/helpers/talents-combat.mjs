@@ -394,6 +394,22 @@ function buttonsFor(data) {
   return list;
 }
 
+// Imunidade com Reflexão: um ataque normal com o modificador de quem refletiu, contra o atacante
+// (ou, com Redirecionar, contra o alvo marcado, dentro do alcance do ataque)
+async function reflectBack(data) {
+  const defender = await fromUuid(data.actor);
+  const origin = canvas.scene.tokens.find(tk => tk.id === data.from?.token);
+  const atk = JSON.parse(data.atk);
+  const marked = targeted();
+  const token = data.redirect && marked && marked.actor?.uuid !== defender?.uuid ? marked : origin;
+
+  if(!defender || !token) return ui.notifications.warn(t('SemAtacante'));
+
+  const skills = skillsOf(defender, atk.type === 'combatdistance' ? 'combatdistance' : 'combatcontact').map(s => s.total);
+
+  await strikeAgain({actor:data.actor, atk:data.atk, str:data.str, score:Math.max(...skills)+penalty(defender)}, token, t('Refletir'));
+}
+
 export function registerTalents() {
   Hooks.on('updateCombat', onChokeTurn);
 
@@ -401,6 +417,15 @@ export function registerTalents() {
     const choke = message.flags?.[SCOPE]?.estrangular;
 
     if(choke) html.find('button.btnEstrangular').click(() => startChoke(choke));
+
+    const reflect = message.flags?.[SCOPE]?.refletir;
+
+    if(reflect && fromUuidSync(reflect.actor)?.isOwner) {
+      const button = $(`<button type="button">${t('Refletir')}</button>`);
+
+      button.click(() => reflectBack(reflect));
+      html.find('.message-content').append(button);
+    }
 
     const data = message.flags?.[SCOPE]?.ataque;
 

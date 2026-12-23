@@ -435,10 +435,24 @@ export function immuneNotes(actor, typeAtk, save, descripteur) {
   return notes;
 }
 
+// Imunidade com Reflexão (e Redirecionar) contra o ataque: o que pode ser oferecido ao jogador
+export function reflection(actor, typeAtk, save, descripteur) {
+  const hits = matching(actor, typeAtk, save, descripteur).filter(i => !i.half);
+
+  return {reflect:hits.some(i => i.reflect), redirect:hits.some(i => i.redirect)};
+}
+
 export async function sayHalf(actor) {
   await say(actor, t('Immunite'), [t('Metade', {name:actor.name})]);
 }
 
-export async function sayImmune(actor, notes = []) {
-  await say(actor, t('Immunite'), [t('Immunise', {name:actor.name}), ...notes]);
+// offer: {from, atk, str, redirect} do ataque, para o botão Refletir da mensagem
+export async function sayImmune(actor, notes = [], offer = null) {
+  const lines = [t('Immunise', {name:actor.name}), ...notes];
+
+  await ChatMessage.create({
+    speaker:ChatMessage.getSpeaker({actor:actor}),
+    content:`<h3>${t('Immunite')}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
+    ...(offer ? {flags:{[SCOPE]:{refletir:{actor:actor.uuid, ...offer}}}} : {}),
+  });
 }
