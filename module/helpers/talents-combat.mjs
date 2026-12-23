@@ -13,6 +13,7 @@ import { speedOf } from "./movimento.mjs";
 import { isObject, objectDefense } from "./bases.mjs";
 import { hasImmunity } from "./sante.mjs";
 import { modValue } from "./modifiers-list.mjs";
+import { pxPerMetre } from "./area.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.TALENTO.${key}`, data) : game.i18n.localize(`MM3.TALENTO.${key}`);
@@ -189,16 +190,41 @@ async function interpose(data, actor) {
 /* ---------- Deflexão ---------- */
 
 // Poder Deflexão ligado de um personagem (o seu ou o de quem defende os outros)
-const deflector = actor => [...actor?.items ?? []].find(i => i.type === 'pouvoir' && i.getFlag(SCOPE, 'preset') === 'deflexao' && i.system.activate) ?? null;
+export const deflector = actor => [...actor?.items ?? []].find(i => i.type === 'pouvoir' && i.getFlag(SCOPE, 'preset') === 'deflexao' && i.system.activate) ?? null;
 
-// Deflexão no lugar da defesa ativa: o d20 de 10 ou menos conta 10 a mais; ganha quem passa o ataque
-async function deflect(data, actor, item) {
+// Alcance da Deflexão (graduação x 7,5 m curto, x 15 m médio, x 30 m longo): -2 no médio, -5 no longo, nada além
+export function deflectRange(rank, metres) {
+  if(metres <= rank*7.5) return {penalty:0, out:false};
+  if(metres <= rank*15) return {penalty:-2, out:false};
+  if(metres <= rank*30) return {penalty:-5, out:false};
+
+  return {penalty:0, out:true};
+}
+
+// Distância entre dois tokens, em metros
+const metresBetween = (a, b) => a && b ? gap(a, b)/pxPerMetre() : 0;
+
+// Resultado da Deflexão: o d20 de 10 ou menos conta 10 a mais; ganha quem passa o ataque (empate é do atacante)
+export const deflectOutcome = (die, bonus, attackTotal) => {
+  const total = die+bonus+(die <= 10 ? 10 : 0);
+
+  return {total:total, success:total > Number(attackTotal)};
+};
+
+// Deflexão no lugar da defesa ativa. options.distance (em metros) substitui a medida entre os tokens.
+export async function deflect(data, actor, item, options={}) {
   const rank = Number(item.system.cout?.rang) || 0;
-  const r = await roll(rank+penalty(actor));
-  const total = r.die <= 10 ? r.total+10 : r.total;
-  const success = total > Number(data.total);
+  const target = canvas.scene.tokens.find(tk => tk.id === data.target);
+  const distance = options.distance ?? metresBetween(options.token, target);
+  const range = deflectRange(rank, distance);
 
-  await say(actor, t('Defletir'), [`<b>${total}</b> / ${data.total}`, t(success ? 'Defletido' : 'NaoDefletido')], [r.roll]);
+  if(range.out) return ui.notifications.warn(t('ForaDeAlcance'));
+
+  const r = await roll(rank+range.penalty+penalty(actor));
+  const {total, success} = deflectOutcome(r.die, rank+range.penalty+penalty(actor), data.total);
+  const lines = [`<b>${total}</b> / ${data.total}${range.penalty ? ` (${t('PenalidadeDistancia', {value:range.penalty})})` : ''}`, t(success ? 'Defletido' : 'NaoDefletido')];
+
+  await say(actor, t('Defletir'), lines, [r.roll]);
 
   // Reflexão (e Redirecionar): depois de defletir, o ataque volta ao atacante
   if(!success || modValue(item, 'refletir') === null) return;
@@ -413,7 +439,7 @@ function buttonsFor(data) {
     if(direct && atk.type === 'combatdistance' && data.total) {
       const guard = canvas.scene.tokens.find(tk => tk.actor?.isOwner && tk.actor.uuid !== data.actor && deflector(tk.actor));
 
-      if(guard) list.push(['Defletir', () => deflect(data, guard.actor, deflector(guard.actor))]);
+      if(guard) list.push(['Defletir', () => deflect(data, guard.actor, deflector(guard.actor), {token:guard})]);
     }
 
     if(direct) {
