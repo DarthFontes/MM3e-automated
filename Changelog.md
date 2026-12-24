@@ -14,6 +14,7 @@
 - Alongamento: a mensagem do botão Poderes mostra o bônus de agarrar limitado pelo NP.
 - Defletir: o botão e as linhas de salvamento somem do ataque depois de uma deflexão bem-sucedida.
 - Poderes: a sincronização dos efeitos ativos roda uma vez por vez e só no cliente que pode editar o poder, o que evita o erro "ActiveEffect does not exist" ao criar e alterar um poder em sequência rápida.
+- Bônus de perícia automáticos: Atraente, Memória Eidética, Tolerância Maior (correr e nadar) e Inimigo Favorito (alvo marcado com o nome do inimigo) já vêm marcados na janela de perícia quando o uso escolhido pede o bônus; dá para desmarcar.
 - Moribundo: o estado é removido quando o personagem morre, e fica só Morto.
 - Contra-atacar: a lista de poderes do alvo não mostra mais os permanentes, que não podem ser desligados.
 

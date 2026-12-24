@@ -124,7 +124,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 |---|---|---|
 | Artífice | ✅ Automático | Como o Inventor, com Especialidade: Magia. |
 | Assustar | ✅ Automático | Perícia Intimidação → Assustar |
-| Atraente | 🟡 Parcial | +2 (+5) em Enganação e Persuasão (marque na rolagem). |
+| Atraente | ✅ Automático | +2 (+5) em Enganação e Persuasão: já vem marcado ao enganar (Mentir, Insinuar, Pregar uma peça) e ao mudar atitudes (Atitude, Negociar, Favor); nos outros usos, marque à mão. |
 | Bem Informado | ✅ Automático | Teste para já saber sobre o alvo (uso em Investigação ou Persuasão). |
 | Bem Relacionado | ✅ Automático | Peça favores (uso em Persuasão). |
 | Contatos | ✅ Automático | Obtenha informação em um minuto (uso em Investigação). |
@@ -135,7 +135,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Ferramentas Aprimoradas | ✅ Automático | Ignora a penalidade por falta de ferramentas. |
 | Finta Ágil | ✅ Automático | Finte com Acrobacia, se for melhor (Enganação → Fintar). |
 | Idiomas | 🟡 Parcial | Idiomas adicionais, dobrando por graduação. |
-| Inimigo Favorito | 🟡 Parcial | +2 em Enganação, Intimidação, Intuição e Percepção contra ele (marque na rolagem). |
+| Inimigo Favorito | 🟡 Parcial | +2 em Enganação, Intimidação, Intuição e Percepção contra ele: já vem marcado quando o alvo marcado tem no nome o inimigo escrito no nome da vantagem (ex.: "Inimigo Favorito (Robôs)"); senão, marque à mão. |
 | Inventor | ✅ Automático | Botão Vantagens: projeto, construção, improviso, uso por cena e compra como poder. |
 | Maestria em Perícia | ✅ Automático | Teste de rotina (10) com a perícia escolhida, mesmo sob pressão. |
 | Rastrear | ✅ Automático | Siga rastros (uso em Percepção). |
@@ -167,10 +167,10 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Equipamento | ✅ Automático | Existe no construtor e na biblioteca; já marca a opção de equipamento e soma 5 pontos por graduação |
 | Esforço Extraordinário | ✅ Automático | Botão Esforço extra: dois benefícios e custo dobrado |
 | Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
-| Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |
+| Memória Eidética | ✅ Automático | +5 para lembrar: já vem marcado nas perguntas de Especialidade; nos outros testes de memória, marque à mão. |
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
 | Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |
-| Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo. |
+| Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo (já marcado ao correr e nadar). |
 | Trabalho em Equipe | 🟡 Parcial | +5 ao ajudar em testes de equipe (marque na rolagem). |
 | Transe | 🟡 Parcial | Entre em transe (uso em Percepção, CD 15). |
 

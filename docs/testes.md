@@ -339,6 +339,10 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Ligar um alternativo mais caro ao principal pelo seletor: aviso "custa mais que o poder principal" e o seletor volta para "Principal".
 - [ ] Tema escuro: botões do chat (Defletir, Interpor, Refletir) escuros, e o título "Efeitos Principais" da ficha do poder legível.
 - [ ] Criar um poder e logo em seguida mudar a graduação, ligar e desligar, várias vezes seguidas (como jogador e como mestre): nenhum erro "ActiveEffect ... does not exist" ou "SocketError" no console (F12).
+- [ ] Persuasão com Atraente: escolher Atitude (ou Negociar, Favor) marca o bônus de Atraente sozinho; Normal ou outro uso deixa desmarcado. Enganação: marca em Mentir, Insinuar e Pregar uma peça, não em Disfarce. Com 2 graduações o bônus é +5.
+- [ ] Especialidade com Memória Eidética: o uso Responder perguntas marca +5; Trabalho não. Atletismo com Tolerância Maior: Correr e Nadar marcam +5; Saltar não.
+- [ ] Inimigo Favorito escrito como "Inimigo Favorito (Robôs)": com um "Robô ..." marcado, o bônus vem marcado nas perícias de Enganação, Intimidação, Intuição e Percepção; com outro alvo, não.
+- [ ] Desmarcar (ou marcar) um bônus à mão e trocar o uso: a sua escolha é mantida. A nota sobre os bônus automáticos aparece na janela.
 - [ ] Tolerância Maior: salvamento contra um ataque com descritor de calor, frio, fome, sede, fadiga ou sufocamento soma +5, com a nota "Tolerância Maior: +5" na mensagem. Com outro descritor (ex.: fogo, mental), não soma.
 - [ ] Aflição com condições nos 3 graus: falhar por 2 graus tira a condição do 1º grau e deixa só a do 2º; por 3 graus ficam só as do 3º.
 - [ ] Aflição Cumulativa ou Progressiva subindo de grau: as condições do grau anterior saem, e o teste de recuperação passa a valer só para as novas.

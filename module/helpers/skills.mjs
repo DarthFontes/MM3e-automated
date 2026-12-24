@@ -8,6 +8,7 @@ import { OPPOSED, opposed, removeFrom, addStatuses, hasTalent, runAction } from 
 import { morphBonus } from "./powers.mjs";
 import { has, rankOf, hasForSkill, rollBonus, spendHeroPoint } from "./advantages.mjs";
 
+const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.USAGE.${key}`, data) : game.i18n.localize(`MM3.USAGE.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ''));
 
@@ -156,16 +157,36 @@ const available = (actor, what) => (USES[what] ?? []).filter(u => {
   return !u.need || has(actor, u.need);
 });
 
-// Bonus de circonstance proposés selon les talents du personnage
+const plain = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// Inimigo Favorito: o nome da vantagem diz o inimigo (ex.: "Inimigo Favorito (Robôs)"); confere com o alvo marcado
+export function favoriteEnemyMatches(actor, target) {
+  if(!target) return false;
+
+  const hay = plain(target.name);
+  const base = plain(game.i18n.localize('MM3.VANTAGE.inimigoFavorito.Nom')).split(/[^a-z0-9]+/);
+  const talents = [...actor?.items ?? []].filter(i => i.type === 'talent' && i.getFlag(SCOPE, 'preset') === 'inimigoFavorito');
+
+  return talents.some(item => plain(item.name).split(/[^a-z0-9]+/)
+    .filter(word => word.length >= 4 && !base.includes(word))
+    .map(word => word.replace(/(es|s)$/, ''))
+    .some(stem => stem.length >= 3 && hay.includes(stem)));
+}
+
+// Usos em que o bônus vale sem dúvida (o livro): marcados de saída, o jogador pode desmarcar
+const ATTRACTIVE_USES = ['Mentir', 'Insinuer', 'Pieger', 'Attitude', 'Negocier', 'Faveur'];
+const ENDURANCE_USES = ['Courir', 'Nager'];
+
+// Bonus de circonstance proposés selon les talents du personnage; auto(use) diz se já vem marcado
 function bonuses(actor, what) {
   const list = [];
-  const add = (id, value) => list.push({label:game.i18n.localize(`MM3.VANTAGE.${id}.Nom`), value:value});
+  const add = (id, value, auto = null) => list.push({id:id, label:game.i18n.localize(`MM3.VANTAGE.${id}.Nom`), value:value, auto:auto});
 
-  if(has(actor, 'atraente') && ['duperie', 'persuasion'].includes(what)) add('atraente', rankOf(actor, 'atraente') >= 2 ? 5 : 2);
-  if(has(actor, 'inimigoFavorito') && ['duperie', 'intimidation', 'perspicacite', 'perception'].includes(what)) add('inimigoFavorito', 2);
+  if(has(actor, 'atraente') && ['duperie', 'persuasion'].includes(what)) add('atraente', rankOf(actor, 'atraente') >= 2 ? 5 : 2, use => ATTRACTIVE_USES.includes(use?.id));
+  if(has(actor, 'inimigoFavorito') && ['duperie', 'intimidation', 'perspicacite', 'perception'].includes(what)) add('inimigoFavorito', 2, () => favoriteEnemyMatches(actor, game.user.targets.first()?.actor));
   if(has(actor, 'ambienteFavorito')) add('ambienteFavorito', 2);
-  if(has(actor, 'memoriaEidetica') && what === 'expertise') add('memoriaEidetica', 5);
-  if(has(actor, 'toleranciaMaior') && what === 'athletisme') add('toleranciaMaior', 5);
+  if(has(actor, 'memoriaEidetica') && what === 'expertise') add('memoriaEidetica', 5, use => use?.id === 'Question');
+  if(has(actor, 'toleranciaMaior') && what === 'athletisme') add('toleranciaMaior', 5, use => ENDURANCE_USES.includes(use?.id));
   if(has(actor, 'trabalhoEquipe')) add('trabalhoEquipe', 5);
   // Animais: -10 nas perícias de interação, a não ser com Empatia com Animais
   if(!has(actor, 'empatiaAnimais') && ['duperie', 'intimidation', 'persuasion'].includes(what)) list.push({label:game.i18n.localize('MM3.TALENTO.Animal'), value:-10});
@@ -178,6 +199,8 @@ function bonuses(actor, what) {
 async function fixed(actor, name, total, die) {
   await say(actor, esc(name), [`${esc(actor.name)} : <b>${die+total}</b> (${die} + ${total})`]);
 }
+
+export { bonuses };
 
 export const hasUses = (actor, what) => actor?.type === 'personnage' && !!USES[what];
 
@@ -398,7 +421,8 @@ export function openSkill(actor, what, name, total, dataKey={}) {
       ${trained && !rank ? `<p class="notes">${t('NonForme')}</p>` : ''}
       <div class="mm3-use-fields"></div>
       <div class="form-group"><label>${t('Modificateur')}</label><input type="number" name="mod" value="0" /></div>
-      ${extras.map(b => `<div class="form-group"><label>${b.label} (+${b.value})</label><input type="checkbox" name="bonus" value="${b.value}" /></div>`).join('')}
+      ${extras.map((b, i) => `<div class="form-group"><label>${b.label} (+${b.value})</label><input type="checkbox" name="bonus" data-index="${i}" value="${b.value}" ${b.auto?.(null) ? 'checked' : ''} /></div>`).join('')}
+      ${extras.some(b => b.auto) ? `<p class="notes mm3-bonus-note">${t('BonusAuto')}</p>` : ''}
       ${heroic.map(h => `<div class="form-group"><label>${h.label}</label><input type="checkbox" name="heroic" value="${h.id}" /></div>`).join('')}
     </form>`,
     buttons:{
@@ -445,9 +469,18 @@ export function openSkill(actor, what, name, total, dataKey={}) {
     },
     default:'ok',
     render:html => {
+      // O jogador que mexeu num bônus não tem a escolha trocada pelo contexto
+      html.find('[name="bonus"]').change(ev => $(ev.currentTarget).attr('data-touched', '1'));
+
       html.find('[name="use"]').change(ev => {
         const value = ev.currentTarget.value;
         const box = html.find('.mm3-use-fields');
+
+        html.find('[name="bonus"]').each((i, el) => {
+          if(el.dataset.touched) return;
+
+          el.checked = !!extras[Number(el.dataset.index)]?.auto?.(value === '' ? null : uses[Number(value)]);
+        });
 
         box.html(fields(actor, value === '' ? null : uses[Number(value)]));
         box.find('a[data-dc]').click(e => box.find('[name="dc"]').val(e.currentTarget.dataset.dc));
