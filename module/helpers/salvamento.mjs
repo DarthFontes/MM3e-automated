@@ -40,6 +40,14 @@ export function enhanceSaves(message, html) {
 
   if(!buttons.length) return;
 
+  // Ataque combinado numa equipe: o salvamento está no cartão do ataque de equipe
+  if(message?.flags?.[SCOPE]?.equipe) {
+    buttons.each((i, el) => $(el).closest('div.btn').remove());
+    html.find('.dice-result').first().append(`<p class="mm3-save-team">${game.i18n.localize('MM3.REGRAS.EquipeCombinado')}</p>`);
+
+    return;
+  }
+
   const saved = savesOf(message);
   const list = $('<div class="mm3-saves"></div>');
   let pending = 0;

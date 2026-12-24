@@ -964,7 +964,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     };
 
     await afterEffect(actor, {extras:extras, name:name, btn:btn, atk:atkJson, str:pRoll.dataStr, target:tgt});
-    attackData = {hit:true, atk:atkJson, btn:btn};
+    attackData = {hit:true, atk:atkJson, btn:btn, degrees:dSuccess};
   } else {
     attackData = {hit:false, atk:JSON.stringify({...dataCbt, extras:extras, ...stamp}), btn:[]};
     pRoll = {

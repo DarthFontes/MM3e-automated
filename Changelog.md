@@ -14,6 +14,7 @@
 - Alongamento: a mensagem do botão Poderes mostra o bônus de agarrar limitado pelo NP.
 - Defletir: o botão e as linhas de salvamento somem do ataque depois de uma deflexão bem-sucedida.
 - Poderes: a sincronização dos efeitos ativos roda uma vez por vez e só no cliente que pode editar o poder, o que evita o erro "ActiveEffect does not exist" ao criar e alterar um poder em sequência rápida.
+- Ataque de equipe (menu Regras, só o mestre): com o alvo marcado, combina os acertos recentes escolhidos contra ele. Os ataques precisam ter o mesmo efeito e salvamento, a até 5 graduações um do outro; vale o de maior graduação e os graus de sucesso dos demais somam +2 (um grau) ou +5 (três ou mais). Um cartão novo traz a CD somada, e os ataques combinados perdem os botões de salvamento.
 - Ajudar (menu Regras): a ação padrão do livro. O ajudante faz um teste de ataque contra CD 10 e o aliado marcado ganha +2 (um grau) ou +5 (três ou mais) em um teste de ataque ou em Esquiva e Aparar, até o fim do próximo turno dele. Trabalho em Equipe soma +5 ao teste de quem ajuda, como já fazia no Teste de equipe.
 - Salto (efeito Movimento): o botão Poderes mostra a distância máxima do salto parado, a velocidade do salto (limitada à graduação 7) e o tempo no ar nos saltos acima disso.
 - Ambiente Favorito: botão Vantagens para escolher, a cada turno, se o +2 vale nos testes de ataque ou em Esquiva e Aparar (a escolha vale até o início do próximo turno do personagem). O bônus deixou de aparecer nas perícias, onde o livro não o prevê.

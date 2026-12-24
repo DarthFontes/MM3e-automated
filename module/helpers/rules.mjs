@@ -250,7 +250,7 @@ export async function canSwitchArray(actor, item) {
 
 /* ---------- Botão da ficha ---------- */
 
-const ACTIONS = {Queda:fall, Equipe:team, Ajudar:aid, Contra:counter, Perigos:async actor => (await import("./hazards.mjs")).openHazards(actor)};
+const ACTIONS = {Queda:fall, Equipe:team, Ajudar:aid, EquipeAtaque:async actor => (await import("./equipe-ataque.mjs")).teamAttack(actor), Contra:counter, Perigos:async actor => (await import("./hazards.mjs")).openHazards(actor)};
 
 export function openRules(actor) {
   new Dialog({
