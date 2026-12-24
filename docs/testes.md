@@ -1,17 +1,13 @@
 ## 3. Aflições
 
-- [ ] Passar de turno: o alvo faz o teste de recuperação.
 - [ ] Aflições com graus fixos (Sono, Pasmar etc.): recuperação conforme o modelo.
 
 ## 4. Movimento
 
-- [ ] Vitesse/Velocidade, Voo, Natação, Salto, Escavação: a linha de movimento aparece na ficha com a distância certa.
 - [ ] Supervelocidade: gera também a linha de velocidade.
-- [ ] Crescimento e Encolhimento: alteram tamanho e valores.
 
 ## 5. Manobras de combate (dentro das perícias)
 
-- [ ] Clicar numa perícia de Combate Corpo a Corpo (ou na característica Luta): Agarrar, Derrubar, Desarmar e Mirar (perto) aparecem como usos; o total clicado é o bônus de ataque.
 - [ ] Combate à Distância (ou Destreza): Mirar (à distância).
 - [ ] Enganação: Fintar (e Finta Ágil), Zombar e Tontear. Intimidação: Desmoralizar, Assustar e Tontear.
 - [ ] Defender-se (com Defesa Aprimorada) fica no botão Vantagens.
@@ -19,13 +15,6 @@
 - [ ] Um jogador usando manobra contra um NPC: o mestre ativo aplica o status (socket).
 - [ ] Status temporários somem no momento certo.
 - [ ] Agarrar soma Alongamento e Membros Extras.
-
-## 6. Saúde
-
-- [ ] **Enfraquecer:** no construtor, escolher a característica, defesa, perícia ou "um poder do alvo" e a resistência (Vigor ou Vontade); o valor cai e se recupera um ponto por turno.
-- [ ] **Cura:** botão Poderes → Curar cura o alvo marcado; remove a pior condição por grau. Passar um minuto também fica no botão Poderes.
-- [ ] **Regeneração:** remove penalidades e condições com o tempo (passar de turno e passar um minuto).
-- [ ] **Imunidade:** crítico, Vigor, Vontade, Resistência e por descritor; o alvo imune recebe a mensagem e não sofre. Veja também a seção Imunidade e Reflexão.
 
 ## 7. Poder Variável
 
@@ -35,38 +24,27 @@
 - [ ] Criar o poder: ele nasce desligado, ligado ao Variável, e o menu do Variável reabre mostrando-o.
 - [ ] Ficha de um poder do Variável: o construtor mostra a reserva sem contar o próprio poder duas vezes.
 - [ ] Ligar um poder que já existia ao Variável pela aba Automação da ficha do poder.
-- [ ] Montar configurações no menu e ativar uma: as outras desligam.
 - [ ] Montar na hora (temporário): some ao trocar ou desligar.
-- [ ] Passar da reserva (graduação x 5): avisa e não ativa.
 - [ ] Tentar ligar um poder do Variável à mão: o sistema bloqueia.
-- [ ] Vários poderes dentro da mesma configuração, dividindo os pontos.
 - [ ] Apagar o Variável: o temporário some e o menu vira poderes comuns.
 - [ ] Forma Alternativa (sem limite de reserva), Imitar e Metamorfo.
 
 ## 8. Usos de perícias
 
 - [ ] Clicar numa perícia: aparece a escolha de uso (ex.: Atletismo, Correr).
-- [ ] Testar um uso de cada tipo: CD fixa, oposto, aberto, opcional, furto, fuga e salto.
-- [ ] Perícias: Acrobacias, Atletismo, Enganação, Especialidade, Intuição, Intimidação, Investigação, Percepção, Persuasão, Prestidigitação, Furtividade, Tecnologia, Tratamento, Veículos.
 - [ ] Marcar circunstâncias, teste de rotina (10), conta como 20 e Sorte de Principiante.
 - [ ] Rolar pela macro da barra: o mesmo menu aparece.
 
 ## 9. Vantagens (botão Vantagens)
 
-- [ ] Inspirar: bônus nos testes do aliado e expiração.
 - [ ] Mirar: bônus no ataque.
 - [ ] Esquiva de Área (Evasão): bônus contra ataques em área.
 - [ ] Ponto de Herói: gastar e recuperar.
-- [ ] Defesa Aprimorada até o próximo turno.
-- [ ] Esforço Extraordinário, Segunda Chance e Sorte.
-- [ ] Duro de Matar estabiliza sozinho.
 - [ ] Perícia Alvo e Crítico Aprimorado nos ataques.
 - [ ] Vantagens só com lembrete mostram a descrição.
 
 ## 10. Poderes diversos (botão Poderes)
 
-- [ ] Deflexão, Leitura Mental, Nulificar, Ilusão, Controle de Sorte, Absorção.
-- [ ] Duplicação e Invocar: criam o ator (precisa de permissão de criar atores).
 - [ ] Absorção: o bônus cai um grau por turno.
 - [ ] Teleporte, Comunicação, Sentido Remoto, Ambiente, Criar, Mover Objeto, Imortalidade, Rapidez, Alongamento e Poder de Carga mostram as informações calculadas.
 - [ ] Poderes só narrativos mostram o lembrete.
@@ -95,13 +73,8 @@
 
 ## 12. Extras e falhas
 
-- [ ] A pasta Modificadores tem os 61 itens (arrastar continua funcionando, mas o construtor é o caminho principal).
+- [ ] A pasta Modificadores tem os 157 itens (arrastar continua funcionando, mas o construtor é o caminho principal).
 - [ ] Área marcada no construtor: o ataque liga a área. Desmarcar: desliga.
-- [ ] Acurado (valor 2): +4 no teste de ataque, avisado no chat.
-- [ ] Impreciso (valor 1): −2 no teste de ataque.
-- [ ] Inconstante: com 10 ou menos o ataque falha; com 11 ou mais segue.
-- [ ] Cansativo: sobe um nível de fadiga por uso (cansado, exausto, incapacitado).
-- [ ] Distração: usuário fica vulnerável.
 - [ ] Ataque contra vários alvos conta como um uso só (a fadiga sobe um nível).
 - [ ] Outro modificador (ex.: Penetrante): mensagem de lembrete no chat.
 - [ ] O custo do poder na ficha bate com o custo mostrado no construtor.
@@ -113,42 +86,14 @@
 - [ ] Efeito sem exclusivos (ex.: Dano): a seção não aparece.
 - [ ] Usar um ataque com um exclusivo (ex.: Aflição Progressiva): o lembrete aparece no chat.
 
-### Custos corrigidos
-
-- [ ] **Removível** (valor 1) num poder de 20 PP: o custo cai para 16. Valor 2 (Facilmente Removível): cai para 12. A ficha mostra o mesmo número do construtor.
-- [ ] **Penetrante** com valor 3: soma 3 pontos no total, não por graduação.
-- [ ] **Resistência Alternativa**: começa em +0 por graduação; mudar para 1 soma 1 por graduação.
-
 ### Efeito Alternativo
 
-- [ ] Marcar o extra **Efeito Alternativo** num poder: o poder vira Alternativo (1 PP no total, o custo real aparece como teórico) sem somar o ponto duas vezes.
-- [ ] Escolher o poder principal no seletor da ficha: só aceita se o custo do alternativo não passar o do principal.
-- [ ] Ligar um alternativo desliga o principal e os outros alternativos do mesmo arranjo.
-- [ ] Mudar o seletor para Dinâmico: custa 2 PP e o extra continua marcado.
-- [ ] Poder de duração permanente com o extra: não vira alternativo e o extra não soma custo.
 - [ ] Desmarcar o extra: o poder volta a ser padrão.
 
 ### Exclusivos automatizados (têm o ícone de raio no construtor)
 
-- [ ] Aflição com **Condição Extra**: a aba Automação mostra uma segunda condição por grau, e o alvo recebe as duas.
-- [ ] Aflição **Cumulativa**: dois acertos de 1º grau deixam o alvo no 2º grau.
-- [ ] Aflição **Progressiva**: falhar na recuperação sobe um grau; no 3º grau os testes param.
-- [ ] **Grau Limitado**: falhar por muito não passa do 2º grau.
-- [ ] **Recuperação Instantânea**: a condição sai sozinha no fim do turno do alvo.
-- [ ] **Resistência Alternativa (+0)**: o primeiro teste é de Esquiva; o de recuperação é o do poder.
-- [ ] Enfraquecer **Progressivo**: perde mais a cada turno até passar no teste, e só então começa a recuperar.
-- [ ] Cura com **Estabilizar**: tira Moribundo mesmo com o teste falhando.
-- [ ] Cura **Energizante**: tira Fatigado/Exausto e quem cura passa a sofrer.
-- [ ] Cura **Empática**: quem cura recebe as condições removidas.
-- [ ] Cura com **Ressurreição** em alvo Morto: com 20 ou mais volta Incapacitado.
-- [ ] Cura **Restauradora**: devolve pontos tirados por Enfraquecer.
 - [ ] Imunidade **Limitada à Metade do Efeito**: o alvo testa contra uma CD menor, com aviso no chat.
-- [ ] Voo **Aquático**: aparece uma segunda linha de natação (graduação −2).
-- [ ] Encolhimento com **Força Normal**: Força e Intimidação não caem.
 - [ ] Invocar: o capanga nasce Tonto; com **Ativo** ou **Heróico**, não; com **Controlado**, nasce Controlado.
-- [ ] Invocar com **Capangas Múltiplos** e **Horda**: cria todos de uma vez e o invocador fica Vulnerável.
-- [ ] Mover Objeto com **Dano**: cria um ataque à distância.
-- [ ] Leitura Mental **Cumulativa**: sucessos repetidos no mesmo alvo somam graus.
 
 ## 13. Efeitos em área
 
@@ -254,14 +199,9 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 ## Cobertura, camuflagem e invisibilidade
 
 - [ ] No menu de condições do token aparecem Cobertura parcial/total e Camuflagem parcial/total.
-- [ ] Atacar um alvo com Cobertura parcial: -2 no ataque, escrito no nome da rolagem. Total: -5. Cobertura e camuflagem somam.
-- [ ] Alvo com poder **Invisibilidade** ligado: -5 sem marcar nada. Desligar o poder: sem penalidade.
-- [ ] Alvo com **Camuflagem** de graduação 2 ou mais ligada: -5 (com a falha Parcial: -2).
 - [ ] Atacante com a condição Cego: -5.
-- [ ] Alvo caído atacado à distância com cobertura total: -5 no total, não -10.
 - [ ] Área contra um alvo com cobertura: o salvamento de Esquiva ganha +2 ou +5.
 - [ ] Efeito sem teste de ataque e sem área contra alvo com camuflagem total: pede confirmação.
-- [ ] Botão Vantagens → **Ataque Preciso**: escolher as opções (uma por graduação); a penalidade escolhida some. Cobertura total continua valendo.
 
 ## Esforço extra
 
@@ -318,22 +258,15 @@ Com o combate iniciado, no turno do personagem.
 - [ ] A janela lista calor, frio, fome e sede, sufocamento, vácuo, doença, veneno, radiação e fogo.
 - [ ] Calor ou frio: o teste de Vigor sai com CD 10 mais os testes anteriores; falhar deixa Fatigado, depois Exausto, Incapacitado e Moribundo (a condição nova substitui a anterior).
 - [ ] Passar no teste: nada muda. A mensagem repete a frequência dos testes.
-- [ ] Sufocamento: mostra por quantas rodadas segura o fôlego (10 mais o dobro do Vigor); falhar deixa Incapacitado e, na falha seguinte, Moribundo.
-- [ ] Vácuo (CD 20): um grau de falha deixa Atordoado; dois ou mais, Incapacitado.
-- [ ] Personagem com a Imunidade certa (ex.: calor, frio, vácuo, suporte vital): a mensagem diz que é imune e não rola.
-- [ ] Tolerância Maior: +5 automático em calor, frio, fome e sufocamento (aparece na mensagem). O campo de bônus soma Tratamento ou outro valor.
 - [ ] Doença, veneno e radiação com Aflição: a condição do grau de falha é aplicada e as dos graus menores saem; sem condição escolhida, só mostra os graus de falha.
 - [ ] Doença, veneno e radiação com Enfraquecer: o personagem perde pontos da característica escolhida (veja a ficha).
 - [ ] Fogo: sai o cartão de dano com o botão de Resistência (CD 15 mais a graduação).
 
 ## Deflexão, Refletir e Imunidade com Reflexão
 
-- [ ] Atacar à distância um personagem (ou aliado) com o poder Deflexão ligado: o botão **Defletir** aparece na mensagem do ataque para o dono da Deflexão.
-- [ ] Defletir com sucesso (resultado maior que o ataque): a mensagem do ataque perde os botões de resistência e mostra "Ataque defletido". Em outro cliente aberto, o mesmo.
 - [ ] Defletir sem sucesso: nada muda, o ataque acerta normalmente.
 - [ ] Atacante em distância média: -2 na deflexão; longa: -5; além da longa: avisa que está fora de alcance e não rola.
 - [ ] Mais de um personagem seu com Deflexão ligada: o botão pergunta quem defende (o alvo vem marcado).
-- [ ] Deflexão com o extra Reflexão e sucesso: aparece a mensagem com o botão **Refletir o ataque**; o botão rola um ataque normal contra o atacante.
 - [ ] Deflexão com Redirecionar e outro alvo marcado: o ataque refletido vai contra o alvo marcado.
 - [ ] Imunidade (ex.: veneno) com o extra Reflexão: ao ser atacado por algo a que é imune, a mensagem de imunidade tem o botão **Refletir o ataque**.
 - [ ] Contra um ataque de área, o ataque refletido vira um ataque comum contra um só alvo.
@@ -344,13 +277,10 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Imunidade: a ficha do poder agrupa as opções por custo; só pede o descritor onde o livro exige; a graduação do poder acompanha a soma.
 - [ ] Imunidade por descritor (também os da lista do poder atacante): veneno, doença, envelhecimento, sufocamento e suporte vital.
 - [ ] Sentidos: todas as opções do livro, com quantidade e total de graduações usadas contra a graduação do poder.
-- [ ] Sentidos no ataque: acurado, ultravisão e visão na penumbra, penetra camuflagem e infravisão mudam as penalidades de camuflagem e escuridão.
-- [ ] Botão Poderes do Sentidos: teste de Percepção com a penalidade de distância, Sentido de Perigo e Rastrear.
 
 ## Ligado e Efeito Alternativo no mesmo poder
 
 - [ ] No poder com Ligado, o botão **Montar** abre o menu e bloqueia o que as regras proíbem (Alternativos diferentes, alcance diferente, o mesmo efeito ligado a si mesmo).
-- [ ] Usar um efeito ligado sozinho é bloqueado; usar o principal dispara todos juntos com um resumo.
 - [ ] Salvamentos do mesmo tipo usam o mesmo dado.
 
 ## Movimento: Estabilidade
@@ -373,7 +303,6 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Perigos → doença com Aflição e uma condição de 1º ou 2º grau: a condição entra no teste de Vigor de recuperação. Em combate, passar o turno do personagem rola o teste; passou, a condição sai.
 - [ ] Fora de combate, o botão Poderes → Passar um minuto rola até 10 testes de recuperação (um por rodada) numa mensagem só, e para no primeiro sucesso.
 - [ ] Doença no 3º grau: nenhum teste de recuperação.
-- [ ] Defletir à distância: com tokens a 3 casas de vão e casa de 1,5 m, o alcance medido é 4,5 m; confira a faixa (curta, média, longa) na mensagem com a penalidade.
 - [ ] Efeito Movimento com Adaptação ao Ambiente (graduação 1): a aba Automação mostra duas caixas (Ambiente que impede o movimento, Ambiente que reduz a visibilidade).
 - [ ] Marcar "impede o movimento" dentro de um Ambiente que reduz a velocidade: a velocidade do personagem não cai. Desmarcar: volta a cair.
 - [ ] Com graduação 1 e as duas caixas marcadas, só a primeira vale; com graduação 2, as duas valem.

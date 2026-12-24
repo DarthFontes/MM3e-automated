@@ -87,7 +87,7 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
     lines.push(t('Folego', {rounds:holdBreath(stamina)}));
   }
 
-  if(bonus) lines.push(t('Bonus', {value:bonus > 0 ? `+${bonus}` : bonus}));
+  if(bonus) lines.push(t('BonusLinha', {value:bonus > 0 ? `+${bonus}` : bonus}));
 
   lines.push(t('Teste', {total:roll.total, dd:dd}));
 

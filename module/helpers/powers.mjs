@@ -139,10 +139,15 @@ async function summon(actor, item, duplicate) {
     data.name = `${actor.name} (${item.name})${count > 1 ? ` ${n}` : ''}`;
 
     // La copie n'a pas le pouvoir de duplication.
-    if(duplicate) data.items = data.items.filter(i => i._id !== item.id);
-    else {
+    if(duplicate) {
+      data.items = data.items.filter(i => i._id !== item.id);
+      // A duplicata é um capanga (a menos que seja Heróica) e não tem pontos heroicos
+      data.flags = {...data.flags, [SCOPE]:{...data.flags?.[SCOPE], capanga:!has('heroico')}};
+      data.system = {...data.system, heroisme:0};
+    } else {
       data.system = {pp:{base:rank*15}};
-      data.flags = {[SCOPE]:{capanga:true}};
+      // Heróico: não segue as regras de capangas, é um personagem normal
+      data.flags = has('heroico') ? {} : {[SCOPE]:{capanga:true}};
     }
 
     const created = await Actor.create(data);
@@ -260,7 +265,8 @@ const ACTIONS = {
   // Tamanho normal é -2: a graduação do efeito soma a ele na tabela de distâncias
   alongamento:async (actor, item) => {
     const shift = sizeShift(actor);
-    const lines = [t('AlongamentoInfo', {rank:rankOf(item), reach:distanceText(rankOf(item)+shift-2)})];
+    const np = Number(actor.system?.puissance) || 0;
+    const lines = [t('AlongamentoInfo', {rank:np ? Math.min(rankOf(item), np) : rankOf(item), reach:distanceText(rankOf(item)+shift-2)})];
 
     if(shift) lines.push(t('AlongamentoTamanho', {shift:`${shift > 0 ? '+' : ''}${shift}`}));
 
