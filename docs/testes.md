@@ -307,9 +307,34 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Marcar "impede o movimento" dentro de um Ambiente que reduz a velocidade: a velocidade do personagem não cai. Desmarcar: volta a cair.
 - [ ] Com graduação 1 e as duas caixas marcadas, só a primeira vale; com graduação 2, as duas valem.
 
-## Capangas, Alongamento e Morfar
-- [ ] Combate com 3 tokens do mesmo capanga: "Rolar todos" dá a mesma iniciativa aos três.
-- [ ] Rolar a iniciativa de só um capanga: os outros do mesmo ator sem iniciativa recebem o mesmo valor.
-- [ ] Capanga tentando gastar ponto heroico (Esforço Extra, rolar de novo): avisa que capangas não têm pontos heroicos.
-- [ ] Alongamento com Crescimento ligado: a mensagem do botão Poderes mostra o tamanho e o alcance maior.
-- [ ] Morfar com Metamorfo, Ataque ou Resistível: a mensagem lembra cada extra e falha.
+## Cartão de salvamento (1.58.6)
+
+- [ ] Atacar um alvo e acertar: a mensagem mostra uma linha com o retrato, o nome, a defesa com a CD (ex.: "Esquiva · CD 18") e um d20.
+- [ ] Clicar no d20 (dono do alvo): rola com o valor do alvo contra a CD; a linha passa a mostrar o total com ✓ (sucesso) ou ✗ (falha) e o d20 some.
+- [ ] A linha fica travada: não dá para rolar duas vezes, nem depois de recarregar a página ou em outro cliente.
+- [ ] Alt+clique no d20: abre a janela de modificador e usa o valor informado.
+- [ ] Dano e Aflição no mesmo ataque: duas linhas do mesmo alvo, cada uma com a sua defesa e CD.
+- [ ] Jogador clicando no d20 do próprio personagem: o resultado aparece na linha para todos (passa pelo mestre ativo). O d20 do alvo dos outros aparece apagado e não clica.
+- [ ] Sem mestre conectado: o jogador rola, a mensagem de resultado sai, mas a linha não ganha a marca de concluída (avisar se isso incomodar).
+- [ ] Área com 3 ou mais alvos: cada alvo tem a sua mensagem com a sua linha.
+- [ ] Botão **Rolar todos** (só o mestre vê): rola os pendentes das mensagens do mesmo ataque; as linhas já feitas não rolam de novo.
+- [ ] Dois ataques iguais em sequência (menos de 30 s): conferir se o Rolar todos junta os dois grupos (limite conhecido).
+- [ ] Alvo imune ao efeito: a linha mostra "—" com ✓ e a mensagem de imunidade sai como antes.
+- [ ] Alvo com Resistência Impenetrável (ou Intangível) que ignora o efeito: a linha mostra "—" com ✓.
+- [ ] Veículo ou QG como alvo: usa a Robustez do objeto.
+- [ ] Deflexão bem-sucedida: as linhas e o Rolar todos somem do ataque junto com os botões de resistência.
+- [ ] Mensagens antigas do chat (anteriores a esta versão): ganham o visual novo, sem resultado guardado.
+- [ ] Tema escuro: linhas, bordas, retrato e as cores do ✓ e ✗ legíveis; botões de Defletir e Refletir escuros.
+- [ ] A CD agora aparece para todos os jogadores, na linha do alvo.
+
+## Correções da 1.58.6
+
+- [ ] Duplicação: a cópia nasce como capanga (marca no token), sem pontos heroicos, sem o poder Duplicação e Tonta.
+- [ ] Invocar com **Heróico**: a criatura não é capanga e não nasce Tonta. Duplicação com Heróico também não é capanga.
+- [ ] Perigos com Tolerância Maior (calor, frio, fome ou sufocamento): a mensagem mostra "Bônus no teste: +5".
+- [ ] Alongamento com NP menor que a graduação: a mensagem do botão Poderes mostra o bônus limitado pelo NP.
+- [ ] Defletir com sucesso: o botão Defletir some da mensagem do ataque, inclusive para quem abrir o chat depois.
+- [ ] Moribundo falhando até a morte: o estado Moribundo sai e fica só Morto. Cura com Ressurreição ainda devolve o morto como Incapacitado.
+- [ ] Contra-atacar com alvo marcado: a lista de poderes do alvo não traz os permanentes (Proteção, Regeneração).
+- [ ] Ligar um alternativo mais caro ao principal pelo seletor: aviso "custa mais que o poder principal" e o seletor volta para "Principal".
+- [ ] Tema escuro: botões do chat (Defletir, Interpor, Refletir) escuros, e o título "Efeitos Principais" da ficha do poder legível.
