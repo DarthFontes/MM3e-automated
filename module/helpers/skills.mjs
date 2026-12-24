@@ -346,7 +346,19 @@ async function resolve(actor, name, total, use, choice) {
 
   if(detail) lines.push(detail);
 
-  if(use.id === 'Evaluer' && personnage) lines.push(...evaluate(actor, personnage, degre));
+  // Avaliação: o que foi descoberto vai em sussurro para quem avaliou e para o mestre
+  if(use.id === 'Evaluer' && personnage) {
+    const found = evaluate(actor, personnage, degre);
+
+    if(found.length) {
+      await ChatMessage.create({
+        speaker:ChatMessage.getSpeaker({actor:actor}),
+        whisper:[...new Set([game.user.id, ...game.users.filter(u => u.isGM).map(u => u.id)])],
+        content:`<h3>${esc(personnage.name)}</h3>${found.map(l => `<p>${l}</p>`).join('')}`,
+      });
+      lines.push(t('AvaliacaoSussurro'));
+    }
+  }
   if(use.id === 'Transe' && degre > 0) lines.push(...await enterTrance(actor, result.total));
 
   if(degre > 0) await apply(actor, personnage, use.onOk);

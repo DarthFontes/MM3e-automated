@@ -6,6 +6,12 @@
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
 - Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
 - Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
+- Avaliação: o que foi descoberto vai em sussurro para o avaliador e o mestre.
+- Transe: agir pergunta se quer sair do transe e, ao sair, limpa a condição.
+- Segunda Chance: lê a ameaça do nome do talento e pergunta antes de rerrolar um teste que não a cita.
+- Sentido Remoto: lista quem está a até 10 m do ponto remoto e leva a câmera até ele.
+- Ajudar: o bônus de ataque pode ser ligado a um oponente e só vale contra ele.
+- Alcance: a Deflexão e os ataques usam a mesma regra de faixas (curto, médio e longo).
 - Moldável: mostra o volume (m³ e casas) ao usar e ignora alvos marcados fora do alcance de efeitos à distância.
 - Sentido Remoto: mostra a distância do ponto e, sem alvos marcados, testa quem está a até 3 m dele.
 - Avaliação: o uso "Avaliar combate" compara os bônus de ataque e defesa do alvo (melhor, pior, igual) e revela um valor exato por grau extra.

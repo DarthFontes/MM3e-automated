@@ -68,7 +68,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | Linha de velocidade na ficha; o botão Poderes mostra a distância máxima do salto parado (graduação menos 2), a velocidade do salto e o tempo no ar nos saltos longos |
 | Sentidos | 🟡 Parcial | Todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder. Aplicados nos ataques: acurado, contra-ataca camuflagem, infravisão, visão no escuro, ultravisão e penumbra (vencem a luz fraca), penetra camuflagem (ignora névoa e fumaça). Contra-ataca Ilusão dispensa o teste contra ilusões. O botão Poderes faz o teste de Percepção com a penalidade de distância (Estendido divide por 10), o Sentido de Perigo (graus de sucesso na surpresa) e Rastrear. As demais opções são lembrete. |
-| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe: os alvos marcados ou, sem alvos, quem está a até 3 m do ponto. Mostra a distância até o ponto e guarda a posição dele. A visão em si não é deslocada. |
+| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe: os alvos marcados ou, sem alvos, quem está a até 3 m do ponto. Mostra a distância até o ponto e guarda a posição dele. Lista quem está a até 10 m do ponto e leva a câmera até lá (volta ao desligar). A visão e o fog de guerra não são deslocados. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |
 | Supervelocidade | ✅ Automático | +4 de iniciativa por graduação, linha de velocidade e Rapidez pelo botão Poderes. |
@@ -158,7 +158,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | Nome | Situação | Observação |
 |---|---|---|
-| Avaliação | ✅ Automático | Uso "Avaliar combate" em Intuição, oposto à Enganação do alvo marcado: com a vitória, a mensagem diz se cada bônus de ataque e defesa do alvo é melhor, pior ou igual ao seu, e cada grau extra revela um bônus exato. Mentir com mais de um grau de falha continua com o mestre. |
+| Avaliação | ✅ Automático | Uso "Avaliar combate" em Intuição, oposto à Enganação do alvo marcado: com a vitória, a mensagem diz se cada bônus de ataque e defesa do alvo é melhor, pior ou igual ao seu, e cada grau extra revela um bônus exato. O que foi descoberto vai em sussurro para quem avaliou e para o mestre. Mentir com mais de um grau de falha continua com o mestre. |
 | Benefício | 📝 Só lembrete | Gratificação definida com o Mestre. |
 | Capanga | ✅ Automático | Botão Vantagens cria o personagem com 15 pontos por graduação e o atualiza quando a graduação muda. |
 | De Pé | ✅ Automático | Levante-se como ação livre, sem teste. |
@@ -169,10 +169,10 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
 | Memória Eidética | ✅ Automático | +5 para lembrar: já vem marcado nas perguntas de Especialidade; nos outros testes de memória, marque à mão. |
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
-| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). Aplicar o resultado e conferir a ameaça escolhida continuam à mão. |
+| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). A ameaça é lida do nome do talento (ex.: "Segunda Chance (Queda)"): se o teste não a cita, pergunta antes de rerrolar. Aplicar o resultado continua à mão. |
 | Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo (já marcado ao correr e nadar). |
 | Trabalho em Equipe | ✅ Automático | +5 no teste de quem ajuda: no Teste de equipe e na ação Ajudar (menu Regras). Os ataques de equipe usam o ataque de cada um, sem bônus extra. |
-| Transe | ✅ Automático | Uso "Entrar em transe" em Percepção (CD 15): com sucesso, aplica a condição Transe, mostra o fôlego (Vigor + Percepção) e a CD para saber que você está vivo. Em transe, veneno e doença ficam suspensos e o sufocamento usa a melhor entre Fortitude e Vontade, com o fôlego maior. Sair do transe é remover a condição. |
+| Transe | ✅ Automático | Uso "Entrar em transe" em Percepção (CD 15): com sucesso, aplica a condição Transe, mostra o fôlego (Vigor + Percepção) e a CD para saber que você está vivo. Em transe, veneno e doença ficam suspensos e o sufocamento usa a melhor entre Fortitude e Vontade, com o fôlego maior. Agir pede para sair do transe (remove a condição e a marca); o mestre também pode remover a condição. |
 
 ## Perícias
 
@@ -284,7 +284,7 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 | Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha (com teste de Vigor de recuperação no fim de cada turno, ou até 10 testes, um por rodada, em Passar um minuto) ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
 | Ataque de equipe | ✅ Automático | Menu Regras → Ataque de equipe (só o mestre), com o alvo marcado: lista os acertos recentes contra ele e combina os escolhidos. Exige o mesmo efeito e salvamento, a até 5 graduações um do outro; vale a maior graduação, e os graus dos demais dão +2 (um grau) ou +5 (três ou mais). Os ataques combinados perdem os botões de salvamento, e um cartão novo traz a CD somada. Atrasar a iniciativa até o mais lento fica com a mesa |
-| Ajudar (ação padrão) | ✅ Automático | Menu Regras → Ajudar: teste de ataque do ajudante contra CD 10 (marque o aliado); um grau dá +2 e três ou mais dão +5, em um teste de ataque (gasto no próximo ataque) ou em Esquiva e Aparar, até o fim do próximo turno do aliado. Não confere se o aliado está lutando contra o mesmo oponente |
+| Ajudar (ação padrão) | ✅ Automático | Menu Regras → Ajudar: teste de ataque do ajudante contra CD 10 (marque o aliado); um grau dá +2 e três ou mais dão +5, em um teste de ataque (gasto no próximo ataque) ou em Esquiva e Aparar, até o fim do próximo turno do aliado. O bônus de ataque pode ser ligado a um oponente (escolhido na janela, padrão: o segundo alvo marcado) e só vale contra ele; o de Esquiva e Aparar não confere o oponente |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |
 

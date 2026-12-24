@@ -4,20 +4,11 @@
  */
 import { pxPerMetre } from "./area.mjs";
 import { tokenMetres } from "./talents-combat.mjs";
+import { rangeBand } from "./alcance-regra.mjs";
 
 const t = (key, data) => data ? game.i18n.format(`MM3.ALCANCE.${key}`, data) : game.i18n.localize(`MM3.ALCANCE.${key}`);
 
-// Faixa de uma distância (em metros) para a graduação: {mod, band} ou {out:true}
-export function rangeBand(rank, metres) {
-  const r = Number(rank) || 0;
-
-  if(r <= 0) return {mod:0, band:null};
-  if(metres <= r*7.5+0.01) return {mod:0, band:'curto'};
-  if(metres <= r*15+0.01) return {mod:-2, band:'medio'};
-  if(metres <= r*30+0.01) return {mod:-5, band:'longo'};
-
-  return {out:true, max:r*30};
-}
+export { rangeBand };
 
 // Distância em metros entre as bordas dos tokens do atacante e do alvo (null se não der para medir)
 function metresBetween(actor, targetDoc) {

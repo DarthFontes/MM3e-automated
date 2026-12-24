@@ -41,7 +41,7 @@ export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bo
 const ATTACK_BATCH = new Map();
 export const ATTACK_BATCH_MS = 2000;
 
-export async function attackBonus(actor) {
+export async function attackBonus(actor, targetId=null) {
   const recent = ATTACK_BATCH.get(actor?.id);
   let aim = 0;
   let aid = 0;
@@ -57,7 +57,10 @@ export async function attackBonus(actor) {
 
   const help = actor?.getFlag?.(SCOPE, 'ajuda');
 
-  if(help?.kind === 'ataque') aid = Number(help.bonus) || 0;
+  // Ajudar contra um oponente: só vale no ataque contra ele (os outros alvos não gastam o bônus)
+  const wrongFoe = help?.opponent && targetId && help.opponent !== targetId;
+
+  if(help?.kind === 'ataque' && !wrongFoe) aid = Number(help.bonus) || 0;
 
   if(actor?.id && (aim || aid)) ATTACK_BATCH.set(actor.id, {at:Date.now(), aim:aim, aid:aid});
 
@@ -67,7 +70,7 @@ export async function attackBonus(actor) {
     await deleteStatus(actor, 'vulnerability');
   }
 
-  if(help?.kind === 'ataque') await actor.unsetFlag(SCOPE, 'ajuda');
+  if(help?.kind === 'ataque' && !wrongFoe) await actor.unsetFlag(SCOPE, 'ajuda');
 
   return rollBonus(actor)+aim+aid+favoriteBonus(actor, 'ataque');
 }
@@ -113,6 +116,22 @@ export async function spendHeroPoint(actor) {
 }
 
 // Rejoue les dés du dernier message de ce personnage
+// Ameaça de cada Segunda Chance: o que o nome do talento traz depois de "Segunda Chance" (ex.: "Segunda Chance (Queda)")
+const plain = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, ' ').toLowerCase();
+
+export function threatsOf(names, base) {
+  const cut = plain(base);
+
+  return names.map(name => plain(name).replace(cut, '').replace(/[()\[\]:\-–—]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+// O teste parece ser contra alguma das ameaças? (alguma palavra de 4 letras ou mais aparece no teste)
+export function matchesThreat(threats, text) {
+  const body = plain(text);
+
+  return threats.some(threat => threat.split(' ').filter(w => w.length >= 4).some(w => body.includes(w.replace(/(es|s)$/, ''))) || body.includes(threat));
+}
+
 async function reroll(actor, keepBest, addTen) {
   const message = [...game.messages].reverse().find(m => m.speaker?.actor === actor.id && m.rolls?.length);
 
@@ -125,6 +144,17 @@ async function reroll(actor, keepBest, addTen) {
   if(keepBest && message.getFlag(SCOPE, 'segundaChance')) {
     ui.notifications.warn(t('SegundaUsada'));
     return false;
+  }
+
+  // Segunda Chance vale só para a ameaça escolhida: avisa quando o teste não parece ser dela
+  if(keepBest) {
+    const threats = threatsOf(talents(actor, 'segundaChance').map(i => i.name), t('segundaChance.Nom'));
+
+    if(threats.length && !matchesThreat(threats, `${message.flavor ?? ''} ${message.content ?? ''}`)) {
+      const ok = await Dialog.confirm({title:t('segundaChance.Nom'), content:`<p>${t('SegundaAmeaca', {threats:esc(threats.join(', '))})}</p>`, defaultYes:false});
+
+      if(!ok) return false;
+    }
   }
 
   const old = message.rolls[0];

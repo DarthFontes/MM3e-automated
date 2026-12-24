@@ -57,6 +57,25 @@ export const limiting = actor => LIMIT.find(id => on(actor, id)) ?? null;
 export async function canAct(actor, key='') {
   if(actor?.type !== 'personnage') return true;
 
+  // Transe (vantagem): agir é sair do transe, a qualquer momento e à vontade do personagem
+  if(actor.getFlag?.(SCOPE, 'transe')) {
+    if(!actor.statuses?.has('enthralled')) await actor.unsetFlag(SCOPE, 'transe');
+    else {
+      const leave = await Dialog.confirm({
+        title:t('TranseSair'),
+        content:`<p>${t('TranseSairTexto', {name:foundry.utils.escapeHTML(actor.name)})}</p>`,
+        yes:() => true,
+        no:() => false,
+        defaultYes:true,
+      });
+
+      if(!leave) return false;
+
+      await actor.toggleStatusEffect('enthralled', {active:false});
+      await actor.unsetFlag(SCOPE, 'transe');
+    }
+  }
+
   const block = blocking(actor);
 
   if(block) {

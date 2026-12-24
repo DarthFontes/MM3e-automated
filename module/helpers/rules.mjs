@@ -142,10 +142,14 @@ async function aid(actor) {
   if(!ally) return ui.notifications.warn(t('SemAliado'));
 
   const skills = combatSkills(actor);
+  // Oponente do aliado: o bônus de ataque só vale contra ele (o livro exige o mesmo oponente)
+  const markedFoe = [...game.user.targets].find(tk => tk.actor && tk.actor.uuid !== ally.uuid && tk.actor.uuid !== actor.uuid);
+  const foes = (canvas.scene?.tokens?.contents ?? []).filter(tk => tk.actor && tk.actor.uuid !== ally.uuid && tk.actor.uuid !== actor.uuid);
   const picked = await prompt(t('Ajudar'),
     `<p><label>${t('AjudarPericia')}</label> <select name="skill">${skills.map((s, i) => `<option value="${i}">${esc(s.label)} (${s.total >= 0 ? '+' : ''}${s.total})</option>`).join('')}</select></p>
-    <p><label>${t('AjudarTipo')}</label> <select name="kind"><option value="ataque">${t('AjudarAtaque')}</option><option value="defesa">${t('AjudarDefesa')}</option></select></p>`,
-    html => ({skill:skills[Number(html.find('[name="skill"]').val())], kind:html.find('[name="kind"]').val()}));
+    <p><label>${t('AjudarTipo')}</label> <select name="kind"><option value="ataque">${t('AjudarAtaque')}</option><option value="defesa">${t('AjudarDefesa')}</option></select></p>
+    <p><label>${t('AjudarOponente')}</label> <select name="foe"><option value="">—</option>${foes.map(tk => `<option value="${tk.id}" ${markedFoe?.document?.id === tk.id ? 'selected' : ''}>${esc(tk.name)}</option>`).join('')}</select></p>`,
+    html => ({skill:skills[Number(html.find('[name="skill"]').val())], kind:html.find('[name="kind"]').val(), foe:html.find('[name="foe"]').val() || ''}));
 
   if(!picked?.skill) return;
 
@@ -159,7 +163,7 @@ async function aid(actor) {
   const lines = [`${esc(actor.name)}: <b>${roll.total}</b> / 10${team ? ` (${t('TrabalhoEquipe', {value:team})})` : ''}`];
 
   if(bonus) {
-    const data = {kind:picked.kind, bonus:bonus, until:aidUntil(ally), source:actor.name};
+    const data = {kind:picked.kind, bonus:bonus, until:aidUntil(ally), source:actor.name, ...(picked.kind === 'ataque' && picked.foe ? {opponent:picked.foe} : {})};
 
     if(ally.isOwner) await ally.setFlag(SCOPE, 'ajuda', data);
     else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'ajuda', target:ally.uuid, data:data});

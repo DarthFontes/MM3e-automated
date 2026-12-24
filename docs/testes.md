@@ -348,6 +348,12 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Menu Regras → Ataque de equipe (como mestre, com o alvo marcado, depois de 2 ou 3 ataques acertarem o mesmo alvo): a janela lista os acertos recentes com autor, ataque, CD e graus. Combinar dois Danos contra Resistência: aparece um cartão com a CD do maior mais +2 (um grau dos outros) ou +5 (três ou mais), e as mensagens combinadas mostram "Combinado em um ataque de equipe" no lugar dos botões.
 - [ ] Ataque de equipe com um efeito sem teste de ataque (Rajada Mental etc.) e um ataque com teste, mesma defesa: os dois aparecem na lista, e o efeito sem teste conta como um grau.
 - [ ] Ajudar com bônus de ataque e depois atacar vários alvos de uma vez: o bônus vale para todos os testes do mesmo ataque, e some no ataque seguinte. Vale também para Mirar.
+- [ ] Ajudar com oponente escolhido: atacar outro alvo não gasta o bônus; atacar o oponente soma e gasta.
+- [ ] Avaliação: o resultado chega em sussurro só para quem avaliou e para o mestre; no chat público fica a linha dizendo isso.
+- [ ] Transe: depois de entrar, tentar rolar um ataque ou perícia pergunta se quer sair do transe; Sim remove a condição e rola, Não cancela.
+- [ ] Segunda Chance com o talento nomeado "Segunda Chance (Queda)": usar logo depois de um teste que não cita queda pergunta se quer usar mesmo assim; depois de um teste de queda, rerrola direto.
+- [ ] Sentido Remoto: a mensagem lista quem está a até 10 m do ponto, e a câmera vai até lá; ao desligar, volta para o personagem.
+- [ ] Deflexão: o alcance (curto/médio/longo, -2/-5) continua igual ao de antes.
 - [ ] Moldável: ao usar, aparece o volume em m³ e em casas; marcar alvos além do alcance de um efeito à distância: os de fora são ignorados com o aviso de alcance.
 - [ ] Sentido Remoto: a mensagem mostra a distância do ponto remoto; sem alvos marcados, testa quem está a até 3 m dele.
 - [ ] Avaliação (vantagem), perícia Intuição → "Avaliar combate" com um alvo marcado: com a vitória, a mensagem lista ataque e defesas do alvo como melhor/pior/igual, e cada grau extra mostra um valor exato.

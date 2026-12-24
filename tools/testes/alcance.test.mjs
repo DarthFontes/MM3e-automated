@@ -1,5 +1,5 @@
 import { check, finish } from "./preparo.mjs";
-const { rangeBand } = await import("../../module/helpers/alcance.mjs");
+const { rangeBand } = await import("../../module/helpers/alcance-regra.mjs");
 
 check(rangeBand(4, 30), {mod:0, band:'curto'}, 'até graduação x 7,5 m: sem penalidade');
 check(rangeBand(4, 31), {mod:-2, band:'medio'}, 'até graduação x 15 m: -2');

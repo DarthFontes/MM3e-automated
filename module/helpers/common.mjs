@@ -801,7 +801,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   const hidden = attackCover(actor, token?.actor, data.attaque);
   // Multiataque em vários alvos: cada ataque sofre o número de alvos como penalidade
   const spread = extras.multi && game.user.targets.size > 1 ? game.user.targets.size : 0;
-  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod+reach.mod-spread;
+  let total = score+await attackBonus(actor, tgt)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod+reach.mod-spread;
 
   if(spread) hidden.note += ` (${game.i18n.localize('MM3.EXTRAS.Multiataque')} -${spread})`;
   if(reach.note) hidden.note += reach.note;

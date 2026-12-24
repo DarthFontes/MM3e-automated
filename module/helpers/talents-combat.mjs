@@ -9,6 +9,7 @@ import { grab, disarm, addStatuses, critThreshold } from "./manoeuvres.mjs";
 import { postSave } from "./attack-extras.mjs";
 import { attackCover } from "./cover.mjs";
 import { proneMod, penalty, on } from "./conditions.mjs";
+import { rangeBand } from "./alcance-regra.mjs";
 import { speedOf } from "./movimento.mjs";
 import { isObject, objectDefense } from "./bases.mjs";
 import { hasImmunity } from "./sante.mjs";
@@ -229,11 +230,12 @@ export async function chooseGuard(guards, targetId) {
 
 // Alcance da Deflexão (graduação x 7,5 m curto, x 15 m médio, x 30 m longo): -2 no médio, -5 no longo, nada além
 export function deflectRange(rank, metres) {
-  if(metres <= rank*7.5) return {penalty:0, out:false};
-  if(metres <= rank*15) return {penalty:-2, out:false};
-  if(metres <= rank*30) return {penalty:-5, out:false};
+  // Sem graduação só alcança quem está colado (mesma regra de antes)
+  if(!(Number(rank) > 0)) return {penalty:0, out:metres > 0};
 
-  return {penalty:0, out:true};
+  const result = rangeBand(rank, metres);
+
+  return result.out ? {penalty:0, out:true} : {penalty:result.mod, out:false};
 }
 
 // Distância entre dois tokens, em metros

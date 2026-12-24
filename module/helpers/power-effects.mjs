@@ -391,6 +391,11 @@ async function sentidoRemoto(actor, item) {
     await actor.unsetFlag(SCOPE, 'sentidoRemoto');
     await clearMark(actor, 'remoto');
 
+    // A câmera volta para o personagem
+    const own = tokenOf(actor);
+
+    if(own && canvas.animatePan) canvas.animatePan({x:own.center.x, y:own.center.y, duration:600});
+
     return say(actor, item.name, [t('Desligado')]);
   }
 
@@ -419,6 +424,14 @@ async function sentidoRemoto(actor, item) {
   const near = canvas.tokens.placeables
     .filter(tk => tk.actor && tk.actor !== actor && !tk.document.hidden && Math.hypot(tk.center.x-point.x, tk.center.y-point.y) <= 3*pxPerMetre())
     .map(tk => tk.actor);
+
+  // O que o ponto remoto enxerga (até 10 m) e a câmera vai para lá
+  const seen = canvas.tokens.placeables
+    .filter(tk => tk.actor && tk.actor !== actor && !tk.document.hidden && Math.hypot(tk.center.x-point.x, tk.center.y-point.y) <= 10*pxPerMetre())
+    .map(tk => esc(tk.name));
+
+  if(seen.length) lines.push(t('PontoVe', {names:seen.join(', ')}));
+  if(canvas.animatePan) canvas.animatePan({x:point.x, y:point.y, duration:600});
 
   lines.push(t('PontoDistancia', {distance:Math.round(Math.hypot(token.center.x-point.x, token.center.y-point.y)/pxPerMetre())}));
 

@@ -28,4 +28,12 @@ check(many.every(l => /<b>/.test(l)), true, 'graus de sobra revelam tudo');
 check(tranceBreath(3, 4), 24, 'transe: fôlego com Vigor + Percepção (10 + 2 por graduação)');
 check(tranceBreath(3, 0), 16, 'sem Percepção vale só o Vigor');
 
+const { threatsOf, matchesThreat } = await import('../../module/helpers/advantages.mjs');
+const threats = threatsOf(['Segunda Chance (Queda)', 'Segunda Chance: Armadilhas'], 'Segunda Chance');
+check(threats, ['queda', 'armadilhas'], 'a ameaça é o que vem depois do nome da vantagem');
+check(threatsOf(['Segunda Chance'], 'Segunda Chance'), [], 'sem ameaça escrita não há o que conferir');
+check(matchesThreat(['queda'], 'Atletismo — Queda do prédio'), true, 'o teste cita a ameaça');
+check(matchesThreat(['armadilhas'], 'Perícia: Segurança (armadilha)'), true, 'plural e singular batem');
+check(matchesThreat(['queda'], 'Dano: Rajada de fogo'), false, 'outro teste não bate');
+
 finish('avaliacao');
