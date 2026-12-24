@@ -1,3 +1,23 @@
+## Versão 1.58.6
+### Novidades
+- Cartão de salvamento no chat: cada botão de resistência vira uma linha com o retrato do alvo, a defesa, a CD e um d20. Clicar no d20 rola com o valor do alvo; o total e o ✓/✗ ficam na própria linha, que é travada depois da rolagem.
+- Quem não é dono do alvo vê a linha com o d20 apagado (antes o botão sumia). O resultado de um jogador chega à mensagem pelo mestre ativo.
+- Botão Rolar todos (só do mestre): rola os salvamentos pendentes do mesmo ataque, útil em áreas com vários alvos.
+- Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
+
+### Correções
+- Duplicação: a cópia agora é um capanga e nasce sem pontos heroicos, como diz o livro.
+- Invocar Heróico: as criaturas deixam de ser marcadas como capangas, e passam a ser tratadas como personagens normais.
+- Perigos: a mensagem mostra o valor do bônus no teste (por exemplo +5 da Tolerância Maior), e não o texto do campo.
+- Alongamento: a mensagem do botão Poderes mostra o bônus de agarrar limitado pelo NP.
+- Defletir: o botão e as linhas de salvamento somem do ataque depois de uma deflexão bem-sucedida.
+- Moribundo: o estado é removido quando o personagem morre, e fica só Morto.
+- Contra-atacar: a lista de poderes do alvo não mostra mais os permanentes, que não podem ser desligados.
+
+### Alterações
+- Tema escuro: botões dos talentos no chat (Defletir, Interpor, Refletir), título dos Efeitos Principais e o novo cartão de salvamento.
+- A CD do salvamento agora aparece para todos os jogadores, na linha do alvo.
+
 ## Versão 1.58.5
 ### Novidades
 - Capangas: a iniciativa é rolada uma vez para todos os capangas do mesmo ator (rolar para um já dá o mesmo valor aos colegas sem iniciativa), e capangas não gastam pontos heroicos (nem para evitar fadiga).
