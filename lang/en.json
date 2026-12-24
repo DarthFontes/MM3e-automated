@@ -525,7 +525,7 @@
       "percepcaoDesc":"anyone who perceives it: target tokens by hand (T key); a successful check means no effect",
       "Raio":"{m} m radius",
       "Comprimento":"{m} m long",
-      "Posicionar":"Click on the map to place the area. Right-click or Esc cancels.",
+      "Posicionar":"Click on the map to place the area. Right-click or Esc cancels.","ForaDeAlcance":"Out of range: the area origin must be within {m} m (rank x 30 m).",
       "Origem":"Click the area's point of origin. Right-click or Esc cancels.",
       "Direcao":"Click to choose the area's direction.",
       "NaoAfetado":"{name} is not affected by the Perception area."

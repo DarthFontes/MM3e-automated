@@ -525,7 +525,7 @@
       "percepcaoDesc":"cualquiera que lo perciba: selecciona las fichas a mano (tecla T); una tirada exitosa significa sin efecto",
       "Raio":"radio de {m} m",
       "Comprimento":"{m} m de largo",
-      "Posicionar":"Haz clic en el mapa para colocar el área. Clic derecho o Esc cancela.",
+      "Posicionar":"Haz clic en el mapa para colocar el área. Clic derecho o Esc cancela.","ForaDeAlcance":"Fuera de alcance: el origen del área debe estar a {m} m como máximo (graduación x 30 m).",
       "Origem":"Haz clic en el punto de origen del área. Clic derecho o Esc cancela.",
       "Direcao":"Haz clic para elegir la dirección del área.",
       "NaoAfetado":"{name} no se ve afectado por el área de Percepción."

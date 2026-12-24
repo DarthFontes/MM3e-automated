@@ -186,7 +186,7 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 
 | Modificador | Estado | O que o sistema faz |
 |---|---|---|
-| Área | ✅ Automático | Forma (Explosão, Cilindro, Nuvem, Cone, Linha, Moldável, Percepção) e defesa escolhidas no poder; ao usar, a área é posicionada no grid, os alvos dentro dela são marcados e cada um faz o teste (Esquiva por padrão) sem teste de ataque. Tamanho pelo custo do extra. |
+| Área | ✅ Automático | Forma (Explosão, Cilindro, Nuvem, Cone, Linha, Moldável, Percepção) e defesa escolhidas no poder; ao usar, a área é posicionada no grid, os alvos dentro dela são marcados e cada um faz o teste (Esquiva por padrão) sem teste de ataque. Tamanho pelo custo do extra. Área à distância: a origem só pode ficar a até graduação x 30 m do usuário (círculo guia no mapa, prévia vermelha e aviso fora do alcance). |
 | Acurado | ✅ Automático | +2 por graduação no teste de ataque. |
 | Impreciso | ✅ Automático | −2 por graduação no teste de ataque. |
 | Inconstante | ✅ Automático | Rola 1d20 antes do ataque; 10 ou menos, o efeito falha. |

@@ -525,7 +525,7 @@
       "percepcaoDesc":"quiconque le perçoit : ciblez les jetons à la main (touche T) ; un test réussi signifie aucun effet",
       "Raio":"rayon de {m} m",
       "Comprimento":"{m} m de long",
-      "Posicionar":"Cliquez sur la carte pour placer la zone. Clic droit ou Échap pour annuler.",
+      "Posicionar":"Cliquez sur la carte pour placer la zone. Clic droit ou Échap pour annuler.","ForaDeAlcance":"Hors de portée : l'origine de la zone doit être à {m} m au plus (rang x 30 m).",
       "Origem":"Cliquez sur le point d'origine de la zone. Clic droit ou Échap pour annuler.",
       "Direcao":"Cliquez pour choisir la direction de la zone.",
       "NaoAfetado":"{name} n'est pas affecté par la zone de Perception."

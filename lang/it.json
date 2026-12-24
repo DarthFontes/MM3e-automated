@@ -525,7 +525,7 @@
       "percepcaoDesc":"chiunque lo percepisca: seleziona i token a mano (tasto T); una prova riuscita significa nessun effetto",
       "Raio":"raggio di {m} m",
       "Comprimento":"{m} m di lunghezza",
-      "Posicionar":"Clicca sulla mappa per posizionare l'area. Clic destro o Esc annulla.",
+      "Posicionar":"Clicca sulla mappa per posizionare l'area. Clic destro o Esc annulla.","ForaDeAlcance":"Fuori portata: l'origine dell'area deve stare entro {m} m (grado x 30 m).",
       "Origem":"Clicca sul punto di origine dell'area. Clic destro o Esc annulla.",
       "Direcao":"Clicca per scegliere la direzione dell'area.",
       "NaoAfetado":"{name} non è influenzato dall'area di Percezione."

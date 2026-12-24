@@ -110,6 +110,8 @@
 - [ ] Defesa "Nenhuma": os botões de dano/aflição vêm direto, com o efeito inteiro.
 - [ ] Defesa diferente de Esquiva (ex.: Vontade): Evasão não soma.
 - [ ] Moldável e Percepção: usam os alvos marcados à mão (T). Percepção: quem passa no teste "não é afetado".
+- [ ] Área à distância: aparece um círculo claro com o alcance máximo (graduação x 30 m) em volta do usuário. Posicionar a origem fora dele deixa a prévia vermelha e o clique mostra o aviso de fora de alcance, sem usar o poder. Dentro dele, funciona normalmente (cone e linha: vale o primeiro clique, a origem).
+- [ ] Área Perto (explosão, cone, linha saindo do usuário): sem círculo de alcance e sem limite.
 - [ ] Usar a área de novo: a marcação anterior do mesmo personagem some.
 - [ ] Jogador (não mestre) usando área: a prévia funciona; se a marcação não puder ser criada, a forma aparece por 4 segundos.
 - [ ] Cansativo, Inconstante e Distração continuam funcionando em poderes de área.

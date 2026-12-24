@@ -525,7 +525,7 @@
       "percepcaoDesc":"quem percebe o alvo: marque os alvos à mão (tecla T); quem passa no teste não sofre nada",
       "Raio":"raio de {m} m",
       "Comprimento":"{m} m de comprimento",
-      "Posicionar":"Clique no mapa para posicionar a área. Botão direito ou Esc cancela.",
+      "Posicionar":"Clique no mapa para posicionar a área. Botão direito ou Esc cancela.","ForaDeAlcance":"Fora do alcance: a origem da área fica a no máximo {m} m (graduação x 30 m).",
       "Origem":"Clique no ponto de origem da área. Botão direito ou Esc cancela.",
       "Direcao":"Clique para escolher a direção da área.",
       "NaoAfetado":"{name} não é afetado pela área de Percepção."

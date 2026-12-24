@@ -31,6 +31,9 @@ export const metres = rank => METRES[rank] ?? 8*Math.pow(2, rank);
 const LINE_WIDTH = 1.5;
 const CONE_ANGLE = 2*Math.atan(0.5)*180/Math.PI;
 
+// Alcance longo de um efeito à distância: graduação x 30 metros (limite da origem da área)
+export const maxRange = rank => Math.max(0, Number(rank) || 0)*30;
+
 const loc = key => game.i18n.localize(`MM3.AREA.${key}`);
 
 export function listFormas() {
@@ -84,6 +87,7 @@ export function areaSettings(actor, atk) {
     defesa:defesa,
     value:areaValue(item),
     close:item?.system?.portee === 'contact',
+    rank:Number(item?.system?.cout?.rang) || 0,
   };
 }
 
@@ -168,10 +172,17 @@ function setTargets(ids) {
   game.user.broadcastActivity?.({targets:ids});
 }
 
-function draw(graphics, shape) {
-  const color = Number(game.user.color ?? 0xff6400) || 0xff6400;
+function draw(graphics, shape, limit=null, invalid=false) {
+  const color = invalid ? 0xcc0000 : (Number(game.user.color ?? 0xff6400) || 0xff6400);
 
   graphics.clear();
+
+  // Alcance máximo da origem da área
+  if(limit) {
+    graphics.lineStyle(2, 0xffffff, 0.5);
+    graphics.drawCircle(limit.center.x, limit.center.y, limit.px);
+  }
+
   graphics.lineStyle(3, color, 0.9);
   graphics.beginFill(color, 0.2);
 
@@ -185,13 +196,16 @@ function draw(graphics, shape) {
  * Prévia que segue o mouse. Retorna a forma escolhida ou null (botão direito / Esc).
  * anchor : ponto de origem fixo (área Perto, ou o primeiro clique de cone/linha).
  */
-function placeShape(kind, metresSize, anchor) {
+function placeShape(kind, metresSize, anchor, limit=null) {
   return new Promise(resolve => {
     const layer = canvas.controls ?? canvas.interface ?? canvas.stage;
     const graphics = layer.addChild(new PIXI.Graphics());
     const stage = canvas.stage;
     let origin = kind === 'circle' ? null : anchor;
     let last = canvas.mousePosition ?? {x:0, y:0};
+
+    const inRange = point => !limit || Math.hypot(point.x-limit.center.x, point.y-limit.center.y) <= limit.px+1;
+    const invalid = () => !inRange(kind === 'circle' || !origin ? snap(last) : origin);
 
     const current = () => {
       if(kind === 'circle') return buildShape(kind, snap(last), null, metresSize);
@@ -212,7 +226,7 @@ function placeShape(kind, metresSize, anchor) {
 
     const move = ev => {
       last = ev?.getLocalPosition ? ev.getLocalPosition(stage) : (canvas.mousePosition ?? last);
-      draw(graphics, current());
+      draw(graphics, current(), limit, invalid());
     };
 
     const down = ev => {
@@ -221,6 +235,12 @@ function placeShape(kind, metresSize, anchor) {
 
       ev.stopPropagation?.();
       last = ev?.getLocalPosition ? ev.getLocalPosition(stage) : (canvas.mousePosition ?? last);
+
+      // A origem da área precisa estar dentro do alcance do efeito.
+      if((kind === 'circle' || !origin) && !inRange(snap(last))) {
+        ui.notifications.warn(game.i18n.format('MM3.AREA.ForaDeAlcance', {m:Math.round(limit.metres)}));
+        return;
+      }
 
       // Cone e linha à distância: primeiro clique é a origem, o segundo a direção.
       if(kind !== 'circle' && !origin) {
@@ -242,7 +262,7 @@ function placeShape(kind, metresSize, anchor) {
     stage.on('pointermove', move);
     stage.on('pointerdown', down);
     document.addEventListener('keydown', key, true);
-    draw(graphics, current());
+    draw(graphics, current(), limit, invalid());
     ui.notifications.info(loc(kind === 'circle' ? 'Posicionar' : (origin ? 'Direcao' : 'Origem')));
   });
 }
@@ -321,7 +341,13 @@ export async function prepareArea(actor, atk, token) {
 
   // Explosão Perto: centrada no usuário, sem escolha.
   if(kind === 'circle' && anchor) shape = buildShape(kind, anchor, null, size);
-  else shape = await placeShape(kind, size, kind === 'circle' ? null : anchor);
+  else {
+    // Área à distância: a origem fica a no máximo graduação x 30 m do usuário.
+    const metresMax = maxRange(settings.rank);
+    const limit = !anchor && own && metresMax ? {center:centerOf(own), px:metresMax*pxPerMetre(), metres:metresMax} : null;
+
+    shape = await placeShape(kind, size, kind === 'circle' ? null : anchor, limit);
+  }
 
   if(!shape) return null;
 

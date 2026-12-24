@@ -6,6 +6,7 @@
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
 - Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
 - Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
+- Área à distância: a origem da área só pode ser colocada dentro do alcance longo do poder (graduação x 30 m). O mapa mostra um círculo com o limite, a prévia fica vermelha fora dele e o clique é recusado com um aviso.
 
 ### Correções
 - Duplicação: a cópia agora é um capanga e nasce sem pontos heroicos, como diz o livro.
