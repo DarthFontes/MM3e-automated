@@ -88,7 +88,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Agarrar Aprimorado | ✅ Automático | Sem vulnerabilidade ao agarrar; o agarrado sofre Prejudicado. |
 | Agarrar Preciso | ✅ Automático | Destreza no agarrar |
 | Agarrar Rápido | ✅ Automático | Botão no chat depois de um golpe desarmado que acerta. |
-| Ambiente Favorito | 🟡 Parcial | +2 de circunstância no ambiente escolhido (marque na rolagem de perícia; em ataque ou defesa, some à mão). |
+| Ambiente Favorito | ✅ Automático | Botão Vantagens: a cada turno escolhe se o +2 vale nos ataques ou em Esquiva e Aparar (a escolha some no início do próximo turno do personagem). Se o ambiente em si vale, é decisão da mesa. |
 | Arma Improvisada | ✅ Automático | Botão Vantagens: ataque com a perícia Desarmado, Dano = Força + graduações − 1. |
 | Armação | ✅ Automático | Depois de fintar, escolha os aliados que aproveitam. |
 | Ataque à Distância | ✅ Automático | +1 por graduação nas perícias de combate à distância |

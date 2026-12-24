@@ -41,6 +41,7 @@ check(bonuses(actor, 'intimidation')[0].auto(null), true, 'Inimigo Favorito marc
 // Trabalho em Equipe e Ambiente Favorito não vêm marcados
 actor = makeActor({items:[talent('trabalhoEquipe', 'Trabalho em Equipe'), talent('ambienteFavorito', 'Ambiente Favorito')]});
 list = bonuses(actor, 'perception');
-check(list.map(b => b.auto), [null, null], 'sem automação sem contexto claro');
+check(list.map(b => b.id), ['trabalhoEquipe'], 'Ambiente Favorito não é bônus de perícia');
+check(list.map(b => b.auto), [null], 'sem automação sem contexto claro');
 
 finish('bonus-pericia');

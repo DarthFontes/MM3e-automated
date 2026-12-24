@@ -46,8 +46,11 @@ export async function attackBonus(actor) {
     await deleteStatus(actor, 'vulnerability');
   }
 
-  return rollBonus(actor)+aim;
+  return rollBonus(actor)+aim+favoriteBonus(actor, 'ataque');
 }
+
+// Ambiente Favorito: +2 de circunstância no ataque ou nas defesas ativas, conforme a escolha do turno
+export const favoriteBonus = (actor, where) => actor?.getFlag?.(SCOPE, 'ambienteFavorito') === where ? 2 : 0;
 
 // Évasion : bonus aux jets d'Esquive contre les effets de zone
 export const areaBonus = actor => {
@@ -204,6 +207,7 @@ const ACTIONS = {
 inventor:async actor => (await import("./inventions.mjs")).openInventions(actor, 'inventor'),
   artifice:async actor => (await import("./inventions.mjs")).openInventions(actor, 'artifice'),
   ritualista:async actor => (await import("./inventions.mjs")).openInventions(actor, 'ritualista'),
+  ambienteFavorito:async actor => chooseFavorite(actor),
   armaImprovisada:async actor => (await import("./talents-combat.mjs")).improvisedWeapon(actor),
   arremesso:async actor => (await import("./talents-combat.mjs")).improvisedThrow(actor),
   capanga:async actor => companion(actor, 'capanga', 15),
@@ -212,6 +216,33 @@ inventor:async actor => (await import("./inventions.mjs")).openInventions(actor,
   parceiro:async actor => companion(actor, 'parceiro', 5),
   idiomas:async actor => say(actor, t('idiomas.Nom'), [t('Langues', {value:2**Math.max(0, rankOf(actor, 'idiomas')-1)})]),
 };
+
+// Ambiente Favorito: a cada turno escolhe onde o +2 vale (ataque ou defesas ativas)
+async function chooseFavorite(actor) {
+  const current = actor.getFlag(SCOPE, 'ambienteFavorito') || '';
+  const choice = await new Promise(resolve => {
+    const pick = value => () => resolve(value);
+
+    new Dialog({
+      title:t('ambienteFavorito.Nom'),
+      content:`<p>${t('AmbienteEscolha')}</p>`,
+      buttons:{
+        ataque:{label:t('AmbienteAtaque'), callback:pick('ataque')},
+        defesa:{label:t('AmbienteDefesa'), callback:pick('defesa')},
+        nenhum:{label:t('AmbienteNenhum'), callback:pick('')},
+      },
+      default:current || 'ataque',
+      close:() => resolve(null),
+    }).render(true);
+  });
+
+  if(choice === null) return;
+
+  if(choice) await actor.setFlag(SCOPE, 'ambienteFavorito', choice);
+  else await actor.unsetFlag(SCOPE, 'ambienteFavorito');
+
+  await say(actor, t('ambienteFavorito.Nom'), [choice === 'ataque' ? t('AmbienteAtivoAtaque') : (choice === 'defesa' ? t('AmbienteAtivoDefesa') : t('AmbienteDesligado'))]);
+}
 
 // Defesa Aprimorada vem da biblioteca do sistema original, fora da lista do Livro Básico.
 const hasDefend = actor => has(actor, 'defesaAprimorada');
@@ -270,6 +301,9 @@ async function onTurn(combat, changed, options) {
   for(const combatant of combat.combatants) {
     if(combatant.actor?.getFlag(SCOPE, 'inspire')?.source === current.uuid) await combatant.actor.unsetFlag(SCOPE, 'inspire');
   }
+
+  // O Ambiente Favorito é escolhido de novo a cada turno
+  if(current.getFlag(SCOPE, 'ambienteFavorito')) await current.unsetFlag(SCOPE, 'ambienteFavorito');
 
   if(has(current, 'duroDeMatar') && hasStatus(current, 'dying')) {
     await deleteStatus(current, 'dying');

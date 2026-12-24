@@ -812,6 +812,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
             if(d === 'esquive') mod += this.strategie.total.defense;
             if(d === 'parade') mod += this.strategie.total.defense;
             if((d === 'esquive' || d === 'parade') && actor.getFlag('mm3e-automated', 'defesaAprimorada')) mod += 2;
+            if((d === 'esquive' || d === 'parade') && actor.getFlag('mm3e-automated', 'ambienteFavorito') === 'defesa') mod += 2;
             ppDef += defRang;
 
             Object.defineProperty(currentDefense, 'carac', {

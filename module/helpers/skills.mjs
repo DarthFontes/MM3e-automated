@@ -184,7 +184,6 @@ function bonuses(actor, what) {
 
   if(has(actor, 'atraente') && ['duperie', 'persuasion'].includes(what)) add('atraente', rankOf(actor, 'atraente') >= 2 ? 5 : 2, use => ATTRACTIVE_USES.includes(use?.id));
   if(has(actor, 'inimigoFavorito') && ['duperie', 'intimidation', 'perspicacite', 'perception'].includes(what)) add('inimigoFavorito', 2, () => favoriteEnemyMatches(actor, game.user.targets.first()?.actor));
-  if(has(actor, 'ambienteFavorito')) add('ambienteFavorito', 2);
   if(has(actor, 'memoriaEidetica') && what === 'expertise') add('memoriaEidetica', 5, use => use?.id === 'Question');
   if(has(actor, 'toleranciaMaior') && what === 'athletisme') add('toleranciaMaior', 5, use => ENDURANCE_USES.includes(use?.id));
   if(has(actor, 'trabalhoEquipe')) add('trabalhoEquipe', 5);
