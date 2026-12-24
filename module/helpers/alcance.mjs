@@ -34,7 +34,7 @@ function metresBetween(actor, targetDoc) {
  * Penalidade de alcance de um ataque à distância contra um alvo.
  * Retorna {mod, note} ou null se o ataque não pode ser feito (fora de alcance e não confirmado).
  */
-export async function attackRange(actor, atk, targetDoc) {
+export async function attackRange(actor, atk, targetDoc, roll=true) {
   const none = {mod:0, note:''};
 
   if(atk?.type !== 'combatdistance' || !atk?.links?.pwr) return none;
@@ -55,12 +55,15 @@ export async function attackRange(actor, atk, targetDoc) {
       return null;
     }
 
-    const ok = await Dialog.confirm({title:t('Titre'), content:`<p>${msg}</p><p>${t('GMContinuar')}</p>`, defaultYes:false});
+    const ok = await Dialog.confirm({title:t('Titre'), content:`<p>${msg}</p><p>${t(roll ? 'GMContinuar' : 'GMContinuarSem')}</p>`, defaultYes:false});
 
-    return ok === true ? {mod:-5, note:` (${t('Longo')} -5)`} : null;
+    if(ok !== true) return null;
+
+    return roll ? {mod:-5, note:` (${t('Longo')} -5)`} : none;
   }
 
-  if(!result.mod) return none;
+  // Sem teste de ataque não há penalidade, só o limite do alcance longo
+  if(!result.mod || !roll) return none;
 
   return {mod:result.mod, note:` (${t(result.band === 'medio' ? 'Medio' : 'Longo')} ${result.mod})`};
 }

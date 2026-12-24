@@ -509,7 +509,7 @@
       "stun":"No puede realizar acciones, ni siquiera libres.",
       "disabled":"−5 a todas las tiradas."
     },
-    "ALCANCE":{"Titre":"Alcance","Medio":"Alcance medio","Longo":"Alcance largo","Fora":"{name} está a {m} m, más allá del alcance largo de este ataque ({max} m = graduación x 30).","GMContinuar":"¿Atacar de todos modos, con -5?"},"AREA":{
+    "ALCANCE":{"Titre":"Alcance","Medio":"Alcance medio","Longo":"Alcance largo","Fora":"{name} está a {m} m, más allá del alcance largo de este ataque ({max} m = graduación x 30).","GMContinuar":"¿Atacar de todos modos, con -5?","GMContinuarSem":"¿Usar el efecto de todos modos?"},"AREA":{
       "Forma":"Forma del área",
       "Defesa":"Defensa contra el área",
       "Tamanho":"Tamaño",

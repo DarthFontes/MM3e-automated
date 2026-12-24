@@ -1045,6 +1045,9 @@ export async function rollTgt(actor, name, data, tgt) {
 
   if(!isArea && !extras.indirect && !await canTarget(actor, actTgt?.actor)) return;
 
+  // Efeito à distância sem teste de ataque: só vale até o alcance longo (área já limita a origem)
+  if(!isArea && !await attackRange(actor, dataCbt, actTgt, false)) return;
+
   const used = await useModifiers(actor, dataCbt);
 
   if(!used.ok) return;
