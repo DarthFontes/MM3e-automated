@@ -1,6 +1,9 @@
 import { isSurcharge } from '../../helpers/common-model-management.mjs';
 import { modOfEntry, removableCost } from '../../helpers/modifiers-list.mjs';
 
+// Poderes cuja sincronização dos efeitos já está rodando
+const EFFECTS_RUNNING = new Set();
+
 export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
 		const {SchemaField, StringField, NumberField, BooleanField, ObjectField, HTMLField} = foundry.data.fields;
@@ -237,6 +240,24 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
 
     async #_effects() {
         const item = this.item;
+
+        // Roda a cada preparo de dados, em todos os clientes: uma execução por vez e só quem pode editar o poder
+        if(!item?.isOwner || EFFECTS_RUNNING.has(item.uuid)) return;
+
+        EFFECTS_RUNNING.add(item.uuid);
+
+        try {
+            await this.#_syncEffects();
+        } catch(e) {
+            // O efeito foi apagado ou trocado no meio do caminho: a próxima preparação refaz
+            if(!/does not exist|_id/.test(String(e?.message ?? e))) throw e;
+        } finally {
+            EFFECTS_RUNNING.delete(item.uuid);
+        }
+    }
+
+    async #_syncEffects() {
+        const item = this.item;
         const actor = this.actor;
         const effects = this.effects;
         const isactive = this.activate;
@@ -255,7 +276,10 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
             effectsToUpdate.push({"_id":e.id, disabled:true});
         }
 
-        if(effectsToUpdate.length > 0) await item.updateEmbeddedDocuments('ActiveEffect', effectsToUpdate);
+        // Só efeitos que ainda existem no poder
+        const present = effectsToUpdate.filter(e => item.effects.has(e._id));
+
+        if(present.length > 0) await item.updateEmbeddedDocuments('ActiveEffect', present);
 
         if(this.isVersion12) {
             if(!this.actor) return;
@@ -283,12 +307,12 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
         const keysVariante = Object.keys(listVariante);
         const effectsToUpdate = [];
 
+        // Um único pedido por efeito (dois pedidos com o mesmo _id no lote quebravam no servidor)
         for(let e of filter) {
-            effectsToUpdate.push({"_id":e.id, 'flags.-=variante':null});
-            effectsToUpdate.push({"_id":e.id, 'flags.mm3e-automated.variante':keysVariante.find(key => listVariante[key] === e.name)});
+            effectsToUpdate.push({"_id":e.id, 'flags.-=variante':null, 'flags.mm3e-automated.variante':keysVariante.find(key => listVariante[key] === e.name)});
         }
 
-        await this.item.updateEmbeddedDocuments('ActiveEffect', effectsToUpdate);
+        await this.item.updateEmbeddedDocuments('ActiveEffect', effectsToUpdate.filter(e => this.item.effects.has(e._id)));
     }
 
     calculateLinkedPwrCostUsed(id, excludeMain=true) {
