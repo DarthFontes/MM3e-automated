@@ -1491,7 +1491,10 @@ export function commonHTML(html, origin, data={}) {
         if(val === 'principal') origin.items.get(header.data("item-id")).update({[`system.link`]:val});
         else if(coutTotal >= cout) origin.items.get(header.data("item-id")).update({[`system.link`]:val});
         else {
-          origin.items.get(header.data("item-id")).update({[`system.link`]:''});
+          const mine = origin.items.get(header.data("item-id"));
+
+          ui.notifications.warn(game.i18n.format('MM3.REGRAS.AlternativoCaro', {name:mine.name}));
+          mine.update({[`system.link`]:''});
           target.val('');
         }
       }

@@ -132,7 +132,8 @@ async function counter(actor) {
   if(!mine.length) return ui.notifications.warn(t('SemPoder'));
 
   const target = [...game.user.targets][0]?.actor;
-  const theirs = target ? [...target.items].filter(i => i.type === 'pouvoir') : [];
+  // Poderes permanentes não podem ser desligados: ficam fora da lista
+  const theirs = target ? [...target.items].filter(i => i.type === 'pouvoir' && i.system.duree !== 'permanent') : [];
   const option = i => `<option value="${i.id}">${esc(i.name)} (${i.system.cout.rang})</option>`;
 
   const picked = await prompt(t('Contra'),

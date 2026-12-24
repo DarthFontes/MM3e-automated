@@ -40,6 +40,7 @@ function markDeflected(id, root=null) {
   if(!box.length || box.find('.mm3-deflected').length) return;
 
   box.find('button.btnRoll').parent().remove();
+  box.find('button.mm3-talent-btn').remove();
   box.find('.message-content').append(`<p class="mm3-deflected">${game.i18n.localize('MM3.TALENTO.Defletido')}</p>`);
 }
 
@@ -532,7 +533,7 @@ export function registerTalents() {
     const reflect = message.flags?.[SCOPE]?.refletir;
 
     if(reflect && fromUuidSync(reflect.actor)?.isOwner) {
-      const button = $(`<button type="button">${t('Refletir')}</button>`);
+      const button = $(`<button type="button" class="mm3-talent-btn">${t('Refletir')}</button>`);
 
       button.click(() => reflectBack(reflect));
       html.find('.message-content').append(button);
@@ -542,8 +543,11 @@ export function registerTalents() {
 
     if(!data) return;
 
+    // Ataque já defletido: nada de Defletir, Interpor etc.
+    if(deflectedBy(game.messages, message.id)) return;
+
     for(const [key, action] of buttonsFor(data, message)) {
-      const button = $(`<button type="button">${t(key)}</button>`);
+      const button = $(`<button type="button" class="mm3-talent-btn">${t(key)}</button>`);
 
       button.click(action);
       html.find('.message-content').append(button);

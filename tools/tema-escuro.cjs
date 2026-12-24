@@ -469,6 +469,20 @@ body.mm3-dark .mm3-dialog-ligado .lig-row.lig-off {
   opacity: 0.6;
 }
 
+/* Botões de talentos no chat (Defletir etc.) e o título do poder, legíveis no escuro */
+body.mm3-dark .chat-message button.mm3-talent-btn {
+  background: #343942;
+  color: #f1f3f6;
+  border: 1px solid #5f6672;
+}
+body.mm3-dark .chat-message button.mm3-talent-btn:hover {
+  background: #4a515c;
+}
+body.mm3-dark div.pouvoir input.systemEffect::placeholder {
+  color: #2a2e35;
+  opacity: 1;
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);

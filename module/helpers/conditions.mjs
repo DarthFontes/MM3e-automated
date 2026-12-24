@@ -162,6 +162,9 @@ export async function dyingCheck(actor) {
 
       if(dead && !on(actor, 'dead')) await actor.createEmbeddedDocuments('ActiveEffect', [{name:statusName('dead'), img:dead.img ?? dead.icon, icon:dead.icon ?? dead.img, statuses:['dead']}]);
 
+      // Morto substitui Moribundo
+      for(const effect of actor.effects.filter(e => e.statuses?.has('dying'))) await effect.delete();
+
       lines.push(t('Morreu'));
     } else lines.push(t('Falhou', {value:sum}));
   }
