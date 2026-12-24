@@ -351,6 +351,14 @@ async function movimento(actor, item) {
     return `<b>${t(`Mov_${id}`)} ${n}</b> — ${t(`Mov_${id}Desc`)}${extra}`;
   });
 
+  // Salto: a distância máxima é a graduação do efeito menos 2 (livro, efeito Salto)
+  if(item.getFlag(SCOPE, 'deplacement') === 'saut') {
+    const distance = rankOf(item)-2;
+    const air = distance > 7 ? ` ${t('SaltoAr', {time:timeOf(distance-7)})}` : '';
+
+    lines.unshift(t('SaltoInfo', {rank:rankOf(item), distance:distanceText(distance), speed:Math.min(distance, 7)})+air);
+  }
+
   await say(actor, item.name, lines.length ? lines : [t('SemEscolha')]);
 }
 

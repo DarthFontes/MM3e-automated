@@ -66,7 +66,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Rajada Mental | ✅ Automático | Dano resistido por Vontade, sem teste de ataque. |
 | Rapidez | ✅ Automático | Calcula o tempo da tarefa de rotina. |
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
-| Salto | ✅ Automático | A distância máxima não é exibida |
+| Salto | ✅ Automático | Linha de velocidade na ficha; o botão Poderes mostra a distância máxima do salto parado (graduação menos 2), a velocidade do salto e o tempo no ar nos saltos longos |
 | Sentidos | 🟡 Parcial | Todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder. Aplicados nos ataques: acurado, contra-ataca camuflagem, infravisão, visão no escuro, ultravisão e penumbra (vencem a luz fraca), penetra camuflagem (ignora névoa e fumaça). Contra-ataca Ilusão dispensa o teste contra ilusões. O botão Poderes faz o teste de Percepção com a penalidade de distância (Estendido divide por 10), o Sentido de Perigo (graus de sucesso na surpresa) e Rastrear. As demais opções são lembrete. |
 | Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe. A visão em si não é deslocada. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |

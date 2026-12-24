@@ -339,6 +339,7 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Ligar um alternativo mais caro ao principal pelo seletor: aviso "custa mais que o poder principal" e o seletor volta para "Principal".
 - [ ] Tema escuro: botões do chat (Defletir, Interpor, Refletir) escuros, e o título "Efeitos Principais" da ficha do poder legível.
 - [ ] Criar um poder e logo em seguida mudar a graduação, ligar e desligar, várias vezes seguidas (como jogador e como mestre): nenhum erro "ActiveEffect ... does not exist" ou "SocketError" no console (F12).
+- [ ] Efeito Movimento com Salto: o botão Poderes mostra a distância máxima (Salto 1 = 4 m, 2 = 8 m, 10 = 2 km), a velocidade do salto e, com distância acima de 7, o tempo no ar (Salto 19 = distância 17, cerca de 1.000 km e 2 horas no ar).
 - [ ] Ambiente Favorito (botão Vantagens → Usar): escolher Ataque soma +2 nos testes de ataque; escolher Defesas ativas soma +2 em Esquiva e Aparar na ficha; Nenhum desliga. A escolha some no início do próximo turno do personagem em combate. O bônus não aparece mais na janela de perícia.
 - [ ] Persuasão com Atraente: escolher Atitude (ou Negociar, Favor) marca o bônus de Atraente sozinho; Normal ou outro uso deixa desmarcado. Enganação: marca em Mentir, Insinuar e Pregar uma peça, não em Disfarce. Com 2 graduações o bônus é +5.
 - [ ] Especialidade com Memória Eidética: o uso Responder perguntas marca +5; Trabalho não. Atletismo com Tolerância Maior: Correr e Nadar marcam +5; Saltar não.
