@@ -19,6 +19,7 @@ import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import { proneMod, defenseless, canAct } from "./conditions.mjs";
 import { thrownBonus } from "./talents-combat.mjs";
 import { attackCover, coverOf, canTarget } from "./cover.mjs";
+import { attackRange } from "./alcance.mjs";
 import { sensesContext } from "./sentidos.mjs";
 import {
   editAtk,
@@ -785,6 +786,12 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
 
   let ask = false;
   let mod = 0;
+
+  // Ataque à distância: penalidade pelo alcance médio/longo, recusado além do alcance longo
+  const reach = await attackRange(actor, data.attaque, token);
+
+  if(!reach) return;
+
   const used = await useModifiers(actor, data.attaque);
 
   if(!used.ok) return;
@@ -794,9 +801,10 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   const hidden = attackCover(actor, token?.actor, data.attaque);
   // Multiataque em vários alvos: cada ataque sofre o número de alvos como penalidade
   const spread = extras.multi && game.user.targets.size > 1 ? game.user.targets.size : 0;
-  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod-spread;
+  let total = score+await attackBonus(actor)+used.bonus+proneMod(actor, token?.actor, data.attaque)+hidden.mod+reach.mod-spread;
 
   if(spread) hidden.note += ` (${game.i18n.localize('MM3.EXTRAS.Multiataque')} -${spread})`;
+  if(reach.note) hidden.note += reach.note;
   if(routine) hidden.note += ` (${minionNotes.routine()})`;
 
   if(alt) {

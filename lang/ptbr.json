@@ -509,7 +509,7 @@
       "stun":"Não pode executar ações, nem livres.",
       "disabled":"−5 em todos os testes."
     },
-    "AREA":{
+    "ALCANCE":{"Titre":"Alcance","Medio":"Alcance médio","Longo":"Alcance longo","Fora":"{name} está a {m} m, além do alcance longo deste ataque ({max} m = graduação x 30).","GMContinuar":"Atacar mesmo assim, com -5?"},"AREA":{
       "Forma":"Forma da área",
       "Defesa":"Defesa contra a área",
       "Tamanho":"Tamanho",

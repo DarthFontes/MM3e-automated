@@ -509,7 +509,7 @@
       "stun":"Ne peut effectuer aucune action, pas même libre.",
       "disabled":"−5 à tous les tests."
     },
-    "AREA":{
+    "ALCANCE":{"Titre":"Portée","Medio":"Portée moyenne","Longo":"Longue portée","Fora":"{name} est à {m} m, au-delà de la longue portée de cette attaque ({max} m = rang x 30).","GMContinuar":"Attaquer quand même, avec -5 ?"},"AREA":{
       "Forma":"Forme de la zone",
       "Defesa":"Défense contre la zone",
       "Tamanho":"Taille",

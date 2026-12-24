@@ -509,7 +509,7 @@
       "stun":"Non può compiere azioni, nemmeno gratuite.",
       "disabled":"−5 a tutte le prove."
     },
-    "AREA":{
+    "ALCANCE":{"Titre":"Portata","Medio":"Portata media","Longo":"Portata lunga","Fora":"{name} è a {m} m, oltre la portata lunga di questo attacco ({max} m = grado x 30).","GMContinuar":"Attaccare comunque, con -5?"},"AREA":{
       "Forma":"Forma dell'area",
       "Defesa":"Difesa contro l'area",
       "Tamanho":"Dimensione",

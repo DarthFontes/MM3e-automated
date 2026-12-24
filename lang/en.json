@@ -509,7 +509,7 @@
       "stun":"Cannot take actions, not even free actions.",
       "disabled":"−5 on all checks."
     },
-    "AREA":{
+    "ALCANCE":{"Titre":"Range","Medio":"Medium range","Longo":"Long range","Fora":"{name} is {m} m away, beyond the long range of this attack ({max} m = rank x 30).","GMContinuar":"Attack anyway, with -5?"},"AREA":{
       "Forma":"Area shape",
       "Defesa":"Defense against the area",
       "Tamanho":"Size",

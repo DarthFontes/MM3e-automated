@@ -110,6 +110,9 @@
 - [ ] Defesa "Nenhuma": os botões de dano/aflição vêm direto, com o efeito inteiro.
 - [ ] Defesa diferente de Esquiva (ex.: Vontade): Evasão não soma.
 - [ ] Moldável e Percepção: usam os alvos marcados à mão (T). Percepção: quem passa no teste "não é afetado".
+- [ ] Ataque à distância com poder ligado, alvo marcado: até graduação x 7,5 m sem penalidade; até x 15 m, -2 (nota "Alcance médio -2" na mensagem); até x 30 m, -5 ("Alcance longo -5"). Conferir com a régua do mapa (1 casa = 1,5 m).
+- [ ] Alvo além de graduação x 30 m: jogador recebe aviso e o ataque não rola; o mestre recebe a pergunta "Atacar mesmo assim, com -5?" (Não cancela).
+- [ ] Ataque à distância sem poder ligado (ataque manual) ou ataque de contato: sem limite e sem penalidade.
 - [ ] Área à distância: aparece um círculo claro com o alcance máximo (graduação x 30 m) em volta do usuário. Posicionar a origem fora dele deixa a prévia vermelha e o clique mostra o aviso de fora de alcance, sem usar o poder. Dentro dele, funciona normalmente (cone e linha: vale o primeiro clique, a origem).
 - [ ] Área Perto (explosão, cone, linha saindo do usuário): sem círculo de alcance e sem limite.
 - [ ] Usar a área de novo: a marcação anterior do mesmo personagem some.
