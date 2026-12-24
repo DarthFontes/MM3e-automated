@@ -407,14 +407,22 @@ async function sentidoRemoto(actor, item) {
 
   if(vulnerable) await setStatus(actor, 'vulnerability');
 
-  await actor.setFlag(SCOPE, 'sentidoRemoto', {item:item.id, added:vulnerable});
+  await actor.setFlag(SCOPE, 'sentidoRemoto', {item:item.id, added:vulnerable, x:point.x, y:point.y});
   await mark({kind:'circle', x:point.x, y:point.y, r:2*pxPerMetre()}, actor, 'explosao', 'remoto');
 
   const dc = 10+rank;
   const rolls = [];
   const lines = [t('Percebe', {distance:distanceText(rank), dc:dc})];
 
-  for(const target of [...game.user.targets].map(tk => tk.actor).filter(a => a?.type === 'personnage')) {
+  // Quem é observado: os alvos marcados ou, sem alvos, quem está perto do ponto remoto (até 3 m)
+  const marked = [...game.user.targets].map(tk => tk.actor);
+  const near = canvas.tokens.placeables
+    .filter(tk => tk.actor && tk.actor !== actor && !tk.document.hidden && Math.hypot(tk.center.x-point.x, tk.center.y-point.y) <= 3*pxPerMetre())
+    .map(tk => tk.actor);
+
+  lines.push(t('PontoDistancia', {distance:Math.round(Math.hypot(token.center.x-point.x, token.center.y-point.y)/pxPerMetre())}));
+
+  for(const target of (marked.length ? marked : near).filter(a => a?.type === 'personnage')) {
     const roll = await d20(target.system.competence?.perspicacite?.total ?? 0);
 
     rolls.push(roll);

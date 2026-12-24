@@ -37,8 +37,29 @@ const say = (actor, title, lines, rolls) => ChatMessage.create({
 // Inspirar e as penalidades de Prejudicado / Desabilitado, em todos os testes
 export const rollBonus = actor => (Number(actor?.getFlag?.(SCOPE, 'inspire')?.bonus) || 0)+(Number(actor?.getFlag?.(SCOPE, 'esforcoBonus')) || 0)+(Number(actor?.getFlag?.(SCOPE, 'equipe')) || 0)+penalty(actor);
 
+// Mirar e Ajudar valem para um ataque, mesmo contra vários alvos: os testes feitos juntos dividem o bônus
+const ATTACK_BATCH = new Map();
+export const ATTACK_BATCH_MS = 2000;
+
 export async function attackBonus(actor) {
-  const aim = Number(actor?.getFlag?.(SCOPE, 'mira')) || 0;
+  const recent = ATTACK_BATCH.get(actor?.id);
+  let aim = 0;
+  let aid = 0;
+
+  if(recent && Date.now()-recent.at <= ATTACK_BATCH_MS) {
+    aim = recent.aim;
+    aid = recent.aid;
+
+    return rollBonus(actor)+aim+aid+favoriteBonus(actor, 'ataque');
+  }
+
+  aim = Number(actor?.getFlag?.(SCOPE, 'mira')) || 0;
+
+  const help = actor?.getFlag?.(SCOPE, 'ajuda');
+
+  if(help?.kind === 'ataque') aid = Number(help.bonus) || 0;
+
+  if(actor?.id && (aim || aid)) ATTACK_BATCH.set(actor.id, {at:Date.now(), aim:aim, aid:aid});
 
   // La visée ne sert qu'une fois.
   if(aim) {
@@ -46,14 +67,7 @@ export async function attackBonus(actor) {
     await deleteStatus(actor, 'vulnerability');
   }
 
-  // Ajudar: o bônus vale para um teste de ataque
-  const help = actor?.getFlag?.(SCOPE, 'ajuda');
-  let aid = 0;
-
-  if(help?.kind === 'ataque') {
-    aid = Number(help.bonus) || 0;
-    await actor.unsetFlag(SCOPE, 'ajuda');
-  }
+  if(help?.kind === 'ataque') await actor.unsetFlag(SCOPE, 'ajuda');
 
   return rollBonus(actor)+aim+aid+favoriteBonus(actor, 'ataque');
 }
@@ -107,6 +121,12 @@ async function reroll(actor, keepBest, addTen) {
     return false;
   }
 
+  // Segunda Chance: só uma nova rolagem para cada teste
+  if(keepBest && message.getFlag(SCOPE, 'segundaChance')) {
+    ui.notifications.warn(t('SegundaUsada'));
+    return false;
+  }
+
   const old = message.rolls[0];
   const roll = await old.reroll();
   const die = roll.dice[0]?.total ?? 20;
@@ -114,10 +134,21 @@ async function reroll(actor, keepBest, addTen) {
   const total = roll.total+bonus;
   const lines = [`${t('Avant')} : ${old.total}`, `${t('Apres')} : <b>${total}</b>${bonus ? ' (+10)' : ''}`];
 
-  if(keepBest) lines.push(`${t('Garde')} : <b>${Math.max(old.total, total)}</b>`);
+  if(keepBest) {
+    lines.push(`${t('Garde')} : <b>${Math.max(old.total, total)}</b>`);
+
+    try { await message.setFlag(SCOPE, 'segundaChance', true); } catch(err) { console.warn(err); }
+  }
 
   lines.push(t('Reappliquer'));
-  await say(actor, t('Relance'), lines, [roll]);
+
+  // A nova rolagem herda a marca: a Segunda Chance não vale de novo sobre ela
+  const posted = await say(actor, t('Relance'), lines, [roll]);
+
+  if(keepBest) {
+    try { await posted?.setFlag?.(SCOPE, 'segundaChance', true); } catch(err) { console.warn(err); }
+  }
+
   return true;
 }
 

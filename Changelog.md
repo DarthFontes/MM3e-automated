@@ -6,6 +6,13 @@
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
 - Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
 - Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
+- Moldável: mostra o volume (m³ e casas) ao usar e ignora alvos marcados fora do alcance de efeitos à distância.
+- Sentido Remoto: mostra a distância do ponto e, sem alvos marcados, testa quem está a até 3 m dele.
+- Avaliação: o uso "Avaliar combate" compara os bônus de ataque e defesa do alvo (melhor, pior, igual) e revela um valor exato por grau extra.
+- Segunda Chance: só vale uma vez por teste. Transe: aplica a condição, mostra o fôlego e suspende veneno e doença; no sufocamento vale a melhor entre Fortitude e Vontade.
+- Ajudar e Mirar valem para todos os alvos do mesmo ataque, em vez de só o primeiro.
+- Ataque de equipe aceita efeitos sem teste de ataque, contados como um grau de sucesso.
+- Perigos (doença, veneno, radiação): um grau menor não substitui a condição de um grau maior já aplicada.
 - Ataques à distância: o teste de ataque sofre -2 no alcance médio (graduação x 15 m) e -5 no longo (graduação x 30 m), com a nota na mensagem. Além do alcance longo o jogador não ataca; o mestre pode confirmar o ataque com -5. A distância é medida entre as bordas dos tokens. Efeitos à distância sem teste de ataque também param no alcance longo (sem penalidade).
 - Área à distância: a origem da área só pode ser colocada dentro do alcance longo do poder (graduação x 30 m). O mapa mostra um círculo com o limite, a prévia fica vermelha fora dele e o clique é recusado com um aviso.
 

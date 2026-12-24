@@ -10,6 +10,18 @@ check(await attackBonus(actor), 5, 'primeiro ataque soma o bônus');
 check(await attackBonus(actor), 0, 'o segundo ataque não soma mais');
 check(actor.getFlag('x', 'ajuda'), undefined, 'o bônus é consumido');
 
+// Ataque contra vários alvos: os testes feitos juntos dividem o bônus; depois ele acaba
+actor = makeActor({flags:{ajuda:{kind:'ataque', bonus:2}}});
+actor.id = 'ajudado';
+const realNow = Date.now;
+let clock = 1000000;
+Date.now = () => clock;
+check(await attackBonus(actor), 2, 'primeiro alvo soma o bônus');
+check(await attackBonus(actor), 2, 'segundo alvo do mesmo ataque também soma');
+clock += 5000;
+check(await attackBonus(actor), 0, 'um ataque novo, depois, não soma mais');
+Date.now = realNow;
+
 // O bônus de defesa não é gasto por atacar
 actor = makeActor({flags:{ajuda:{kind:'defesa', bonus:2}}});
 check(await attackBonus(actor), 0, 'ajuda de defesa não soma no ataque');

@@ -7,6 +7,7 @@ import { getDices, rollStd } from "./common.mjs";
 import { OPPOSED, opposed, removeFrom, addStatuses, hasTalent, runAction } from "./manoeuvres.mjs";
 import { morphBonus } from "./powers.mjs";
 import { has, rankOf, hasForSkill, rollBonus, spendHeroPoint } from "./advantages.mjs";
+import { evaluate, enterTrance } from "./avaliacao.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.USAGE.${key}`, data) : game.i18n.localize(`MM3.USAGE.${key}`);
@@ -344,6 +345,9 @@ async function resolve(actor, name, total, use, choice) {
   const detail = extra(use, degre);
 
   if(detail) lines.push(detail);
+
+  if(use.id === 'Evaluer' && personnage) lines.push(...evaluate(actor, personnage, degre));
+  if(use.id === 'Transe' && degre > 0) lines.push(...await enterTrance(actor, result.total));
 
   if(degre > 0) await apply(actor, personnage, use.onOk);
   else {

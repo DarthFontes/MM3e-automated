@@ -43,7 +43,14 @@ export function combine(entries) {
   return {primary:primary, degrees:degrees, bonus:bonus, vs:values[primary]+bonus};
 }
 
-const authorOf = message => message.speaker?.alias ?? fromUuidSync(message.flags?.[SCOPE]?.ataque?.actor)?.name ?? '?';
+// Acerto com teste de ataque, ou efeito sem teste (conta como um grau de sucesso)
+const dataOf = message => {
+  const flags = message.flags?.[SCOPE];
+
+  return flags?.ataque?.hit ? flags.ataque : (flags?.efeitoEquipe ?? null);
+};
+
+const authorOf = message => message.speaker?.alias ?? fromUuidSync(dataOf(message)?.actor)?.name ?? '?';
 
 // Acertos recentes contra o alvo marcado que ainda não foram combinados
 function candidates(tokenId) {
@@ -51,9 +58,9 @@ function candidates(tokenId) {
 
   return game.messages.contents
     .filter(m => {
-      const data = m.flags?.[SCOPE]?.ataque;
+      const data = dataOf(m);
 
-      return data?.hit && data.target === tokenId && !m.flags?.[SCOPE]?.equipe && now-m.timestamp <= RECENT && (data.btn ?? []).length;
+      return data && data.target === tokenId && !m.flags?.[SCOPE]?.equipe && now-m.timestamp <= RECENT && (data.btn ?? []).length;
     })
     .sort((a, b) => b.timestamp-a.timestamp);
 }
@@ -71,7 +78,7 @@ export async function teamAttack(actor) {
 
   const newest = list[0].timestamp;
   const rows = list.map((m, i) => {
-    const data = m.flags[SCOPE].ataque;
+    const data = dataOf(m);
     const vs = Math.max(...data.btn.map(b => Number(b.vs) || 0));
 
     return `<p><label><input type="checkbox" name="pick" value="${i}" ${newest-m.timestamp <= 120000 ? 'checked' : ''}/> ${esc(authorOf(m))} — ${esc(data.name || '—')} (${t('EquipeCD')} ${vs}, ${t('EquipeGraus', {value:data.degrees ?? 1})})</p>`;
@@ -86,12 +93,12 @@ export async function teamAttack(actor) {
   if(!picked?.length) return;
 
   const chosen = picked.map(i => list[i]);
-  const pair = commonSave(chosen.map(m => m.flags[SCOPE].ataque));
+  const pair = commonSave(chosen.map(dataOf));
 
   if(!pair) return ui.notifications.warn(t('EquipeSemPar'));
 
   const entries = chosen.map(m => {
-    const data = m.flags[SCOPE].ataque;
+    const data = dataOf(m);
     const btn = data.btn.find(b => b.typeAtk === pair.typeAtk && b.saveType === pair.saveType);
 
     return {vs:btn.vs, degrees:data.degrees, message:m, data:data};

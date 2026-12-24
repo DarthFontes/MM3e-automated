@@ -1112,6 +1112,20 @@ export async function rollTgt(actor, name, data, tgt) {
     sound: CONFIG.sounds.dice
   };
 
+  // Efeito sem teste de ataque (fora de área): pode entrar num ataque de equipe, como um grau de sucesso
+  if(!isArea && btn.length) {
+    rollMsgData.flags = {'mm3e-automated':{efeitoEquipe:{
+      hit:true,
+      atk:pRoll.dataAtk,
+      btn:btn,
+      degrees:1,
+      actor:actor.uuid,
+      target:tgt,
+      name:name,
+      str:pRoll.dataStr,
+    }}};
+  }
+
   const rMode = game.settings.get("core", "rollMode");
   const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
 

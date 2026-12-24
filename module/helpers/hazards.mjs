@@ -67,6 +67,11 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
 
   if(hazard.immune.length && hasImmunity(actor, ...hazard.immune)) return say(actor, title, [t('Imune', {name:esc(actor.name)})]);
 
+  // Transe (vantagem): veneno e doença ficam suspensos; no sufocamento vale a melhor entre Fortitude e Vontade
+  const trance = actor.getFlag?.('mm3e-automated', 'transe') && hasStatus(actor, 'enthralled') ? actor.getFlag('mm3e-automated', 'transe') : null;
+
+  if(trance && hazard.type === 'doenca') return say(actor, title, [t('TranseSuspenso', {name:esc(actor.name)})]);
+
   if(hazard.type === 'dano') {
     return damageCard(actor, title, Math.max(0, rank), t('DanoCD', {kind:title, damage:Math.max(0, rank), dd:15+Math.max(0, rank)}));
   }
@@ -74,7 +79,7 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
   const dd = hazard.type === 'vacuo' ? hazard.base : hazard.base+(hazard.rank ? Math.max(0, rank) : Math.max(0, prior));
   const tolerance = TOLERANCE.includes(kind) && has(actor, 'toleranciaMaior') ? 5 : 0;
   const bonus = (Number(options.bonus) || 0)+tolerance;
-  const roll = new Roll(`${getDices().dices} + ${(Number(actor.system.defense?.vigueur?.total) || 0)+bonus}`);
+  const roll = new Roll(`${getDices().dices} + ${Math.max(Number(actor.system.defense?.vigueur?.total) || 0, trance && ['sufoca', 'vacuo'].includes(hazard.type) ? Number(actor.system.defense?.volonte?.total) || 0 : 0)+bonus}`);
 
   await roll.evaluate();
 
@@ -84,7 +89,7 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
   if(hazard.type === 'sufoca') {
     const stamina = Number(actor.system.caracteristique?.endurance?.total ?? actor.system.caracteristique?.endurance?.value ?? 0);
 
-    lines.push(t('Folego', {rounds:holdBreath(stamina)}));
+    lines.push(t('Folego', {rounds:holdBreath(stamina+(trance ? Number(trance.awareness) || 0 : 0))}));
   }
 
   if(bonus) lines.push(t('BonusLinha', {value:bonus > 0 ? `+${bonus}` : bonus}));
@@ -114,6 +119,11 @@ export async function runHazard(actor, kind, prior, rank, options={}) {
   await say(actor, title, lines, [roll]);
 }
 
+// O alvo já tem a condição de um grau maior que o novo? (a de grau menor não a substitui)
+export function higherApplied(actor, states, level, chosen) {
+  return states.some((s, i) => s && s !== chosen && i+1 > level && hasStatus(actor, s));
+}
+
 // Doença, veneno e radiação: Aflição (condições por grau de falha) ou Enfraquecer (pontos perdidos)
 async function sicken(actor, lines, {title, kind, dd, degrees, difference, rank, options}) {
   if(options.effect === 'enfraquecer' && options.trait) {
@@ -127,9 +137,11 @@ async function sicken(actor, lines, {title, kind, dd, degrees, difference, rank,
 
   if(!states.length) return lines.push(t('Efeito', {kind:title.toLowerCase(), degrees:Math.abs(degrees)}));
 
-  // O grau de falha escolhe a condição; as dos graus menores saem
+  // O grau de falha escolhe a condição; as dos graus menores saem, e um grau maior já aplicado fica
   const level = Math.min(Math.abs(degrees), 3);
   const chosen = states[level-1] || [...states.slice(0, level)].reverse().find(Boolean);
+
+  if(higherApplied(actor, states, level, chosen)) return lines.push(t('GrauMaiorMantido'));
 
   for(const id of states.filter(s => s && s !== chosen)) if(hasStatus(actor, id)) await deleteStatus(actor, id);
 

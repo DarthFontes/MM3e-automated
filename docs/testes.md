@@ -346,6 +346,14 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Tema escuro: botões do chat (Defletir, Interpor, Refletir) escuros, e o título "Efeitos Principais" da ficha do poder legível.
 - [ ] Criar um poder e logo em seguida mudar a graduação, ligar e desligar, várias vezes seguidas (como jogador e como mestre): nenhum erro "ActiveEffect ... does not exist" ou "SocketError" no console (F12).
 - [ ] Menu Regras → Ataque de equipe (como mestre, com o alvo marcado, depois de 2 ou 3 ataques acertarem o mesmo alvo): a janela lista os acertos recentes com autor, ataque, CD e graus. Combinar dois Danos contra Resistência: aparece um cartão com a CD do maior mais +2 (um grau dos outros) ou +5 (três ou mais), e as mensagens combinadas mostram "Combinado em um ataque de equipe" no lugar dos botões.
+- [ ] Ataque de equipe com um efeito sem teste de ataque (Rajada Mental etc.) e um ataque com teste, mesma defesa: os dois aparecem na lista, e o efeito sem teste conta como um grau.
+- [ ] Ajudar com bônus de ataque e depois atacar vários alvos de uma vez: o bônus vale para todos os testes do mesmo ataque, e some no ataque seguinte. Vale também para Mirar.
+- [ ] Moldável: ao usar, aparece o volume em m³ e em casas; marcar alvos além do alcance de um efeito à distância: os de fora são ignorados com o aviso de alcance.
+- [ ] Sentido Remoto: a mensagem mostra a distância do ponto remoto; sem alvos marcados, testa quem está a até 3 m dele.
+- [ ] Avaliação (vantagem), perícia Intuição → "Avaliar combate" com um alvo marcado: com a vitória, a mensagem lista ataque e defesas do alvo como melhor/pior/igual, e cada grau extra mostra um valor exato.
+- [ ] Segunda Chance: usar duas vezes seguidas sobre o mesmo teste: a segunda é recusada com o aviso.
+- [ ] Transe: Percepção → "Entrar em transe" (CD 15). Com sucesso, o personagem fica com a condição Transe e a mensagem mostra o fôlego. Em transe, Perigos de veneno/doença ficam suspensos, e sufocamento usa a melhor entre Fortitude e Vontade.
+- [ ] Perigos de doença/veneno/radiação: depois de um grau maior, uma nova falha de grau menor não troca a condição (aparece o aviso); um grau maior troca a menor.
 - [ ] Ataque de equipe com efeitos ou defesas diferentes (ex.: Dano de Resistência com Dano de Vontade), graduações a mais de 5 uma da outra, só um ataque, sem alvo marcado ou como jogador: aviso, sem combinar.
 - [ ] Menu Regras → Ajudar, com um aliado marcado: escolher a perícia de ataque e o tipo, rolar contra CD 10. Um grau dá +2 e três ou mais dão +5, com a mensagem no chat. Sem aliado marcado: aviso. Com Trabalho em Equipe, o teste soma +5 e a mensagem indica.
 - [ ] Ajudar em Um teste de ataque: o aliado (também quando o jogador não é dono dele) soma o bônus no próximo ataque, uma vez só. Em Esquiva e Aparar: a ficha do aliado soma o bônus até o fim do próximo turno dele em combate.

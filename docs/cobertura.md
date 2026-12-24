@@ -68,7 +68,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | Linha de velocidade na ficha; o botão Poderes mostra a distância máxima do salto parado (graduação menos 2), a velocidade do salto e o tempo no ar nos saltos longos |
 | Sentidos | 🟡 Parcial | Todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder. Aplicados nos ataques: acurado, contra-ataca camuflagem, infravisão, visão no escuro, ultravisão e penumbra (vencem a luz fraca), penetra camuflagem (ignora névoa e fumaça). Contra-ataca Ilusão dispensa o teste contra ilusões. O botão Poderes faz o teste de Percepção com a penalidade de distância (Estendido divide por 10), o Sentido de Perigo (graus de sucesso na surpresa) e Rastrear. As demais opções são lembrete. |
-| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe. A visão em si não é deslocada. |
+| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe: os alvos marcados ou, sem alvos, quem está a até 3 m do ponto. Mostra a distância até o ponto e guarda a posição dele. A visão em si não é deslocada. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |
 | Supervelocidade | ✅ Automático | +4 de iniciativa por graduação, linha de velocidade e Rapidez pelo botão Poderes. |
@@ -158,7 +158,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | Nome | Situação | Observação |
 |---|---|---|
-| Avaliação | 🟡 Parcial | Avalie os bônus de combate do alvo (uso em Intuição). |
+| Avaliação | ✅ Automático | Uso "Avaliar combate" em Intuição, oposto à Enganação do alvo marcado: com a vitória, a mensagem diz se cada bônus de ataque e defesa do alvo é melhor, pior ou igual ao seu, e cada grau extra revela um bônus exato. Mentir com mais de um grau de falha continua com o mestre. |
 | Benefício | 📝 Só lembrete | Gratificação definida com o Mestre. |
 | Capanga | ✅ Automático | Botão Vantagens cria o personagem com 15 pontos por graduação e o atualiza quando a graduação muda. |
 | De Pé | ✅ Automático | Levante-se como ação livre, sem teste. |
@@ -169,10 +169,10 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
 | Memória Eidética | ✅ Automático | +5 para lembrar: já vem marcado nas perguntas de Especialidade; nos outros testes de memória, marque à mão. |
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
-| Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |
+| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). Aplicar o resultado e conferir a ameaça escolhida continuam à mão. |
 | Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo (já marcado ao correr e nadar). |
 | Trabalho em Equipe | ✅ Automático | +5 no teste de quem ajuda: no Teste de equipe e na ação Ajudar (menu Regras). Os ataques de equipe usam o ataque de cada um, sem bônus extra. |
-| Transe | 🟡 Parcial | Entre em transe (uso em Percepção, CD 15). |
+| Transe | ✅ Automático | Uso "Entrar em transe" em Percepção (CD 15): com sucesso, aplica a condição Transe, mostra o fôlego (Vigor + Percepção) e a CD para saber que você está vivo. Em transe, veneno e doença ficam suspensos e o sufocamento usa a melhor entre Fortitude e Vontade, com o fôlego maior. Sair do transe é remover a condição. |
 
 ## Perícias
 

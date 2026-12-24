@@ -7,6 +7,7 @@
  */
 import { modOfEntry } from "./modifiers-list.mjs";
 import { extrasOf, chooseSelective } from "./attack-extras.mjs";
+import { attackRange } from "./alcance.mjs";
 
 const SCOPE = 'mm3e-automated';
 
@@ -61,6 +62,10 @@ export function areaSize(forma, value=1) {
 
   return {size:metres(def.rank+Math.max(0, value-1)), width:LINE_WIDTH};
 }
+
+// Moldável: 1 m³ (1.000 litros) e dobra a cada +1 no custo por graduação; uma casa de 1,5 m tem 3,375 m³
+export const moldableVolume = (value=1) => 2**Math.max(0, Math.max(1, Number(value) || 1)-1);
+export const moldableCells = value => Math.max(1, Math.floor(moldableVolume(value)/3.375));
 
 export function areaText(forma, value=1) {
   const size = areaSize(forma, value);
@@ -332,7 +337,24 @@ export async function prepareArea(actor, atk, token) {
   const kind = FORMAS[settings.forma].kind;
 
   // Moldável e Percepção: os alvos são os marcados à mão.
-  if(kind === 'none' || !canvas?.ready || !canvas.scene) return {atk:data, targets:[...game.user.targets].map(t => t.document.id)};
+  if(kind === 'none' || !canvas?.ready || !canvas.scene) {
+    let ids = [...game.user.targets].map(t => t.document.id);
+
+    if(settings.forma === 'moldavel' && canvas?.ready) {
+      ui.notifications.info(game.i18n.format('MM3.AREA.MoldavelInfo', {m3:moldableVolume(settings.value), cells:moldableCells(settings.value)}));
+
+      // Moldável à distância: os alvos marcados precisam estar dentro do alcance do efeito
+      const kept = [];
+
+      for(const id of ids) {
+        if(await attackRange(actor, data, canvas.scene.tokens.get(id), false)) kept.push(id);
+      }
+
+      ids = kept;
+    }
+
+    return {atk:data, targets:ids};
+  }
 
   const size = areaSize(settings.forma, settings.value);
   const own = token ?? canvas.tokens.placeables.find(t => t.actor?.id === actor.id) ?? null;

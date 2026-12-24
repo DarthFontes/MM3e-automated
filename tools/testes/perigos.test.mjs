@@ -111,4 +111,23 @@ setDie(1);
 await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', 'stun']});
 check((actor.flags.afflictions ?? []).length, 0, 'grau 3 não registra recuperação');
 
+// Grau menor não substitui o maior que o alvo já tem; o maior substitui o menor
+actor = makeActor({defense:0});
+setDie(5);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+check(actor.ids(), ['stun'], 'grau maior aplicado');
+setDie(18);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+check(actor.ids(), ['stun'], 'um grau menor depois não troca a condição maior');
+setDie(5);
+await runHazard(actor, 'doenca', 0, 10, {effect:'aflicao', states:['slow', 'stun', 'neutralized']});
+check(actor.ids().includes('slow'), false, 'a condição menor não volta');
+
+// Transe: veneno e doença ficam suspensos
+actor = makeActor({defense:0, flags:{transe:{awareness:4}}});
+await actor.createEmbeddedDocuments('ActiveEffect', [{statuses:['enthralled']}]);
+setDie(1);
+await runHazard(actor, 'veneno', 0, 10, {effect:'aflicao', states:['slow', 'stun', '']});
+check(actor.ids(), ['enthralled'], 'em transe o veneno não faz efeito');
+
 finish('perigos');
