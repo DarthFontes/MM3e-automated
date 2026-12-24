@@ -4,14 +4,14 @@ import { isObject, objectDefense, objectToughness } from "./bases.mjs";
 import { extrasOf, multiBonus, impervious, sayImpervious, afterEffect } from "./attack-extras.mjs";
 import { critThreshold } from "./manoeuvres.mjs";
 import { listDeplacements, syncDeplacement } from "./deplacements.mjs";
-import { loadAfflictionContext, recordAffliction, recordWeaken, afflictionDegree } from "./afflictions.mjs";
+import { loadAfflictionContext, recordAffliction, recordWeaken, afflictionDegree, replaceLower } from "./afflictions.mjs";
 import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs";
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
 import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
 import { ligadoContext, openLigado, postLinked, blockedAlone, groupStamp, sharedDie, rememberDie } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
-import { reflection, applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
+import { toleranceBonus, reflection, applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
 import { useModifiers } from "./modifiers.mjs";
@@ -457,6 +457,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 
   // Imunidade Limitada à Metade: a CD é calculada com metade da graduação
   const kind = data?.typeAtk;
+  const tolerance = kind === 'dmg' || kind === 'affliction' ? toleranceBonus(actor, data.atk) : 0;
+
+  score += tolerance;
 
   // Absorção de Energia: reage ao ser alvo, mesmo que o efeito não passe
   if(kind === 'dmg' || kind === 'affliction') await absorb(actor, data.atk, kind, vs);
@@ -543,6 +546,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
 
   if(marge && marge !== margeReal) pRollSave.text = minionNotes.worst();
   if(shared !== null) pRollSave.text = game.i18n.localize('MM3.LIGADO.MesmoDado');
+  if(tolerance) pRollSave.text = [pRollSave.text, game.i18n.format('MM3.SALVAMENTO.Tolerancia', {value:tolerance})].filter(Boolean).join(' ');
 
   // Immunité : le test de résistance est réussi d'office
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
@@ -645,6 +649,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
       blessures[`system.blessure`] = blessure+Number(valueDmg);
 
       if(update.length > 0) await token.actor.createEmbeddedDocuments("ActiveEffect", update);
+
+      // Condições de grau maior substituem as de grau menor
+      if(degre) await replaceLower(actor, dataAtk, degre);
     }
 
     if(typeAtk === 'dmg') {

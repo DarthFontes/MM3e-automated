@@ -3,6 +3,7 @@
  */
 import { getDices, setStatus, deleteStatus, hasStatus } from "./common.mjs";
 import { modValue } from "./modifiers-list.mjs";
+import { has } from "./advantages.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.SANTE.${key}`, data) : game.i18n.localize(`MM3.SANTE.${key}`);
@@ -404,6 +405,11 @@ const immunities = actor => actor?.items ? powersWith(actor, 'immunite').filter(
   id:e.id, type:IMUNIDADES[e.id][1], descripteur:e.descripteur, half:modValue(item, 'metadeEfeito') !== null,
   reflect:modValue(item, 'refletir') !== null, redirect:modValue(item, 'redirecionar') !== null,
 }))) : [];
+
+// Tolerância Maior: +5 nos testes de tolerância (fadiga, fôlego, fome, sede, calor e frio)
+const TOLERANCE_WORDS = ['fadiga', 'cansaco', 'exaustao', 'folego', 'sufocamento', 'asfixia', 'fome', 'sede', 'inanicao', 'calor', 'frio', 'gelo', 'congelante', 'escaldante'];
+
+export const toleranceBonus = (actor, atk) => has(actor, 'toleranciaMaior') && touches(terms(descriptorsOf(atk)), TOLERANCE_WORDS) ? 5 : 0;
 
 export const immuneCritical = actor => immunities(actor).some(i => i.type === 'critiques');
 

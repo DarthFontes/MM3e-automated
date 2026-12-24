@@ -17,7 +17,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Nome | Situação | Observação |
 |---|---|---|
 | Absorção de Energia | ✅ Automático | Escolha a característica no poder: ela sobe sozinha quando você é alvo e cai 1 por turno. |
-| Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. Não substitui condição menor pela maior |
+| Aflição | ✅ Automático | Condições e resistência escolhidas no poder; recuperação automática. A condição de grau maior substitui as de grau menor do mesmo ataque |
 | Alongamento | ✅ Automático | +1 por graduação para agarrar; o botão Poderes mostra o alcance do corpo esticado (soma Crescimento e Encolhimento ligados; o bônus de agarrar é limitado pelo NP). |
 | Ambiente | ✅ Automático | Impedir movimento, visibilidade e luz aplicados na área, que segue o token. Calor e frio são lembrete. |
 | Armadilha | ✅ Automático | Prende o alvo; sem recuperação automática (Dano ou Prestidigitação). |
@@ -170,7 +170,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Memória Eidética | 🟡 Parcial | +5 para lembrar (marque na rolagem de Especialidade). |
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
 | Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |
-| Tolerância Maior | 🟡 Parcial | +5 contra fadiga, fôlego, fome, calor e frio (marque em Atletismo; em salvamentos, some à mão). |
+| Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo. |
 | Trabalho em Equipe | 🟡 Parcial | +5 ao ajudar em testes de equipe (marque na rolagem). |
 | Transe | 🟡 Parcial | Entre em transe (uso em Percepção, CD 15). |
 

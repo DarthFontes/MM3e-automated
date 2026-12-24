@@ -338,3 +338,6 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Contra-atacar com alvo marcado: a lista de poderes do alvo não traz os permanentes (Proteção, Regeneração).
 - [ ] Ligar um alternativo mais caro ao principal pelo seletor: aviso "custa mais que o poder principal" e o seletor volta para "Principal".
 - [ ] Tema escuro: botões do chat (Defletir, Interpor, Refletir) escuros, e o título "Efeitos Principais" da ficha do poder legível.
+- [ ] Tolerância Maior: salvamento contra um ataque com descritor de calor, frio, fome, sede, fadiga ou sufocamento soma +5, com a nota "Tolerância Maior: +5" na mensagem. Com outro descritor (ex.: fogo, mental), não soma.
+- [ ] Aflição com condições nos 3 graus: falhar por 2 graus tira a condição do 1º grau e deixa só a do 2º; por 3 graus ficam só as do 3º.
+- [ ] Aflição Cumulativa ou Progressiva subindo de grau: as condições do grau anterior saem, e o teste de recuperação passa a valer só para as novas.

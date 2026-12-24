@@ -73,6 +73,26 @@ export function loadAfflictionContext(item) {
   };
 }
 
+/**
+ * Condições dos graus abaixo do imposto agora (o livro: condições de graus mais altos
+ * substituem as de graus mais baixos). levels: lista de listas de condições por grau.
+ */
+export function lowerOf(levels, degre) {
+  if(!levels?.length || degre < 2) return [];
+
+  const index = Math.min(degre, levels.length)-1;
+  const current = new Set(levels[index] ?? []);
+
+  return [...new Set(levels.slice(0, index).flat())].filter(s => !current.has(s));
+}
+
+const levelsOf = atk => (atk?.repeat?.affliction ?? []).map(r => r.status ?? []);
+
+// Tira do alvo as condições de grau menor que o grau novo substitui
+export async function replaceLower(actor, atk, degre) {
+  for(const status of lowerOf(levelsOf(atk), degre)) if(hasStatus(actor, status)) await deleteStatus(actor, status);
+}
+
 // Grau que o ataque impõe agora: Cumulativo soma ao anterior, Grau Limitado corta.
 export function afflictionDegree(actor, atk, marge) {
   const exc = atk.exc ?? {};
@@ -110,8 +130,9 @@ export async function recordAffliction(actor, atk, statuses, dc, degre) {
     return;
   }
 
+  const dropped = lowerOf(levelsOf(atk), degre);
   const entry = {
-    statuses:[...new Set([...(old?.statuses ?? []), ...statuses])],
+    statuses:[...new Set([...(old?.statuses ?? []).filter(s => !dropped.includes(s)), ...statuses])],
     dc:Number(dc),
     defense:exc.recuperar || atk.save.affliction.type,
     source:atk._id,
@@ -193,6 +214,10 @@ export async function recoverAfflictions(actor, attempts=1) {
 
         for(const status of added) await setStatus(actor, status);
 
+        const dropped = lowerOf(aff.levels, degre);
+
+        for(const status of dropped) if(hasStatus(actor, status)) await deleteStatus(actor, status);
+
         lines.push(`<p>${game.i18n.format('MM3.AFFLICTION.Piorou', {degre:degre, list:added.map(statusName).join(', ')})}</p>`);
 
         // No terceiro grau os testes param
@@ -201,7 +226,7 @@ export async function recoverAfflictions(actor, attempts=1) {
           break;
         }
 
-        aff = {...aff, degre:degre, statuses:[...new Set([...aff.statuses, ...added])]};
+        aff = {...aff, degre:degre, statuses:[...new Set([...aff.statuses.filter(s => !dropped.includes(s)), ...added])]};
       }
     }
 

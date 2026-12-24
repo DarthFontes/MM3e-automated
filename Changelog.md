@@ -4,6 +4,8 @@
 - Quem não é dono do alvo vê a linha com o d20 apagado (antes o botão sumia). O resultado de um jogador chega à mensagem pelo mestre ativo.
 - Botão Rolar todos (só do mestre): rola os salvamentos pendentes do mesmo ataque, útil em áreas com vários alvos.
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
+- Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
+- Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
 
 ### Correções
 - Duplicação: a cópia agora é um capanga e nasce sem pontos heroicos, como diz o livro.
