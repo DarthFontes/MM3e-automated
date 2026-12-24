@@ -9,8 +9,8 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 
 | | ✅ | 🟡 | 📝 / ⬜ | Total |
 |---|---|---|---|---|
-| Efeitos de poder | 54 | 3 | 4 | 61 |
-| Vantagens | 61 | 10 | 3 | 74 |
+| Efeitos de poder | 54 | 5 | 2 | 61 |
+| Vantagens | 68 | 3 | 3 | 74 |
 
 ## Efeitos de poder
 
@@ -27,7 +27,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Característica | 📝 Só lembrete | Uma capacidade menor por graduação. |
 | Característica Aumentada | ✅ Automático | Habilidades, defesas e perícias simples |
 | Compreender | 📝 Só lembrete | Entende idiomas, animais, máquinas e outros. |
-| Comunicação | 📝 Só lembrete | Comunica-se à distância. |
+| Comunicação | 🟡 Parcial | O botão do poder mostra o alcance (a graduação em distância). O meio escolhido e quem o percebe ficam com a mesa. |
 | Controle da Sorte | ✅ Automático | Dê um ponto heroico seu ao alvo marcado. |
 | Controle de Elemento | ✅ Automático | Massa e alcance; teste oposto de Força contra o alvo marcado. |
 | Controle de Energia | ✅ Automático | Rajada de energia à distância. |
@@ -45,7 +45,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Golpe | ✅ Automático | Dano corpo-a-corpo somado à Força. |
 | Ilusão | ✅ Automático | Os alvos marcados testam Intuição contra 10 + graduação. |
 | Imitar | ✅ Automático | Copiar do alvo: características, perícias e poderes viram uma forma. Vantagens são manuais. |
-| Imortalidade | 📝 Só lembrete | Volta da morte depois de um tempo. |
+| Imortalidade | 🟡 Parcial | O botão do poder mostra o tempo para voltar (19 menos a graduação). Com o personagem morto, pergunta se o tempo já passou e, se sim, remove Morto, Moribundo e Incapacitado, zera os ferimentos e os pontos heroicos. O relógio do tempo fica com a mesa. |
 | Imunidade | ✅ Automático | Escolhas do livro, agrupadas por custo, com a graduação do poder igual à soma. O descritor só é pedido onde o livro exige. Conferidos: críticos, resistências (Fortitude, Vontade, Resistência), descritores (também os da lista do poder atacante), veneno, doença, envelhecimento, sufocamento, suporte vital e interação. Com o extra Reflexão, a mensagem de imunidade ganha o botão Refletir: ataque normal com o seu modificador contra o atacante (com Redirecionar, contra o alvo marcado); um ataque de área refletido vira um ataque comum. Os demais, como condições ambientais, ficam como lembrete. |
 | Intangibilidade | ✅ Automático | Ligar e desligar a forma; dano físico não atinge (pergunta se é energia nas formas 2 e 3). Falta de Força fica com a mesa. |
 | Invisibilidade | ✅ Automático | Ligada: -5 (Parcial: -2) para quem ataca |
@@ -68,7 +68,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Regeneração | ✅ Automático | Por turno em combate; fora dele, Poderes → Passar um minuto |
 | Salto | ✅ Automático | Linha de velocidade na ficha; o botão Poderes mostra a distância máxima do salto parado (graduação menos 2), a velocidade do salto e o tempo no ar nos saltos longos |
 | Sentidos | 🟡 Parcial | Todas as opções do livro, com custo e quantidade, e o total de graduações usadas contra a graduação do poder. Aplicados nos ataques: acurado, contra-ataca camuflagem, infravisão, visão no escuro, ultravisão e penumbra (vencem a luz fraca), penetra camuflagem (ignora névoa e fumaça). Contra-ataca Ilusão dispensa o teste contra ilusões. O botão Poderes faz o teste de Percepção com a penalidade de distância (Estendido divide por 10), o Sentido de Perigo (graus de sucesso na surpresa) e Rastrear. As demais opções são lembrete. |
-| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe: os alvos marcados ou, sem alvos, quem está a até 3 m do ponto. Mostra a distância até o ponto e guarda a posição dele. Lista quem está a até 10 m do ponto e leva a câmera até lá (volta ao desligar). A visão e o fog de guerra não são deslocados. |
+| Sentido Remoto | 🟡 Parcial | Marca o ponto, deixa vulnerável e testa quem percebe: os alvos marcados ou, sem alvos, quem está a até 3 m do ponto. Mostra a distância até o ponto e guarda a posição dele. Lista quem está a até 10 m do ponto e leva a câmera até lá (volta ao desligar). Sinal no mapa no ponto. A visão e o fog de guerra não são deslocados: isso depende da visão dos tokens do Foundry e não consegui testar de forma segura. |
 | Sono | ✅ Automático | Fatigado, exausto e adormecido. |
 | Sufocamento | ✅ Automático | Tonto, atordoado e incapacitado. |
 | Supervelocidade | ✅ Automático | +4 de iniciativa por graduação, linha de velocidade e Rapidez pelo botão Poderes. |
@@ -169,10 +169,10 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
 | Memória Eidética | ✅ Automático | +5 para lembrar: já vem marcado nas perguntas de Especialidade; nos outros testes de memória, marque à mão. |
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
-| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). A ameaça é lida do nome do talento (ex.: "Segunda Chance (Queda)"): se o teste não a cita, pergunta antes de rerrolar. Aplicar o resultado continua à mão. |
+| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). A ameaça é lida do nome do talento (ex.: "Segunda Chance (Queda)"): se o teste não a cita, pergunta antes de rerrolar. Se o último teste deu certo (ataque que acertou ou salvamento passado), pergunta antes de rerrolar. Aplicar o resultado continua à mão. |
 | Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo (já marcado ao correr e nadar). |
 | Trabalho em Equipe | ✅ Automático | +5 no teste de quem ajuda: no Teste de equipe e na ação Ajudar (menu Regras). Os ataques de equipe usam o ataque de cada um, sem bônus extra. |
-| Transe | ✅ Automático | Uso "Entrar em transe" em Percepção (CD 15): com sucesso, aplica a condição Transe, mostra o fôlego (Vigor + Percepção) e a CD para saber que você está vivo. Em transe, veneno e doença ficam suspensos e o sufocamento usa a melhor entre Fortitude e Vontade, com o fôlego maior. Agir pede para sair do transe (remove a condição e a marca); o mestre também pode remover a condição. |
+| Transe | ✅ Automático | Uso "Entrar em transe" em Percepção (CD 15): com sucesso, aplica a condição Transe, mostra o fôlego (Vigor + Percepção) e a CD para saber que você está vivo. Em transe, veneno e doença ficam suspensos e o sufocamento usa a melhor entre Fortitude e Vontade, com o fôlego maior. Entrar leva um minuto (lembrete). Agir pede para sair do transe (remove a condição e a marca e mostra o tempo que passou); o mestre também pode remover a condição. |
 
 ## Perícias
 
@@ -284,7 +284,7 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 | Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha (com teste de Vigor de recuperação no fim de cada turno, ou até 10 testes, um por rodada, em Passar um minuto) ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
 | Ataque de equipe | ✅ Automático | Menu Regras → Ataque de equipe (só o mestre), com o alvo marcado: lista os acertos recentes contra ele e combina os escolhidos. Exige o mesmo efeito e salvamento, a até 5 graduações um do outro; vale a maior graduação, e os graus dos demais dão +2 (um grau) ou +5 (três ou mais). Os ataques combinados perdem os botões de salvamento, e um cartão novo traz a CD somada. Atrasar a iniciativa até o mais lento fica com a mesa |
-| Ajudar (ação padrão) | ✅ Automático | Menu Regras → Ajudar: teste de ataque do ajudante contra CD 10 (marque o aliado); um grau dá +2 e três ou mais dão +5, em um teste de ataque (gasto no próximo ataque) ou em Esquiva e Aparar, até o fim do próximo turno do aliado. O bônus de ataque pode ser ligado a um oponente (escolhido na janela, padrão: o segundo alvo marcado) e só vale contra ele; o de Esquiva e Aparar não confere o oponente |
+| Ajudar (ação padrão) | ✅ Automático | Menu Regras → Ajudar: teste de ataque do ajudante contra CD 10 (marque o aliado); um grau dá +2 e três ou mais dão +5, em um teste de ataque (gasto no próximo ataque) ou em Esquiva e Aparar, até o fim do próximo turno do aliado. O bônus de ataque pode ser ligado a um oponente (escolhido na janela, padrão: o segundo alvo marcado) e só vale contra ele, e o de Esquiva e Aparar também (o oponente é conferido quando ele ataca o aliado, no teste de ataque) |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |
 

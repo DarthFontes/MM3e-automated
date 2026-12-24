@@ -432,6 +432,7 @@ async function sentidoRemoto(actor, item) {
 
   if(seen.length) lines.push(t('PontoVe', {names:seen.join(', ')}));
   if(canvas.animatePan) canvas.animatePan({x:point.x, y:point.y, duration:600});
+  try { canvas.ping?.(point, {style:'pulse'}); } catch(err) { /* sem sinal no mapa */ }
 
   lines.push(t('PontoDistancia', {distance:Math.round(Math.hypot(token.center.x-point.x, token.center.y-point.y)/pxPerMetre())}));
 

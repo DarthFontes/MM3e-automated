@@ -6,6 +6,10 @@
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
 - Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
 - Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
+- Imortalidade: com o personagem morto, o botão do poder oferece voltar à vida, removendo as condições de dano e os pontos heroicos. Comunicação mostra o alcance.
+- Ajudar: o oponente também vale para o bônus de Esquiva e Aparar, conferido quando ele ataca o aliado.
+- Segunda Chance: pergunta antes de rerrolar quando o último teste deu certo. Transe: mostra o tempo que passou ao sair.
+- Sentido Remoto: sinal no mapa no ponto remoto.
 - Avaliação: o que foi descoberto vai em sussurro para o avaliador e o mestre.
 - Transe: agir pergunta se quer sair do transe e, ao sair, limpa a condição.
 - Segunda Chance: lê a ameaça do nome do talento e pergunta antes de rerrolar um teste que não a cita.

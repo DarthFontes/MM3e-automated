@@ -8,7 +8,7 @@ import { loadAfflictionContext, recordAffliction, recordWeaken, afflictionDegree
 import { listAttaques, syncAttaque, getOptions, getWeaken } from "./attaques.mjs";
 import { loadVariableContext, linkPower } from "./variable.mjs";
 import { hasUses, openSkill } from "./skills.mjs";
-import { rollBonus, attackBonus, areaBonus, WITH_SKILL } from "./advantages.mjs";
+import { rollBonus, attackBonus, areaBonus, defenseAidAgainst, WITH_SKILL } from "./advantages.mjs";
 import { ligadoContext, openLigado, postLinked, blockedAlone, groupStamp, sharedDie, rememberDie } from "./ligado.mjs";
 import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capangas.mjs";
 import { toleranceBonus, reflection, applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
@@ -761,7 +761,8 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     content: await renderTemplate('systems/mm3e-automated/templates/roll/std.html', pRollSave),
     sound: CONFIG.sounds.dice
   };
-  saveMsgData.flags = flags;
+  // Para a Segunda Chance saber se o teste de salvamento foi bem-sucedido
+  saveMsgData.flags = foundry.utils.mergeObject(flags ?? {}, {'mm3e-automated':{resultado:{success:isSuccess}}}, {inplace:false});
   const rMode = game.settings.get("core", "rollMode");
   const msgDataSave = ChatMessage.applyRollMode(saveMsgData, rMode);
 
@@ -823,8 +824,9 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   const resultDie = roll.total-total-dataStr.attaque;
   // Veículos e quartéis-generais são objetos: só fazem teste de Resistência.
   const objet = isObject(tokenActor);
-  const parade = objet ? objectDefense(tokenActor) : Number(tokenData.ddparade);
-  const esquive = objet ? objectDefense(tokenActor) : Number(tokenData.ddesquive);
+  const aidDef = objet ? 0 : defenseAidAgainst(tokenActor, actor);
+  const parade = objet ? objectDefense(tokenActor) : Number(tokenData.ddparade)+aidDef;
+  const esquive = objet ? objectDefense(tokenActor) : Number(tokenData.ddesquive)+aidDef;
   const robustesse = objet ? objectToughness(tokenActor)+10 : Number(tokenData.defense.robustesse.total)+10;
   const vigueur = objet ? objectDefense(tokenActor) : Number(tokenData.defense.vigueur.total)+10;
   const volonte = objet ? objectDefense(tokenActor) : Number(tokenData.defense.volonte.total)+10;

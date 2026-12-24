@@ -75,6 +75,17 @@ export async function attackBonus(actor, targetId=null) {
   return rollBonus(actor)+aim+aid+favoriteBonus(actor, 'ataque');
 }
 
+// Ajudar em defesa contra um oponente: o bônus de Esquiva e Aparar vale só contra o ataque dele
+export function defenseAidAgainst(target, attacker) {
+  const help = target?.getFlag?.(SCOPE, 'ajuda');
+
+  if(help?.kind !== 'defesa' || !help.opponent) return 0;
+
+  const foe = canvas?.scene?.tokens?.get?.(help.opponent)?.actor;
+
+  return foe && attacker && foe.uuid === attacker.uuid ? Number(help.bonus) || 0 : 0;
+}
+
 // Ambiente Favorito: +2 de circunstância no ataque ou nas defesas ativas, conforme a escolha do turno
 export const favoriteBonus = (actor, where) => actor?.getFlag?.(SCOPE, 'ambienteFavorito') === where ? 2 : 0;
 
@@ -155,6 +166,14 @@ async function reroll(actor, keepBest, addTen) {
 
       if(!ok) return false;
     }
+  }
+
+  // Segunda Chance é para testes que falharam: avisa quando o teste (ataque que acertou ou salvamento passado) deu certo
+  if(keepBest) {
+    const result = message.flags?.[SCOPE];
+    const succeeded = result?.resultado?.success === true || result?.ataque?.hit === true;
+
+    if(succeeded && !await Dialog.confirm({title:t('segundaChance.Nom'), content:`<p>${t('SegundaSucesso')}</p>`, defaultYes:false})) return false;
   }
 
   const old = message.rolls[0];

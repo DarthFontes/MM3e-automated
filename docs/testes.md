@@ -348,6 +348,11 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Menu Regras → Ataque de equipe (como mestre, com o alvo marcado, depois de 2 ou 3 ataques acertarem o mesmo alvo): a janela lista os acertos recentes com autor, ataque, CD e graus. Combinar dois Danos contra Resistência: aparece um cartão com a CD do maior mais +2 (um grau dos outros) ou +5 (três ou mais), e as mensagens combinadas mostram "Combinado em um ataque de equipe" no lugar dos botões.
 - [ ] Ataque de equipe com um efeito sem teste de ataque (Rajada Mental etc.) e um ataque com teste, mesma defesa: os dois aparecem na lista, e o efeito sem teste conta como um grau.
 - [ ] Ajudar com bônus de ataque e depois atacar vários alvos de uma vez: o bônus vale para todos os testes do mesmo ataque, e some no ataque seguinte. Vale também para Mirar.
+- [ ] Ajudar em Esquiva/Aparar com oponente escolhido: o aliado só soma o bônus quando o atacante é o oponente; sem oponente, a ficha soma sozinha.
+- [ ] Imortalidade: com o personagem morto, o botão do poder pergunta se o tempo passou; Sim remove Morto/Moribundo/Incapacitado e zera ferimentos e pontos heroicos.
+- [ ] Comunicação: o botão mostra a graduação e o alcance.
+- [ ] Segunda Chance logo depois de um ataque que acertou ou de um salvamento passado: pergunta antes de rerrolar.
+- [ ] Transe: ao sair, o aviso mostra o tempo que passou em minutos e rodadas.
 - [ ] Ajudar com oponente escolhido: atacar outro alvo não gasta o bônus; atacar o oponente soma e gasta.
 - [ ] Avaliação: o resultado chega em sussurro só para quem avaliou e para o mestre; no chat público fica a linha dizendo isso.
 - [ ] Transe: depois de entrar, tentar rolar um ataque ou perícia pergunta se quer sair do transe; Sim remove a condição e rola, Não cancela.

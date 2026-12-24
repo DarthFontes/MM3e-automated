@@ -2,7 +2,7 @@
  * Bouton "Poderes" : jets et calculs propres aux effets qui ne sont ni une attaque,
  * ni un bonus, ni un déplacement. Les effets narratifs affichent un rappel.
  */
-import { EFFECT_ACTIONS, distanceText } from "./power-effects.mjs";
+import { EFFECT_ACTIONS, distanceText, timeOf } from "./power-effects.mjs";
 import { getDices, setStatus } from "./common.mjs";
 import { modValue } from "./modifiers-list.mjs";
 import { POWERS } from "./powers-list.mjs";
@@ -259,8 +259,25 @@ const ACTIONS = {
   },
   duplicacao:(actor, item) => summon(actor, item, true),
   invocar:(actor, item) => summon(actor, item, false),
-  comunicacao:info('PorteeInfo'),
-  imortalidade:async (actor, item) => say(actor, item.name, [t('Retour', {rank:Math.max(0, 19-rankOf(item))})]),
+  comunicacao:async (actor, item) => say(actor, item.name, [t('ComunicacaoInfo', {rank:rankOf(item), distance:distanceText(rankOf(item))})]),
+  imortalidade:async (actor, item) => {
+    const time = Math.max(0, 19-rankOf(item));
+    const lines = [t('Retour', {rank:time}), t('ImortalidadeTempo', {time:timeOf(time)})];
+
+    // Morto: oferece voltar à vida (passou o tempo): remove as condições de dano e os pontos heroicos
+    if(actor.statuses?.has('dead')) {
+      const back = await Dialog.confirm({title:item.name, content:`<p>${t('ImortalidadeVoltar', {time:timeOf(time)})}</p>`, defaultYes:false});
+
+      if(back) {
+        for(const id of ['dead', 'dying', 'neutralized']) if(actor.statuses?.has(id)) await actor.toggleStatusEffect(id, {active:false});
+
+        await actor.update({'system.blessure':0, 'system.blessureNL':0, 'system.heroisme':0});
+        lines.push(t('ImortalidadeVoltou'));
+      }
+    }
+
+    await say(actor, item.name, lines);
+  },
   moverObjeto:async (actor, item) => (await import("./effects-extra.mjs")).moveObject(actor, item),
   // Tamanho normal é -2: a graduação do efeito soma a ele na tabela de distâncias
   alongamento:async (actor, item) => {

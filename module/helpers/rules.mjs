@@ -163,7 +163,7 @@ async function aid(actor) {
   const lines = [`${esc(actor.name)}: <b>${roll.total}</b> / 10${team ? ` (${t('TrabalhoEquipe', {value:team})})` : ''}`];
 
   if(bonus) {
-    const data = {kind:picked.kind, bonus:bonus, until:aidUntil(ally), source:actor.name, ...(picked.kind === 'ataque' && picked.foe ? {opponent:picked.foe} : {})};
+    const data = {kind:picked.kind, bonus:bonus, until:aidUntil(ally), source:actor.name, ...(picked.foe ? {opponent:picked.foe} : {})};
 
     if(ally.isOwner) await ally.setFlag(SCOPE, 'ajuda', data);
     else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'ajuda', target:ally.uuid, data:data});

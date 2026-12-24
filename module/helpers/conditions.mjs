@@ -71,8 +71,14 @@ export async function canAct(actor, key='') {
 
       if(!leave) return false;
 
+      const flag = actor.getFlag(SCOPE, 'transe');
+      const seconds = Math.max(0, (Number(game.time?.worldTime) || 0)-(Number(flag?.since) || 0));
+
       await actor.toggleStatusEffect('enthralled', {active:false});
       await actor.unsetFlag(SCOPE, 'transe');
+
+      // Quanto tempo passou em transe, contra o fôlego (rodadas de 6 segundos) caso faltasse ar
+      if(seconds) ui.notifications.info(t('TranseDuracao', {minutes:Math.round(seconds/6)/10, rounds:Math.floor(seconds/6), breath:flag?.rounds ?? 0}));
     }
   }
 

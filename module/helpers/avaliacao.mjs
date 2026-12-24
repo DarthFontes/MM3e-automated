@@ -81,13 +81,15 @@ export async function enterTrance(actor, total) {
   const awareness = Number(actor.system?.competence?.perception?.rang) || 0;
   const stamina = Number(actor.system?.caracteristique?.endurance?.total ?? 0);
 
-  await actor.setFlag(SCOPE, 'transe', {awareness:awareness, total:total});
+  const rounds = tranceBreath(stamina, awareness);
+
+  await actor.setFlag(SCOPE, 'transe', {awareness:awareness, total:total, rounds:rounds, since:Number(game.time?.worldTime) || 0});
 
   const effect = CONFIG.statusEffects?.find?.(e => e.id === 'enthralled');
 
   if(effect && !actor.statuses?.has('enthralled')) await actor.toggleStatusEffect('enthralled', {active:true});
 
-  return [t('TranseInfo', {rounds:tranceBreath(stamina, awareness), dc:total}), t('TranseRegra')];
+  return [t('TranseInfo', {rounds:rounds, dc:total}), t('TranseRegra'), t('TranseMinuto')];
 }
 
 export {esc};
