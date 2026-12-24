@@ -46,7 +46,16 @@ export async function attackBonus(actor) {
     await deleteStatus(actor, 'vulnerability');
   }
 
-  return rollBonus(actor)+aim+favoriteBonus(actor, 'ataque');
+  // Ajudar: o bônus vale para um teste de ataque
+  const help = actor?.getFlag?.(SCOPE, 'ajuda');
+  let aid = 0;
+
+  if(help?.kind === 'ataque') {
+    aid = Number(help.bonus) || 0;
+    await actor.unsetFlag(SCOPE, 'ajuda');
+  }
+
+  return rollBonus(actor)+aim+aid+favoriteBonus(actor, 'ataque');
 }
 
 // Ambiente Favorito: +2 de circunstância no ataque ou nas defesas ativas, conforme a escolha do turno
@@ -293,6 +302,12 @@ async function onTurn(combat, changed, options) {
   if(!('turn' in changed) && !('round' in changed)) return;
   if(options.direction !== 1) return;
 
+  // Ajudar: o bônus acaba no fim do turno do ajudado (na rodada combinada)
+  const previous = combat.combatants.get(combat.previous?.combatantId)?.actor;
+  const help = previous?.getFlag(SCOPE, 'ajuda');
+
+  if(help && help.until && combat.previous.round >= help.until) await previous.unsetFlag(SCOPE, 'ajuda');
+
   const current = combat.combatant?.actor;
 
   if(!current) return;
@@ -330,11 +345,11 @@ export function registerAdvantages() {
 
   Hooks.once('ready', () => {
     game.socket.on(SOCKET, async data => {
-      if(game.users.activeGM?.id !== game.user.id || data.action !== 'inspire') return;
+      if(game.users.activeGM?.id !== game.user.id || !['inspire', 'ajuda'].includes(data.action)) return;
 
       const target = await fromUuid(data.target);
 
-      if(target) await target.setFlag(SCOPE, 'inspire', data.data);
+      if(target) await target.setFlag(SCOPE, data.action, data.data);
     });
   });
 }

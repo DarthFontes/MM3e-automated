@@ -171,7 +171,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
 | Segunda Chance | 🟡 Parcial | Rerrole um teste falho contra a ameaça escolhida e use o melhor. |
 | Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo (já marcado ao correr e nadar). |
-| Trabalho em Equipe | 🟡 Parcial | +5 ao ajudar em testes de equipe (marque na rolagem). |
+| Trabalho em Equipe | ✅ Automático | +5 no teste de quem ajuda: no Teste de equipe e na ação Ajudar (menu Regras). Ataques em Equipe seguem à mão. |
 | Transe | 🟡 Parcial | Entre em transe (uso em Percepção, CD 15). |
 
 ## Perícias
@@ -283,6 +283,7 @@ Botão na ficha. Bônus, Poder, Força e Velocidade são aplicados e desfeitos s
 | Queda | ✅ Automático | Calcula o Dano e gera o salvamento de Resistência; Queda Segura zera o dano |
 | Ameaças ambientais | ✅ Automático | Botão Perigos do menu Regras: calor, frio, fome e sede, sufocamento, vácuo, doença, veneno e radiação rolam Vigor com a CD do livro (graduação mais bônus de Tratamento) e aplicam a condição do grau de falha (com teste de Vigor de recuperação no fim de cada turno, ou até 10 testes, um por rodada, em Passar um minuto) ou enfraquecem uma característica; calor, frio, fome e sufocamento somam +5 de Tolerância Maior; fogo gera o salvamento de dano. Imunidades conferidas |
 | Teste de equipe | ✅ Automático | Perícias; o modificador vale no próximo teste do líder |
+| Ajudar (ação padrão) | ✅ Automático | Menu Regras → Ajudar: teste de ataque do ajudante contra CD 10 (marque o aliado); um grau dá +2 e três ou mais dão +5, em um teste de ataque (gasto no próximo ataque) ou em Esquiva e Aparar, até o fim do próximo turno do aliado. Não confere se o aliado está lutando contra o mesmo oponente |
 | Contra-atacar | ✅ Automático | Teste oposto de graduações; desliga o poder do alvo. Descritores e a ação Preparar ficam com a mesa |
 | Trocar Efeito Alternativo | ✅ Automático | Avisa na segunda troca do mesmo arranjo no turno |
 

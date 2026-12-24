@@ -116,6 +116,60 @@ async function team(actor) {
   else await actor.unsetFlag(SCOPE, 'equipe');
 }
 
+/* ---------- Ajudar (ação padrão) ---------- */
+
+// Teste de ataque contra CD 10: um grau dá +2 e três ou mais dão +5 (nunca penalidade)
+export const aidBonus = degrees => Math.max(0, teamModifier(degrees));
+
+const combatSkills = actor => [['combatcontact', 'combativite'], ['combatdistance', 'dexterite']].flatMap(([type, base]) => [
+  ...Object.values(actor.system.competence?.[type]?.list ?? {}).map(s => ({label:s.label, total:Number(s.total) || 0})),
+  {label:game.i18n.localize(CONFIG.MM3.competences[base]), total:Number(actor.system.competence?.[base]?.total) || 0},
+]);
+
+// Rodada em que o ajudado termina o próximo turno dele (null fora de combate)
+function aidUntil(ally) {
+  const combat = game.combat;
+  const index = combat?.started ? combat.turns.findIndex(c => c.actor?.uuid === ally.uuid) : -1;
+
+  if(index < 0) return null;
+
+  return index > combat.turn ? combat.round : combat.round+1;
+}
+
+async function aid(actor) {
+  const ally = [...game.user.targets].map(tk => tk.actor).find(a => a && a.uuid !== actor.uuid && a.type === 'personnage');
+
+  if(!ally) return ui.notifications.warn(t('SemAliado'));
+
+  const skills = combatSkills(actor);
+  const picked = await prompt(t('Ajudar'),
+    `<p><label>${t('AjudarPericia')}</label> <select name="skill">${skills.map((s, i) => `<option value="${i}">${esc(s.label)} (${s.total >= 0 ? '+' : ''}${s.total})</option>`).join('')}</select></p>
+    <p><label>${t('AjudarTipo')}</label> <select name="kind"><option value="ataque">${t('AjudarAtaque')}</option><option value="defesa">${t('AjudarDefesa')}</option></select></p>`,
+    html => ({skill:skills[Number(html.find('[name="skill"]').val())], kind:html.find('[name="kind"]').val()}));
+
+  if(!picked?.skill) return;
+
+  const team = has(actor, 'trabalhoEquipe') ? 5 : 0;
+  const roll = new Roll(`${getDices().dices} + ${picked.skill.total+rollBonus(actor)+team}`);
+
+  await roll.evaluate();
+
+  const degrees = degreesAgainst(roll.total, 10);
+  const bonus = aidBonus(degrees);
+  const lines = [`${esc(actor.name)}: <b>${roll.total}</b> / 10${team ? ` (${t('TrabalhoEquipe', {value:team})})` : ''}`];
+
+  if(bonus) {
+    const data = {kind:picked.kind, bonus:bonus, until:aidUntil(ally), source:actor.name};
+
+    if(ally.isOwner) await ally.setFlag(SCOPE, 'ajuda', data);
+    else if(game.users.activeGM) game.socket.emit(SOCKET, {action:'ajuda', target:ally.uuid, data:data});
+
+    lines.push(t(picked.kind === 'ataque' ? 'AjudaAtaque' : 'AjudaDefesa', {name:esc(ally.name), bonus:bonus}));
+  } else lines.push(t('AjudaFalhou'));
+
+  await say(actor, t('Ajudar'), lines, [roll]);
+}
+
 /* ---------- Contra-atacar ---------- */
 
 async function turnOff(uuid) {
@@ -196,7 +250,7 @@ export async function canSwitchArray(actor, item) {
 
 /* ---------- Botão da ficha ---------- */
 
-const ACTIONS = {Queda:fall, Equipe:team, Contra:counter, Perigos:async actor => (await import("./hazards.mjs")).openHazards(actor)};
+const ACTIONS = {Queda:fall, Equipe:team, Ajudar:aid, Contra:counter, Perigos:async actor => (await import("./hazards.mjs")).openHazards(actor)};
 
 export function openRules(actor) {
   new Dialog({
