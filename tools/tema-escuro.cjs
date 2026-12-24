@@ -483,6 +483,21 @@ body.mm3-dark div.pouvoir input.systemEffect::placeholder {
   opacity: 1;
 }
 
+/* Cartão de salvamento no tema escuro */
+body.mm3-dark .mm3-save-row {
+  border-color: #5a616d;
+  background: rgba(255, 255, 255, 0.06);
+}
+body.mm3-dark .mm3-save-row img.mm3-save-img {
+  border-color: #7d8590;
+}
+body.mm3-dark .mm3-save-row .mm3-save-result.ok {
+  color: #81c784;
+}
+body.mm3-dark .mm3-save-row .mm3-save-result.ko {
+  color: #ff8a80;
+}
+
 /* Aba ativa um pouco mais clara */
 body.mm3-dark div.personnage section.sheet-body nav.tabs a.active {
   background-image: linear-gradient(180deg, #4a515c, #333840);

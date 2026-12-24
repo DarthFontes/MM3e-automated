@@ -62,6 +62,7 @@ import { registerMovimento } from "./helpers/movimento.mjs";
 import { registerTokens } from "./helpers/tokens.mjs";
 import { registerNP } from "./helpers/np.mjs";
 import { registerMinions } from "./helpers/capangas.mjs";
+import { enhanceSaves, rollSave, registerSaves } from "./helpers/salvamento.mjs";
 import { registerTema } from "./helpers/tema.mjs";
 import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
@@ -156,6 +157,7 @@ Hooks.once('init', async function() {
   registerMovimento();
   registerNP();
   registerMinions();
+  registerSaves();
   registerTema();
 
   const optDices = game.settings.get("mm3e-automated", "typeroll");
@@ -716,19 +718,8 @@ Hooks.on('renderChatMessage', (message, html, data) => {
 
   accessibility(null, html)
 
-  if(isExist && !user.isGM) {
-    html.find('button.btnRoll').each(function() {
-      const target = $(this);
-      const tgt = target.data('target');
-      const scene = canvas.scene;
-
-      if(scene === null) return;
-
-      const token = scene.tokens.find(token => token.id === tgt);
-
-      if(token.actor.ownership[game.user.id] !== 3 && token.actor.ownership.default !== 3) target.parent().hide();
-    });
-  }
+  // Salvamentos: cada botão vira uma linha do cartão (travada para quem não é dono do alvo)
+  if(isExist) enhanceSaves(message, html);
 
   if(isExistBlessure && !user.isGM) {
     html.find('button.btnBlessure').each(function() {
@@ -760,25 +751,14 @@ Hooks.on('renderChatMessage', (message, html, data) => {
 
   html.find('button.btnRoll').click(async ev => {
       ev.stopPropagation();
+
       const target = $(ev.currentTarget);
-      const tgt = target.data('target');
-      const savetype = target.data('savetype');
-      const vs = target.data('vs');
-      const dataAtk = target.data('datk');
-      const dataStr = target.data('dstr');
-      const typeAtk = target.data('type');
-      const hasAlt = ev.altKey;
 
-      const token = canvas.scene.tokens.find(token => token.id === tgt);
+      if(target.prop('disabled')) return;
 
-      if(token.actor.ownership[game.user.id] !== 3 && token.actor.ownership.default !== 3) return;
-
-      const tokenActor = token.actor;
-      const tokenData = tokenActor.system;
-      const saveScore = isObject(tokenActor) ? objectToughness(tokenActor) : tokenData.defense[savetype].total;
-      const name = `${game.i18n.localize(CONFIG.MM3.defenses[savetype])}`;
-
-      rollVs(tokenActor, name, saveScore, vs, {typeAtk:typeAtk, atk:dataAtk, str:dataStr, tkn:token, from:{actor:message.speaker?.actor, token:message.speaker?.token}}, {alt:hasAlt});
+      target.prop('disabled', true);
+      await rollSave(message, ev.currentTarget, Number(target.attr('data-index')) || 0, {alt:ev.altKey});
+      target.prop('disabled', false);
   });
 
   html.find('button.btnBlessure').click(async ev => {

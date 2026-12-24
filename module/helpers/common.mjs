@@ -473,14 +473,14 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     const armour = impervious(actor, data.atk, kind, vs);
 
     if(armour.note) await sayImpervious(actor, armour.note);
-    if(armour.ignored) return;
+    if(armour.ignored) { data.report?.({total:'—', success:true}); return; }
 
     vs = armour.vs;
 
     const phase = await intangibleCheck(actor, data.atk, kind, vs);
 
     if(phase.note) await sayImpervious(actor, phase.note);
-    if(phase.ignored) return;
+    if(phase.ignored) { data.report?.({total:'—', success:true}); return; }
 
     vs = phase.vs;
   }
@@ -525,6 +525,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   if(isCritique) isSuccess = true;
   else if(margeBrut <= 0) isSuccess = true;
 
+  // Cartão de salvamento: devolve o resultado para a linha do alvo
+  data.report?.({total:saveTotal, success:isSuccess});
+
   const pRollSave = {
     flavor:name === "" ? " - " : `${name}`,
     tooltip:await save.getTooltip(),
@@ -545,6 +548,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   if(typeAtk === 'dmg' || typeAtk === 'affliction') {
     if(isImmune(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk))) {
       const back = reflection(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk));
+      data.report?.({total:saveTotal, success:true});
       const offer = back.reflect && data?.from?.token ? {from:data.from, atk:JSON.stringify(dataAtk), str:JSON.stringify(data.str ?? {}), redirect:back.redirect} : null;
 
       return sayImmune(actor, immuneNotes(actor, typeAtk, dataAtk.save[typeAtk].type, descriptorsOf(dataAtk)), offer);

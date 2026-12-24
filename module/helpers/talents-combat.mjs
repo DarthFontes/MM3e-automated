@@ -40,7 +40,7 @@ function markDeflected(id, root=null) {
   if(!box.length || box.find('.mm3-deflected').length) return;
 
   box.find('button.btnRoll').parent().remove();
-  box.find('button.mm3-talent-btn').remove();
+  box.find('button.mm3-talent-btn, .mm3-saves, .mm3-save-all').remove();
   box.find('.message-content').append(`<p class="mm3-deflected">${game.i18n.localize('MM3.TALENTO.Defletido')}</p>`);
 }
 

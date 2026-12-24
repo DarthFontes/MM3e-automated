@@ -1778,6 +1778,9 @@ body.mm3-dark div.dialog-edit section.window-content section.body select:disable
 body.mm3-dark div.dialog-edit section.window-content section.body div.repeat div.data div.status span {
   color: #d6dae1;
 }
+body.mm3-dark .mm3-save-row {
+  background: rgba(255, 255, 255, 0.05);
+}
 
 /* Campos das fichas e janelas do sistema */
 body.mm3-dark .mm3.sheet .window-content,
@@ -2040,6 +2043,21 @@ body.mm3-dark .chat-message button.mm3-talent-btn:hover {
 body.mm3-dark div.pouvoir input.systemEffect::placeholder {
   color: #2a2e35;
   opacity: 1;
+}
+
+/* Cartão de salvamento no tema escuro */
+body.mm3-dark .mm3-save-row {
+  border-color: #5a616d;
+  background: rgba(255, 255, 255, 0.06);
+}
+body.mm3-dark .mm3-save-row img.mm3-save-img {
+  border-color: #7d8590;
+}
+body.mm3-dark .mm3-save-row .mm3-save-result.ok {
+  color: #81c784;
+}
+body.mm3-dark .mm3-save-row .mm3-save-result.ko {
+  color: #ff8a80;
 }
 
 /* Aba ativa um pouco mais clara */
