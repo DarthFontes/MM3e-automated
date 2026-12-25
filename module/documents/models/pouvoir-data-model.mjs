@@ -147,15 +147,18 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
 
         coutParRang = cout.parrang+cout.modrang;
 
+        // Dissipação: as graduações perdidas ainda contam no custo do poder
+        const costRank = Math.max(Number(cout.rang) || 0, Number(this.parent?.flags?.['mm3e-automated']?.dissipacao?.max) || 0);
+
         if(coutParRang === 0) {
-            coutRang = Math.ceil(parseInt(cout.rang)/2);
+            coutRang = Math.ceil(costRank/2);
             coutParRangTotal = `1:2`;
         } else if(coutParRang < 0) {
             coutParRangTotal = `1:${((coutParRang*-1)+2)}`
-            coutRang = Math.ceil(cout.rang/((coutParRang*-1)+2));
+            coutRang = Math.ceil(costRank/((coutParRang*-1)+2));
         } else {
             coutParRangTotal = coutParRang;
-            coutRang = cout.rang*coutParRang;
+            coutRang = costRank*coutParRang;
         }
 
         trueTotal = removableCost(Math.max(coutRang+cout.divers+cout.modfixe, 1), this.extraCost.per5);

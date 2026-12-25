@@ -155,6 +155,12 @@ export async function sideEffectOnMiss(actor, atk) {
   if(item && hasMod(item, 'efeitoColateral')) await sideEffect(actor, item, 'miss');
 }
 
+export async function sideEffectOnResist(actor, atk) {
+  const item = actor?.items?.get(atk?.links?.pwr);
+
+  if(item && hasMod(item, 'efeitoColateral')) await sideEffect(actor, item, 'resist');
+}
+
 export function registerModifiers() {
   Hooks.on('renderChatMessage', (message, html) => addModifierButtons(message, html));
 

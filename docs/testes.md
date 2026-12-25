@@ -349,8 +349,10 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Ataque de equipe com um efeito sem teste de ataque (Rajada Mental etc.) e um ataque com teste, mesma defesa: os dois aparecem na lista, e o efeito sem teste conta como um grau.
 - [ ] Ajudar com bônus de ataque e depois atacar vários alvos de uma vez: o bônus vale para todos os testes do mesmo ataque, e some no ataque seguinte. Vale também para Mirar.
 - [ ] Teleguiado (ataque à distância com o extra): errar o ataque mostra o botão "Teleguiado: nova tentativa" para o dono; cada clique gasta uma tentativa (uma por graduação); acertar encerra as tentativas.
-- [ ] Dissipação: cada ataque tira 1 graduação do poder e a mensagem traz "Recuperar graduações"; ao zerar, o poder desliga. Conferir a ficha enquanto está dissipado.
-- [ ] Resistível: usar o poder com alvo marcado pergunta a defesa uma vez e rola o salvamento de cada alvo contra CD 10 + graduação; sem alvo, avisa.
+- [ ] Dissipação: cada ataque tira 1 graduação do poder e a mensagem traz "Recuperar graduações"; ao zerar, o poder desliga. Conferir a ficha: o custo do poder e o total de pontos não mudam enquanto está dissipado.
+- [ ] Resistível: usar o poder com alvo marcado pergunta a defesa e a condição da falha (uma vez) e rola o salvamento de cada alvo contra CD 10 + graduação; quem falha recebe a condição escolhida; sem alvo, avisa.
+- [ ] Efeito Colateral: o alvo passar no salvamento do cartão também sussurra o aviso (uma vez por ataque).
+- [ ] Teleguiado: no início do turno do atacante que errou, chega um sussurro com os ataques que ainda têm tentativa.
 - [ ] Retroalimentação: o uso do poder posta o botão "A manifestação sofreu dano"; informar o dano rola o salvamento com a graduação do efeito; falhando, o usuário recebe condição e ferimento.
 - [ ] Efeito Colateral: errar o ataque sussurra o aviso para o mestre e o dono. Incontrolável: como jogador, usar o poder avisa e manda pedido ao mestre sem aplicar o efeito; como mestre, funciona.
 - [ ] Segunda Chance depois de uma rolagem simples com CD informada (regra da CD pela tecla Shift ou configuração): pergunta antes de rerrolar quando deu certo.

@@ -201,11 +201,11 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 | Seletivo | ✅ Automático | Em efeitos de área, escolhe quem é afetado. |
 | Ricochetear | ✅ Automático | Supera cobertura como o Indireto (o ataque avisa). |
 | Sonífero | ✅ Automático | Onde a Aflição do poder deixaria o alvo incapacitado, ele fica adormecido. |
-| Teleguiado | ✅ Automático | O ataque à distância que errou ganha o botão "Teleguiado: nova tentativa", uma vez por graduação (uma por rodada fica com a mesa); acertando, não há mais tentativas. |
-| Dissipação | ✅ Automático | Cada uso tira 1 graduação do poder (a graduação cheia fica guardada); ao zerar, o poder é desligado. A mensagem tem o botão "Recuperar graduações". Enquanto dissipado, o custo do poder na ficha cai junto. |
-| Resistível | ✅ Automático | Pergunta a defesa uma vez (guardada no poder) e rola o salvamento dos alvos marcados contra CD 10 + graduação, mostrando quem resistiu. O efeito da falha fica com a mesa. |
+| Teleguiado | ✅ Automático | O ataque à distância que errou ganha o botão "Teleguiado: nova tentativa", uma vez por graduação (uma por rodada fica com a mesa); acertando, não há mais tentativas. No início do turno do atacante, o mestre e o dono recebem um sussurro lembrando dos ataques errados que ainda têm tentativas (últimos 20 minutos). |
+| Dissipação | ✅ Automático | Cada uso tira 1 graduação do poder (a graduação cheia fica guardada); ao zerar, o poder é desligado. A mensagem tem o botão "Recuperar graduações". O custo do poder na ficha continua o da graduação cheia. |
+| Resistível | ✅ Automático | Pergunta a defesa uma vez (guardada no poder) e rola o salvamento dos alvos marcados contra CD 10 + graduação, mostrando quem resistiu. Na primeira vez também pergunta uma condição para quem falhar (opcional, guardada no poder) e a aplica; sem permissão sobre o alvo, avisa para aplicar à mão. |
 | Retroalimentação | ✅ Automático | A mensagem do uso tem o botão "A manifestação sofreu dano": pergunta a graduação do dano e rola o salvamento com a graduação do efeito no lugar da Resistência; falhando, aplica as condições do dano e o ferimento. |
-| Efeito Colateral | 🟡 Parcial | Errar o ataque sussurra o aviso ao mestre e ao dono com a regra; o mestre escolhe o efeito. Alvo que resiste e o efeito que ocorre sempre ficam com o mestre. |
+| Efeito Colateral | 🟡 Parcial | Errar o ataque ou o alvo resistir com sucesso (no cartão de salvamento) sussurra o aviso ao mestre, ao dono do poder e a quem rolou, com a regra; o mestre escolhe o efeito. O efeito que ocorre sempre (-2) fica com o mestre. |
 | Incontrolável | ✅ Automático | Só o mestre faz o efeito funcionar: o jogador recebe o aviso e o pedido vai em sussurro ao mestre. |
 | Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. |
 

@@ -545,8 +545,48 @@ async function reflectBack(data) {
   await strikeAgain({actor:data.actor, atk:JSON.stringify(atk), str:data.str, score:Math.max(...skills)+penalty(defender)}, token, t('Refletir'));
 }
 
+// Teleguiado: no início do turno do atacante, avisa dos ataques errados que ainda têm tentativas
+const HOMING_WINDOW = 20*60*1000;
+
+export function pendingHoming(messages, actorUuid, now) {
+  return messages.filter(m => {
+    const data = m.flags?.[SCOPE]?.ataque;
+
+    if(!data || data.hit || data.actor !== actorUuid || now-m.timestamp > HOMING_WINDOW) return false;
+
+    const attacker = fromUuidSync(data.actor);
+    const atk = data.atk ? JSON.parse(data.atk) : null;
+
+    return atk?.type === 'combatdistance' && (Number(m.flags?.[SCOPE]?.teleguiado) || 0) < (attacker ? extrasOf(attacker, atk).homing : 0);
+  });
+}
+
+async function onHomingTurn(combat, changed, options) {
+  if(game.users.activeGM?.id !== game.user.id) return;
+  if(!('turn' in changed) && !('round' in changed)) return;
+  if(options.direction !== 1) return;
+
+  const actor = combat.combatant?.actor;
+
+  if(!actor) return;
+
+  const pending = pendingHoming(game.messages.contents, actor.uuid, Date.now());
+
+  if(!pending.length) return;
+
+  const names = pending.map(m => `${esc(m.flags[SCOPE].ataque.name || '—')} → ${esc(canvas.scene?.tokens.get(m.flags[SCOPE].ataque.target)?.name ?? '?')}`).join('; ');
+  const owners = game.users.filter(u => actor.testUserPermission(u, 'OWNER')).map(u => u.id);
+
+  await ChatMessage.create({
+    speaker:ChatMessage.getSpeaker({actor:actor}),
+    whisper:[...new Set([...game.users.filter(u => u.isGM).map(u => u.id), ...owners])],
+    content:`<p>${t('TeleguiadoPendente', {names:names})}</p>`,
+  });
+}
+
 export function registerTalents() {
   Hooks.on('updateCombat', onChokeTurn);
+  Hooks.on('updateCombat', onHomingTurn);
 
   Hooks.on('renderChatMessage', (message, html) => {
     const choke = message.flags?.[SCOPE]?.estrangular;

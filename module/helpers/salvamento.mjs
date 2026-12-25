@@ -4,6 +4,7 @@
  * o resultado fica na própria linha (guardado na mensagem). O mestre tem "Rolar todos".
  */
 import { rollVs } from "./common.mjs";
+import { sideEffectOnResist } from "./modifiers.mjs";
 import { isObject, objectToughness } from "./bases.mjs";
 
 const SCOPE = 'mm3e-automated';
@@ -134,7 +135,20 @@ export async function rollSave(message, button, index, options={}) {
   }, {alt:!!options.alt});
 
   if(report) await store(message, index, report);
+
+  // Efeito Colateral: o alvo resistiu com sucesso (uma vez por mensagem de ataque)
+  if(report?.success === true && !RESISTED.has(message.id)) {
+    RESISTED.add(message.id);
+
+    const raw = el.data('datk');
+    const atk = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    const attacker = canvas.scene?.tokens.get(message.speaker?.token)?.actor ?? game.actors.get(message.speaker?.actor);
+
+    if(attacker && atk) await sideEffectOnResist(attacker, atk);
+  }
 }
+
+const RESISTED = new Set();
 
 const flavorOf = message => $(`<div>${message.content}</div>`).find('.dice-total.flavor').first().text().trim();
 

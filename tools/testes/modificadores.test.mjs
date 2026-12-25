@@ -19,4 +19,13 @@ item.system.cout.rang = 1;
 await dissipate(actor, item);
 check([item.system.cout.rang, item.system.activate], [0, false], 'ao zerar, o efeito é desligado');
 
+// Teleguiado pendente: só ataques errados, do mesmo atacante e recentes
+const { pendingHoming } = await import('../../module/helpers/talents-combat.mjs');
+globalThis.fromUuidSync = () => null;
+const miss = (extra = {}) => ({timestamp:1000, flags:{'mm3e-automated':{ataque:{hit:false, actor:'Actor.a', atk:JSON.stringify({type:'combatdistance', links:{pwr:'p'}}), ...extra}}}});
+check(pendingHoming([miss()], 'Actor.a', 2000).length, 0, 'sem o extra Teleguiado não há tentativa pendente');
+check(pendingHoming([miss({hit:true})], 'Actor.a', 2000).length, 0, 'ataque que acertou não conta');
+check(pendingHoming([miss({actor:'Actor.b'})], 'Actor.a', 2000).length, 0, 'ataque de outro personagem não conta');
+check(pendingHoming([miss()], 'Actor.a', 1000+30*60*1000).length, 0, 'ataque antigo não conta');
+
 finish('modificadores');

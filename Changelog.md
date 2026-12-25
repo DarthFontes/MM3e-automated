@@ -6,6 +6,8 @@
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
 - Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
 - Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
+- Efeito Colateral também avisa quando o alvo resiste no cartão de salvamento. Resistível aplica uma condição escolhida a quem falha. Teleguiado avisa no início do turno do atacante.
+- Dissipação: o custo do poder na ficha não cai mais com as graduações perdidas.
 - Teleguiado: o ataque à distância que errou ganha o botão de nova tentativa (uma por graduação).
 - Dissipação: cada uso tira 1 graduação do poder, com botão para recuperar; ao zerar, o poder desliga.
 - Resistível rola o salvamento dos alvos marcados; Retroalimentação ganha o botão da manifestação que sofreu dano; Efeito Colateral avisa o mestre quando o ataque erra; Incontrolável só funciona com o mestre.

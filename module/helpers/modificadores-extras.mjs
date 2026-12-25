@@ -62,18 +62,24 @@ export async function resistible(actor, item, lines) {
 
   if(!defense) {
     const options = ['esquive', 'parade', 'vigueur', 'robustesse', 'volonte'].map(id => `<option value="${id}">${game.i18n.localize(CONFIG.MM3.defenses[id] ?? id)}</option>`).join('');
+    const states = CONFIG.statusEffects.map(e => `<option value="${e.id}">${esc(game.i18n.localize(e.name ?? e.label ?? e.id))}</option>`).join('');
 
-    defense = await Dialog.prompt({
+    const picked = await Dialog.prompt({
       title:item.name,
-      content:`<p>${t('ResistivelPergunta')}</p><select name="defense">${options}</select>`,
-      callback:html => html.find('[name="defense"]').val(),
+      content:`<p>${t('ResistivelPergunta')}</p><select name="defense">${options}</select>
+        <p>${t('ResistivelCondicao')}</p><select name="state"><option value="">—</option>${states}</select>`,
+      callback:html => ({defense:html.find('[name="defense"]').val(), state:html.find('[name="state"]').val() || ''}),
       rejectClose:false,
     });
 
-    if(!defense) return;
+    if(!picked?.defense) return;
 
+    defense = picked.defense;
     await item.setFlag(SCOPE, 'resistivelDefesa', defense);
+    await item.setFlag(SCOPE, 'resistivelCondicao', picked.state);
   }
+
+  const state = item.getFlag(SCOPE, 'resistivelCondicao') || '';
 
   const dc = 10+rankOf(item);
 
@@ -84,7 +90,20 @@ export async function resistible(actor, item, lines) {
 
     const degrees = failDegrees(roll.total, dc);
 
-    lines.push(`${esc(target.name)}: <b>${roll.total}</b> / ${dc} — ${degrees ? t('ResistivelFalhou', {degrees:degrees}) : t('ResistivelResistiu')}`);
+    let applied = '';
+
+    // Falhou: aplica a condição escolhida no poder (sem permissão sobre o alvo, fica para o mestre)
+    if(degrees && state) {
+      try {
+        await setStatus(target, state);
+        applied = ` → ${esc(game.i18n.localize(CONFIG.statusEffects.find(e => e.id === state)?.name ?? state))}`;
+      } catch(err) {
+        console.warn('MM3 | condição de Resistível', err);
+        applied = ` (${t('ResistivelManual')})`;
+      }
+    }
+
+    lines.push(`${esc(target.name)}: <b>${roll.total}</b> / ${dc} — ${degrees ? t('ResistivelFalhou', {degrees:degrees}) : t('ResistivelResistiu')}${applied}`);
   }
 }
 
@@ -129,11 +148,16 @@ async function feedback(itemUuid) {
 
 /* ---------- Efeito Colateral e Incontrolável: o mestre decide ---------- */
 
+const COLATERAL = {miss:'ColateralErrou', resist:'ColateralResistiu'};
+
+// Mestre, dono do poder e quem rolou recebem o aviso
+const ownersOf = actor => game.users.filter(u => actor?.testUserPermission?.(u, 'OWNER')).map(u => u.id);
+
 export async function sideEffect(actor, item, reason) {
   await ChatMessage.create({
     speaker:speaker(actor),
-    whisper:[...new Set([...gmIds(), game.user.id])],
-    content:`<h3>${esc(item.name)}</h3><p>${t(reason === 'miss' ? 'ColateralErrou' : 'ColateralUso')}</p><p>${t('ColateralRegra')}</p>`,
+    whisper:[...new Set([...gmIds(), ...ownersOf(actor), game.user.id])],
+    content:`<h3>${esc(item.name)}</h3><p>${t(COLATERAL[reason] ?? 'ColateralUso')}</p><p>${t('ColateralRegra')}</p>`,
   });
 }
 
