@@ -78,23 +78,15 @@
 ## 13. Efeitos em área
 
 - [ ] No construtor, marcar o extra Área: aparecem Forma, Defesa e o tamanho (Explosão +1 = raio de 8 m; Área +2 = 15 m).
-- [ ] Na ficha do poder (aba Automação), com Área "Sim": trocar forma e defesa; o tamanho mostrado acompanha.
 - [ ] Explosão à distância: ao usar, a prévia segue o mouse; clicar posiciona, os tokens dentro ficam como alvo e uma marcação aparece no mapa.
-- [ ] Botão direito ou Esc durante a prévia: cancela sem rolar nada.
-- [ ] Explosão de alcance Perto: centrada no usuário na hora, sem clique, e o usuário não é alvo.
 - [ ] Cone e Linha de Perto: saem do usuário; um clique escolhe a direção.
 - [ ] Cone e Linha à distância: primeiro clique é a origem, o segundo a direção.
-- [ ] Nuvem: raio de 4 m.
-- [ ] Sem teste de ataque: cada alvo recebe no chat o botão da defesa escolhida (CD 10 + graduação).
-- [ ] Passar no teste: botões de dano/aflição com metade da graduação. Falhar: graduação inteira.
-- [ ] Defesa "Nenhuma": os botões de dano/aflição vêm direto, com o efeito inteiro.
 - [ ] Defesa diferente de Esquiva (ex.: Vontade): Evasão não soma.
 - [ ] Moldável e Percepção: usam os alvos marcados à mão (T). Percepção: quem passa no teste "não é afetado".
 - [ ] Efeito à distância sem teste de ataque (ex.: Rajada Mental) contra alvo além de graduação x 30 m: jogador recebe aviso e nada acontece; o mestre recebe "Usar o efeito mesmo assim?". Dentro do alcance: sem penalidade.
 - [ ] Ataque à distância sem poder ligado (ataque manual) ou ataque de contato: sem limite e sem penalidade.
 - [ ] Área à distância: aparece um círculo claro com o alcance máximo (graduação x 30 m) em volta do usuário. Posicionar a origem fora dele deixa a prévia vermelha e o clique mostra o aviso de fora de alcance, sem usar o poder. Dentro dele, funciona normalmente (cone e linha: vale o primeiro clique, a origem).
 - [ ] Área Perto (explosão, cone, linha saindo do usuário): sem círculo de alcance e sem limite.
-- [ ] Usar a área de novo: a marcação anterior do mesmo personagem some.
 - [ ] Jogador (não mestre) usando área: a prévia funciona; se a marcação não puder ser criada, a forma aparece por 4 segundos.
 - [ ] Cansativo, Inconstante e Distração continuam funcionando em poderes de área.
 

@@ -3,7 +3,7 @@
     <label class="presetBonus">
         <span>{{localize 'MM3.ATKAUTO.Label'}}</span>
         <select class="atkauto">
-            {{selectOptions item.listAttaques selected=item.attaqueSelected blank='MM3.Choisir'}}
+            {{selectOptions item.listAttaques selected=item.attaqueSelected blank=(localize 'MM3.Choisir')}}
         </select>
     </label>
 {{/if}}
@@ -142,7 +142,7 @@
     <label class="presetBonus">
         <span>{{localize 'MM3.DEPLACEMENT.Label'}}</span>
         <select class="deplacement">
-            {{selectOptions item.listDeplacements selected=item.deplacementSelected blank='MM3.Choisir'}}
+            {{selectOptions item.listDeplacements selected=item.deplacementSelected blank=(localize 'MM3.Choisir')}}
         </select>
     </label>
 {{/if}}
@@ -164,7 +164,7 @@
     <label class="presetBonus">
         <span>{{localize 'MM3.PRESET.Label'}}</span>
         <select class="preset">
-            {{selectOptions item.listPresets selected=item.presetSelected blank='MM3.Choisir'}}
+            {{selectOptions item.listPresets selected=item.presetSelected blank=(localize 'MM3.Choisir')}}
         </select>
     </label>
 {{/if}}
@@ -180,7 +180,7 @@
     <label class="presetBonus">
         <span>{{localize 'MM3.PRESET.CritiqueAttaque'}}</span>
         <select class="critique">
-            {{selectOptions item.listCritique selected=item.critiqueSelected blank='MM3.Choisir'}}
+            {{selectOptions item.listCritique selected=item.critiqueSelected blank=(localize 'MM3.Choisir')}}
         </select>
     </label>
 {{/if}}
