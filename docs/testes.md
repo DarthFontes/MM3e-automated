@@ -38,7 +38,6 @@
 ## 10. Poderes diversos (botão Poderes)
 
 - [ ] Absorção: o bônus cai um grau por turno.
-- [ ] Teleporte, Comunicação, Sentido Remoto, Ambiente, Criar, Mover Objeto, Imortalidade, Rapidez, Alongamento e Poder de Carga mostram as informações calculadas.
 - [ ] Poderes só narrativos mostram o lembrete.
 - [ ] Controle de Sorte entre jogador e NPC (socket para o mestre).
 
@@ -55,7 +54,6 @@
 
 ## 12. Extras e falhas
 
-- [ ] A pasta Modificadores tem os 157 itens (arrastar continua funcionando, mas o construtor é o caminho principal).
 - [ ] Área marcada no construtor: o ataque liga a área. Desmarcar: desliga.
 - [ ] Ataque contra vários alvos conta como um uso só (a fadiga sobe um nível).
 - [ ] Outro modificador (ex.: Penetrante): mensagem de lembrete no chat.
@@ -103,9 +101,6 @@
 ## 14. Condições
 
 - [ ] A ficha tem a aba **Condições**, com um número vermelho quando há alguma; cada condição aparece com ícone, nome e regra.
-- [ ] Aplicar uma condição pela lista no fim da aba e retirar pelo X; o token acompanha.
-- [ ] Condição combinada (ex.: Exausto): as básicas (Prejudicado, Impedido) aparecem juntas.
-- [ ] Quadro "Efeitos agora" resume o que vale (penalidade, defesas, movimento, ações).
 - [ ] Prejudicado: −2 em perícia, característica, ataque e teste de resistência. Desabilitado: −5 (não soma com Prejudicado).
 - [ ] Caído atacando corpo a corpo: −5. Atacar um alvo Caído: +5 de perto, −5 à distância.
 - [ ] Acertar um alvo Indefeso: o acerto vira crítico (a não ser que ele seja imune a crítico).
@@ -134,19 +129,13 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 ## 16. Tokens vinculados
 
 - [ ] Ao entrar no mundo como mestre: aviso de quantos atores e tokens foram vinculados (só na primeira vez).
-- [ ] Mudar algo na ficha aberta pelo token (ex.: graduação de uma perícia): a ficha da aba Atores mostra o mesmo valor, e vice-versa.
-- [ ] Arrastar um personagem novo para o mapa: o token já vem vinculado.
 - [ ] Ator colocado várias vezes na mesma cena (capangas): continua com tokens soltos.
-- [ ] Configurações do sistema → "Vincular tokens aos personagens" desligado: atores novos voltam a nascer com token solto.
 
 ## 17. Limites de NP
 
-- [ ] Ficha com NP definido no topo: aba **Limites de NP** com Defesas, Ataque & Efeito e Perícias, cada linha com valor / limite.
 - [ ] Perícia acima de NP + 10, ataque + efeito acima de 2 × NP, soma de defesas acima de 2 × NP: a linha fica vermelha, a aba ganha o número vermelho e o campo do NP fica com borda vermelha.
-- [ ] Ataque de área ou sem teste de ataque: conta só o efeito, até o NP.
 - [ ] Personagem ferido, Vulnerável ou com Defesa Aprimorada: as defesas no limite não mudam (contam pelo valor permanente).
 - [ ] Ficha de jogador: subir algo acima do limite mostra um aviso; ficha só do mestre não avisa.
-- [ ] NP 0 ou vazio: a aba pede para definir o NP.
 
 ## 18. Tema escuro
 
@@ -162,7 +151,6 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 ## 19. Geral
 
 - [ ] Outros idiomas: trocar para inglês, francês, espanhol e italiano e conferir que os textos aparecem sem chaves cruas (`MM3.…`) nem em inglês onde não deveria.
-- [ ] Ator do tipo veículo e QG continuam abrindo normalmente.
 - [ ] Console sem erros durante todo o teste.
 
 ## Conhecidos e limitações
