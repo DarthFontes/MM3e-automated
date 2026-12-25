@@ -169,7 +169,7 @@ Nomes conforme o Módulo Básico (M&M 3e) em português. **Nada abaixo foi testa
 | Interpor-se | ✅ Automático | Botão no chat quando um aliado é atingido, uma vez por rodada. |
 | Memória Eidética | ✅ Automático | +5 para lembrar: já vem marcado nas perguntas de Especialidade; nos outros testes de memória, marque à mão. |
 | Parceiro | ✅ Automático | Botão Vantagens cria o personagem com 5 pontos por graduação e o atualiza quando a graduação muda. O limite abaixo do seu total fica com a mesa. |
-| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). A ameaça é lida do nome do talento (ex.: "Segunda Chance (Queda)"): se o teste não a cita, pergunta antes de rerrolar. Se o último teste deu certo (ataque que acertou, salvamento passado ou uso de perícia), pergunta antes de rerrolar. Aplicar o resultado continua à mão. |
+| Segunda Chance | 🟡 Parcial | Rerrola o último teste e mostra o melhor, uma única vez por teste (a nova rolagem também fica marcada). A ameaça é lida do nome do talento (ex.: "Segunda Chance (Queda)"): se o teste não a cita, pergunta antes de rerrolar. Se o último teste deu certo (ataque que acertou, salvamento passado, uso de perícia ou rolagem simples com CD informada), pergunta antes de rerrolar. Aplicar o resultado continua à mão. |
 | Tolerância Maior | ✅ Automático | +5 contra fadiga, fôlego, fome, sede, calor e frio: nos Perigos, nos salvamentos contra efeitos com esses descritores e em Atletismo (já marcado ao correr e nadar). |
 | Trabalho em Equipe | ✅ Automático | +5 no teste de quem ajuda: no Teste de equipe e na ação Ajudar (menu Regras). Os ataques de equipe usam o ataque de cada um, sem bônus extra. |
 | Transe | ✅ Automático | Uso "Entrar em transe" em Percepção (CD 15): com sucesso, aplica a condição Transe, mostra o fôlego (Vigor + Percepção) e a CD para saber que você está vivo. Em transe, veneno e doença ficam suspensos e o sufocamento usa a melhor entre Fortitude e Vontade, com o fôlego maior. Entrar leva um minuto (lembrete). Agir pede para sair do transe (remove a condição e a marca e mostra o tempo que passou); o mestre também pode remover a condição. |
@@ -201,7 +201,13 @@ A biblioteca cria a pasta **Modificadores** com os 61 itens do Livro Básico. Ar
 | Seletivo | ✅ Automático | Em efeitos de área, escolhe quem é afetado. |
 | Ricochetear | ✅ Automático | Supera cobertura como o Indireto (o ataque avisa). |
 | Sonífero | ✅ Automático | Onde a Aflição do poder deixaria o alvo incapacitado, ele fica adormecido. |
-| Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. Os que mais pedem controle manual: Teleguiado (nova tentativa no início do seu turno), Dissipação (perder 1 graduação a cada uso), Retroalimentação, Efeito Colateral, Resistível e Incontrolável. |
+| Teleguiado | ✅ Automático | O ataque à distância que errou ganha o botão "Teleguiado: nova tentativa", uma vez por graduação (uma por rodada fica com a mesa); acertando, não há mais tentativas. |
+| Dissipação | ✅ Automático | Cada uso tira 1 graduação do poder (a graduação cheia fica guardada); ao zerar, o poder é desligado. A mensagem tem o botão "Recuperar graduações". Enquanto dissipado, o custo do poder na ficha cai junto. |
+| Resistível | ✅ Automático | Pergunta a defesa uma vez (guardada no poder) e rola o salvamento dos alvos marcados contra CD 10 + graduação, mostrando quem resistiu. O efeito da falha fica com a mesa. |
+| Retroalimentação | ✅ Automático | A mensagem do uso tem o botão "A manifestação sofreu dano": pergunta a graduação do dano e rola o salvamento com a graduação do efeito no lugar da Resistência; falhando, aplica as condições do dano e o ferimento. |
+| Efeito Colateral | 🟡 Parcial | Errar o ataque sussurra o aviso ao mestre e ao dono com a regra; o mestre escolhe o efeito. Alvo que resiste e o efeito que ocorre sempre ficam com o mestre. |
+| Incontrolável | ✅ Automático | Só o mestre faz o efeito funcionar: o jogador recebe o aviso e o pedido vai em sussurro ao mestre. |
+| Demais extras e falhas | 📝 Só lembrete | Uma mensagem no chat com a regra, a cada ataque do poder. |
 
 O ataque contra vários alvos conta como um só uso (janela de 5 segundos).
 

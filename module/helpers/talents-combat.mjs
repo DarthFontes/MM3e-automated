@@ -6,7 +6,7 @@
 import { getDices, hasStatus, rollAtkTgt } from "./common.mjs";
 import { has, rankOf } from "./advantages.mjs";
 import { grab, disarm, addStatuses, critThreshold } from "./manoeuvres.mjs";
-import { postSave } from "./attack-extras.mjs";
+import { postSave, extrasOf } from "./attack-extras.mjs";
 import { attackCover } from "./cover.mjs";
 import { proneMod, penalty, on } from "./conditions.mjs";
 import { rangeBand } from "./alcance-regra.mjs";
@@ -156,7 +156,7 @@ async function strikeAgain(data, token, label) {
 
   await say(attacker, label, [`${esc(token.name)}: <b>${result.total}</b> / ${defense}`, t(hit ? 'Acertou' : 'Errou')], [result.roll]);
 
-  if(!hit) return;
+  if(!hit) return false;
 
   const linked = !(atk.links.pwr === '' && atk.links.ability === '');
   const btn = [['dmg', atk.isDmg], ['affliction', atk.isAffliction]]
@@ -164,6 +164,28 @@ async function strikeAgain(data, token, label) {
     .map(([kind]) => ({typeAtk:kind, saveType:atk.save[kind].type, vs:Number(linked ? atk.effet : atk.save[kind].effet)+Number(str.effet)+Number(atk.save[kind].defense)}));
 
   await postSave(attacker, {name:label, btn:btn, atk:data.atk, str:data.str, target:token.id});
+
+  return true;
+}
+
+// Teleguiado: o ataque que errou tenta de novo (uma tentativa por graduação, uma por rodada)
+async function homing(data, message) {
+  const attacker = await fromUuid(data.actor);
+  const token = canvas.scene.tokens.find(tk => tk.id === data.target);
+
+  if(!attacker || !token) return;
+
+  const rank = extrasOf(attacker, JSON.parse(data.atk)).homing;
+  const used = Number(message?.getFlag(SCOPE, 'teleguiado')) || 0;
+
+  if(used >= rank) return;
+
+  try { await message.setFlag(SCOPE, 'teleguiado', used+1); } catch(err) { console.warn(err); }
+
+  const hit = await strikeAgain(data, token, t('Teleguiado'));
+
+  // Acertou: não há mais tentativas
+  if(hit) { try { await message.setFlag(SCOPE, 'teleguiado', rank); } catch(err) { console.warn(err); } }
 }
 
 /* ---------- Botões nas mensagens de ataque ---------- */
@@ -494,6 +516,11 @@ function buttonsFor(data, message) {
     if(direct && has(defender, 'redirecionar')) list.push(['Redirecionar', () => redirect(data)]);
     if(weapon && has(defender, 'prenderArma')) list.push(['PrenderArma', () => disarmBack(data)]);
     if(weapon && has(defender, 'quebrarArma')) list.push(['QuebrarArma', () => breakBack(data)]);
+  }
+
+  // Teleguiado: o ataque à distância que errou pode tentar de novo
+  if(!data.hit && attacker.isOwner && atk.type === 'combatdistance' && (Number(message?.getFlag?.(SCOPE, 'teleguiado')) || 0) < extrasOf(attacker, atk).homing) {
+    list.push(['Teleguiado', () => homing(data, message)]);
   }
 
   return list;

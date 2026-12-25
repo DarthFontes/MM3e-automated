@@ -50,7 +50,7 @@ export const MODIFIERS = [
   ['sonifero', 'extra', true, 1, true],
   ['sustentado', 'extra', false, 0],
   ['sutil', 'extra', true, 1],
-  ['teleguiado', 'extra', true, 1],
+  ['teleguiado', 'extra', true, 1, true],
   ['traicoeiro', 'extra', true, 1],
   // Falhas
   ['acaoAumentada', 'defaut', false, 1],
@@ -61,21 +61,21 @@ export const MODIFIERS = [
   ['cansativo', 'defaut', false, 1, true],
   ['concentracao', 'defaut', false, 1],
   ['dependenteSentido', 'defaut', false, 1],
-  ['dissipacao', 'defaut', false, 1],
+  ['dissipacao', 'defaut', false, 1, true],
   ['distracao', 'defaut', false, 1, true],
-  ['efeitoColateral', 'defaut', false, 1],
+  ['efeitoColateral', 'defaut', false, 1, true],
   ['exigeTeste', 'defaut', true, 1],
   ['impreciso', 'defaut', true, 1, true],
   ['inconstante', 'defaut', false, 1, true],
-  ['incontrolavel', 'defaut', false, 1],
+  ['incontrolavel', 'defaut', false, 1, true],
   ['limitado', 'defaut', false, 1],
   ['peculiaridade', 'defaut', true, 1],
   ['perceptivel', 'defaut', true, 1],
   ['permanente', 'defaut', true, 1],
   // Removível vale o número de pontos descontados a cada 5 do custo final (1, ou 2 se Facilmente Removível)
   ['removivel', 'defaut', true, 1, true],
-  ['resistivel', 'defaut', false, 1],
-  ['retroalimentacao', 'defaut', false, 1],
+  ['resistivel', 'defaut', false, 1, true],
+  ['retroalimentacao', 'defaut', false, 1, true],
 ].map(([id, type, fixe, value, auto]) => ({id, type, fixe, value, auto:!!auto}))
   // Os exclusivos de um efeito têm a lista `effects`
   .concat(EFFECT_MODIFIERS);

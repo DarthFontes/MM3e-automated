@@ -23,6 +23,7 @@ export function extrasOf(actor, atk) {
     indirect:has('indireto'),
     // Ricochetear supera cobertura como o Indireto; Sonífero troca Incapacitado por Adormecido
     ricochet:has('ricochetear'),
+    homing:mods.filter(m => m.id === 'teleguiado').reduce((acc, m) => acc+m.rank, 0),
     sleepy:has('sonifero'),
     selective:has('seletivo'),
     intangible:mods.filter(m => m.id === 'afetaIntangivel').reduce((acc, m) => acc+m.rank, 0),

@@ -14,7 +14,7 @@ import { minionNoCrit, routineAttack, minionDegree, minionNotes } from "./capang
 import { toleranceBonus, reflection, applyWeaken, listWeakenTraits, listTraits, isImmune, immuneCritical, sayImmune, isHalfImmune, sayHalf, IMUNIDADES, imunidadesOf, imunidadeCost, descriptorsOf, immuneNotes, needsDescriptor } from "./sante.mjs";
 import { absorb } from "./effects-extra.mjs";
 import { listPresets, applyPreset } from "./presets.mjs";
-import { useModifiers } from "./modifiers.mjs";
+import { useModifiers, sideEffectOnMiss } from "./modifiers.mjs";
 import { prepareArea, listFormas, listAreaDefesas, areaText } from "./area.mjs";
 import { proneMod, defenseless, canAct } from "./conditions.mjs";
 import { thrownBonus } from "./talents-combat.mjs";
@@ -442,6 +442,9 @@ export async function rollStd(actor, name, score, dataKey={}) {
     content: await renderTemplate('systems/mm3e-automated/templates/roll/std.html', pRoll),
     sound: CONFIG.sounds.dice
   };
+  // Com CD informada, guarda o resultado para a Segunda Chance
+  if(useShift && dd > 0) rollMsgData.flags = {'mm3e-automated':{resultado:{success:roll.total >= dd}}};
+
   const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
 
   await ChatMessage.create(msgData, {
@@ -980,6 +983,9 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     attackData = {hit:true, atk:atkJson, btn:btn, degrees:dSuccess};
   } else {
     attackData = {hit:false, atk:JSON.stringify({...dataCbt, extras:extras, ...stamp}), btn:[]};
+
+    // Efeito Colateral: errar o ataque dispara o efeito do mestre
+    await sideEffectOnMiss(actor, dataCbt);
     pRoll = {
       flavor:`${name}`+hidden.note,
       tooltip:await roll.getTooltip(),

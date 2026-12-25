@@ -6,6 +6,7 @@ import { setStatus, hasStatus } from "./common.mjs";
 import { addStatuses } from "./manoeuvres.mjs";
 import { syncAttaque } from "./attaques.mjs";
 import { MODIFIERS, modsOf, modFlag } from "./modifiers-list.mjs";
+import { dissipate, resistible, sideEffect, uncontrollable, retroButton, addModifierButtons } from "./modificadores-extras.mjs";
 
 const SCOPE = 'mm3e-automated';
 const t = (key, data) => data ? game.i18n.format(`MM3.MODIFICADOR.${key}`, data) : game.i18n.localize(`MM3.MODIFICADOR.${key}`);
@@ -60,6 +61,9 @@ async function run(actor, atk) {
   const lines = [];
   let ok = true;
 
+  // Incontrolável: quem faz o efeito funcionar é o mestre
+  if(list.some(m => m.id === 'incontrolavel') && !await uncontrollable(actor, item)) return {ok:false, bonus:0};
+
   if(list.some(m => m.id === 'inconstante')) {
     const roll = new Roll('1d20');
     await roll.evaluate();
@@ -82,13 +86,20 @@ async function run(actor, atk) {
       lines.push(t('Distraido'));
     }
 
+    // Resistível: o efeito ganha um salvamento contra os alvos marcados
+    if(list.some(m => m.id === 'resistivel')) await resistible(actor, item, lines);
+
+    // Retroalimentação: botão para quando a manifestação sofrer dano
+    if(list.some(m => m.id === 'retroalimentacao')) await retroButton(actor, item);
+
+    // Efeito Colateral que ocorre sempre (-2) vem do mestre; o de falha vem do ataque errado (ver rollAtkTgt)
     const bonus = attackMod(item);
 
     if(bonus) lines.push(t('BonusAtaque', {bonus:(bonus > 0 ? '+' : '')+bonus}));
   }
 
   // Lembretes dos demais modificadores (uma vez por ataque)
-  const done = new Set(['acurado', 'impreciso', 'area', 'cansativo', 'distracao', 'inconstante', 'multiataque', 'penetrante', 'efeitoSecundario', 'contagioso', 'indireto', 'seletivo', 'afetaIntangivel']);
+  const done = new Set(['ricochetear', 'sonifero', 'teleguiado', 'dissipacao', 'resistivel', 'retroalimentacao', 'incontrolavel', 'acurado', 'impreciso', 'area', 'cansativo', 'distracao', 'inconstante', 'multiataque', 'penetrante', 'efeitoSecundario', 'contagioso', 'indireto', 'seletivo', 'afetaIntangivel']);
 
   for(const mod of list) {
     if(done.has(mod.id)) continue;
@@ -97,10 +108,15 @@ async function run(actor, atk) {
     lines.push(`<b>${esc(t(`${mod.id}.Nom`))}</b> — ${esc(t(`${mod.id}.Desc`))}`);
   }
 
-  await ChatMessage.create({
-    speaker:ChatMessage.getSpeaker({actor:actor}),
-    content:`<h3>${esc(item.name)}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
-  });
+  if(lines.length) {
+    await ChatMessage.create({
+      speaker:ChatMessage.getSpeaker({actor:actor}),
+      content:`<h3>${esc(item.name)}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
+    });
+  }
+
+  // Dissipação: cada uso tira 1 graduação do efeito
+  if(ok && list.some(m => m.id === 'dissipacao')) await dissipate(actor, item);
 
   return {ok:ok, bonus:ok ? attackMod(item) : 0};
 }
@@ -132,7 +148,16 @@ export async function createModifiers(folder) {
 
 export { modFlag };
 
+// Efeito Colateral: a falha do ataque (errar) dispara o efeito escolhido pelo mestre
+export async function sideEffectOnMiss(actor, atk) {
+  const item = actor?.items?.get(atk?.links?.pwr);
+
+  if(item && hasMod(item, 'efeitoColateral')) await sideEffect(actor, item, 'miss');
+}
+
 export function registerModifiers() {
+  Hooks.on('renderChatMessage', (message, html) => addModifierButtons(message, html));
+
   // Mudar os modificadores de um poder de ataque atualiza o ataque ligado a ele.
   Hooks.on('updateItem', async (item, changes, options, userId) => {
     if(userId !== game.user.id || item.type !== 'pouvoir' || !item.parent) return;
