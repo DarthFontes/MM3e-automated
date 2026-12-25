@@ -335,7 +335,6 @@ Com o combate iniciado, no turno do personagem.
 
 - [ ] Duplicação: a cópia nasce como capanga (marca no token), sem pontos heroicos, sem o poder Duplicação e Tonta.
 - [ ] Invocar com **Heróico**: a criatura não é capanga e não nasce Tonta. Duplicação com Heróico também não é capanga.
-- [ ] Perigos com Tolerância Maior (calor, frio, fome ou sufocamento): a mensagem mostra "Bônus no teste: +5".
 - [ ] Alongamento com NP menor que a graduação: a mensagem do botão Poderes mostra o bônus limitado pelo NP.
 - [ ] Defletir com sucesso: o botão Defletir some da mensagem do ataque, inclusive para quem abrir o chat depois.
 - [ ] Moribundo falhando até a morte: o estado Moribundo sai e fica só Morto. Cura com Ressurreição ainda devolve o morto como Incapacitado.
@@ -350,8 +349,6 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Efeito Colateral: errar o ataque sussurra o aviso para o mestre e o dono. Incontrolável: como jogador, usar o poder avisa e manda pedido ao mestre sem aplicar o efeito; como mestre, funciona.
 - [ ] Segunda Chance depois de uma rolagem simples com CD informada (regra da CD pela tecla Shift ou configuração): pergunta antes de rerrolar quando deu certo.
 - [ ] Segunda Chance logo depois de um uso de perícia que deu certo (janela de perícia): pergunta antes de rerrolar.
-- [ ] Ricochetear: ataque contra alvo com cobertura ignora o penalizador (nota Indireto). Sonífero: Aflição que deixaria incapacitado deixa o alvo adormecido.
-- [ ] Comunicação: o botão mostra a graduação e o alcance.
 - [ ] Transe: ao sair, o aviso mostra o tempo que passou em minutos e rodadas.
 - [ ] Avaliação: o resultado chega em sussurro só para quem avaliou e para o mestre; no chat público fica a linha dizendo isso.
 - [ ] Segunda Chance com o talento nomeado "Segunda Chance (Queda)": usar logo depois de um teste que não cita queda pergunta se quer usar mesmo assim; depois de um teste de queda, rerrola direto.
@@ -363,7 +360,6 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Ataque de equipe com efeitos ou defesas diferentes (ex.: Dano de Resistência com Dano de Vontade), graduações a mais de 5 uma da outra, só um ataque, sem alvo marcado ou como jogador: aviso, sem combinar.
 - [ ] Menu Regras → Ajudar, com um aliado marcado: escolher a perícia de ataque e o tipo, rolar contra CD 10. Um grau dá +2 e três ou mais dão +5, com a mensagem no chat. Sem aliado marcado: aviso. Com Trabalho em Equipe, o teste soma +5 e a mensagem indica.
 - [ ] Ajudar em Um teste de ataque: o aliado (também quando o jogador não é dono dele) soma o bônus no próximo ataque, uma vez só. Em Esquiva e Aparar: a ficha do aliado soma o bônus até o fim do próximo turno dele em combate.
-- [ ] Efeito Movimento com Salto: o botão Poderes mostra a distância máxima (Salto 1 = 4 m, 2 = 8 m, 10 = 2 km), a velocidade do salto e, com distância acima de 7, o tempo no ar (Salto 19 = distância 17, cerca de 1.000 km e 2 horas no ar).
 - [ ] Ambiente Favorito (botão Vantagens → Usar): escolher Ataque soma +2 nos testes de ataque; escolher Defesas ativas soma +2 em Esquiva e Aparar na ficha; Nenhum desliga. A escolha some no início do próximo turno do personagem em combate. O bônus não aparece mais na janela de perícia.
 - [ ] Persuasão com Atraente: escolher Atitude (ou Negociar, Favor) marca o bônus de Atraente sozinho; Normal ou outro uso deixa desmarcado. Enganação: marca em Mentir, Insinuar e Pregar uma peça, não em Disfarce. Com 2 graduações o bônus é +5.
 - [ ] Especialidade com Memória Eidética: o uso Responder perguntas marca +5; Trabalho não. Atletismo com Tolerância Maior: Correr e Nadar marcam +5; Saltar não.
