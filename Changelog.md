@@ -1,3 +1,8 @@
+## Versão 1.58.7
+### Correções
+- Moldável: o aviso com o volume em m³ e em casas aparecia como a chave de tradução crua ("MM3.AREA.MoldavelInfo"); o texto estava no grupo errado dos idiomas e agora está em MM3.AREA, nos cinco idiomas.
+- Novo teste confere que toda chave de idioma escrita direto no código existe no arquivo em português.
+
 ## Versão 1.58.6
 ### Novidades
 - Cartão de salvamento no chat: cada botão de resistência vira uma linha com o retrato do alvo, a defesa, a CD e um d20. Clicar no d20 rola com o valor do alvo; o total e o ✓/✗ ficam na própria linha, que é travada depois da rolagem.
