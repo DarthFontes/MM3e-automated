@@ -345,7 +345,6 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Menu Regras → Ataque de equipe (como mestre, com o alvo marcado, depois de 2 ou 3 ataques acertarem o mesmo alvo): a janela lista os acertos recentes com autor, ataque, CD e graus. Combinar dois Danos contra Resistência: aparece um cartão com a CD do maior mais +2 (um grau dos outros) ou +5 (três ou mais), e as mensagens combinadas mostram "Combinado em um ataque de equipe" no lugar dos botões.
 - [ ] Ataque de equipe com um efeito sem teste de ataque (Rajada Mental etc.) e um ataque com teste, mesma defesa: os dois aparecem na lista, e o efeito sem teste conta como um grau.
 - [ ] Ajudar com bônus de ataque e depois atacar vários alvos de uma vez: o bônus vale para todos os testes do mesmo ataque, e some no ataque seguinte. Vale também para Mirar.
-- [ ] Teleguiado: no início do turno do atacante que errou, chega um sussurro com os ataques que ainda têm tentativa.
 - [ ] Efeito Colateral: errar o ataque sussurra o aviso para o mestre e o dono. Incontrolável: como jogador, usar o poder avisa e manda pedido ao mestre sem aplicar o efeito; como mestre, funciona.
 - [ ] Segunda Chance depois de uma rolagem simples com CD informada (regra da CD pela tecla Shift ou configuração): pergunta antes de rerrolar quando deu certo.
 - [ ] Segunda Chance logo depois de um uso de perícia que deu certo (janela de perícia): pergunta antes de rerrolar.
