@@ -1,11 +1,3 @@
-## 3. Aflições
-
-- [ ] Aflições com graus fixos (Sono, Pasmar etc.): recuperação conforme o modelo.
-
-## 4. Movimento
-
-- [ ] Supervelocidade: gera também a linha de velocidade.
-
 ## 5. Manobras de combate (dentro das perícias)
 
 - [ ] Combate à Distância (ou Destreza): Mirar (à distância).
@@ -35,8 +27,6 @@
 
 ## 10. Poderes diversos (botão Poderes)
 
-- [ ] Absorção: o bônus cai um grau por turno.
-- [ ] Poderes só narrativos mostram o lembrete.
 - [ ] Controle de Sorte entre jogador e NPC (socket para o mestre).
 
 ## 11. Construtores de poderes e vantagens
