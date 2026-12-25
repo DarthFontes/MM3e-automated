@@ -431,3 +431,49 @@ div.mm3-dialog-mod {
 button.mm3-save-all {
   margin-top: 4px;
 }
+
+/* Tutorial do sistema */
+.mm3-tutorial {
+  display: flex;
+  gap: 10px;
+  height: min(68vh, 560px);
+}
+.mm3-tutorial nav {
+  display: flex;
+  flex: 0 0 170px;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  padding-right: 8px;
+  border-right: 1px solid rgba(128, 128, 128, 0.4);
+}
+.mm3-tutorial nav a {
+  padding: 4px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.mm3-tutorial nav a:hover,
+.mm3-tutorial nav a.ativo {
+  background: rgba(128, 128, 128, 0.25);
+  font-weight: bold;
+}
+.mm3-tutorial .texto {
+  flex: 1;
+  position: relative;
+  overflow-y: auto;
+  padding-right: 6px;
+  line-height: 1.45;
+}
+.mm3-tutorial .texto h3 {
+  margin: 14px 0 6px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+.mm3-tutorial .texto section:first-child h3 {
+  margin-top: 0;
+}
+.mm3-tutorial .texto ul {
+  padding-left: 18px;
+}
+button.mm3-tutorial-open {
+  margin-top: 4px;
+}

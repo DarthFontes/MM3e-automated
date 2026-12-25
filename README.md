@@ -14,6 +14,7 @@ No Foundry, em Sistemas, use "Instalar sistema" e cole o endereço do manifesto 
 - Manobras, vantagens passivas, esforço extra, cobertura, camuflagem, invisibilidade, capangas e condições.
 - Regras básicas no botão Regras: queda, teste de equipe, contra-ataque e ameaças ambientais (calor, frio, fome, sufocamento, vácuo, doença, veneno, radiação e fogo).
 - Biblioteca de equipamentos, veículos e quartéis-generais do Módulo Básico.
+- Tutorial dentro do Foundry (botão "Tutorial" na aba Diários) que explica cada parte do sistema no idioma de quem lê.
 - Tema escuro e textos em português, inglês, francês, espanhol e italiano.
 
 A lista do que é automático, parcial ou manual está em [docs/cobertura.md](docs/cobertura.md). O sistema ainda está em teste: nem tudo foi validado dentro do Foundry.

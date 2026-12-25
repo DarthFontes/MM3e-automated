@@ -298,3 +298,10 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Tolerância Maior: salvamento contra um ataque com descritor de calor, frio, fome, sede, fadiga ou sufocamento soma +5, com a nota "Tolerância Maior: +5" na mensagem. Com outro descritor (ex.: fogo, mental), não soma.
 - [ ] Aflição com condições nos 3 graus: falhar por 2 graus tira a condição do 1º grau e deixa só a do 2º; por 3 graus ficam só as do 3º.
 - [ ] Aflição Cumulativa ou Progressiva subindo de grau: as condições do grau anterior saem, e o teste de recuperação passa a valer só para as novas.
+
+## Tutorial (1.58.7)
+- [ ] Aba Diários: aparece o botão "Tutorial" para mestre e jogador. Clicar abre uma janela com índice à esquerda; clicar num item rola o texto até a seção e o item do índice acompanha a rolagem.
+- [ ] Trocar o idioma do Foundry (en, es, fr, it) e reabrir: título, textos e os nomes de botões, abas e condições aparecem no idioma escolhido; nenhum "MM3." cru nem "[[...]]" no texto.
+- [ ] Mestre: o botão "Salvar como Diário" cria um Diário com uma página por seção, visível para os jogadores. Jogador não vê esse botão.
+- [ ] Primeira entrada em um navegador novo mostra o aviso único sobre o tutorial; nas seguintes não repete.
+- [ ] No tema escuro a janela fica legível (índice, títulos e linhas).

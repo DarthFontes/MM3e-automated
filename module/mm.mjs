@@ -64,6 +64,7 @@ import { registerNP } from "./helpers/np.mjs";
 import { registerMinions } from "./helpers/capangas.mjs";
 import { enhanceSaves, rollSave, registerSaves } from "./helpers/salvamento.mjs";
 import { registerImmortality } from "./helpers/imortalidade.mjs";
+import { registerTutorial } from "./helpers/tutorial.mjs";
 import { registerTema } from "./helpers/tema.mjs";
 import { registerRecovery } from "./helpers/afflictions.mjs";
 import { syncDeplacement } from "./helpers/deplacements.mjs";
@@ -161,6 +162,7 @@ Hooks.once('init', async function() {
   registerSaves();
   registerImmortality();
   registerTema();
+  registerTutorial();
 
   const optDices = game.settings.get("mm3e-automated", "typeroll");
   let dices = optDices;
