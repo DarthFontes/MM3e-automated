@@ -18,22 +18,14 @@
 
 ## 7. Poder Variável
 
-- [ ] Criar um Variável: na lista de poderes, a linha dele ganha o botão **Configurações** (ao lado do dado). Não há mais botão no topo da ficha.
-- [ ] Na janela do Variável, botão **Configurações**/Variável no topo também abre o menu.
-- [ ] **Novo poder no menu** abre o construtor com a linha "Reserva: X de Y PP (sobram Z)"; passar da reserva deixa a linha vermelha.
-- [ ] Criar o poder: ele nasce desligado, ligado ao Variável, e o menu do Variável reabre mostrando-o.
 - [ ] Ficha de um poder do Variável: o construtor mostra a reserva sem contar o próprio poder duas vezes.
 - [ ] Ligar um poder que já existia ao Variável pela aba Automação da ficha do poder.
 - [ ] Montar na hora (temporário): some ao trocar ou desligar.
-- [ ] Tentar ligar um poder do Variável à mão: o sistema bloqueia.
-- [ ] Apagar o Variável: o temporário some e o menu vira poderes comuns.
 - [ ] Forma Alternativa (sem limite de reserva), Imitar e Metamorfo.
 
 ## 8. Usos de perícias
 
-- [ ] Clicar numa perícia: aparece a escolha de uso (ex.: Atletismo, Correr).
 - [ ] Marcar circunstâncias, teste de rotina (10), conta como 20 e Sorte de Principiante.
-- [ ] Rolar pela macro da barra: o mesmo menu aparece.
 
 ## 9. Vantagens (botão Vantagens)
 
@@ -52,24 +44,14 @@
 
 ## 11. Construtores de poderes e vantagens
 
-- [ ] Na ficha, o botão antigo **Adicionar poder** (fim da lista de poderes) abre o construtor de poderes; não há mais botão no topo da ficha.
-- [ ] O botão antigo **Adicionar vantagem** abre o construtor de vantagens: escolher a vantagem, nome e graduação; a descrição aparece embaixo.
-- [ ] Maestria em Perícia, Esforço Supremo e Fascinar: o construtor pede a perícia. Crítico Aprimorado: pede o ataque.
-- [ ] Na janela de uma vantagem, botão **Construtor** no topo: abre preenchido; trocar a graduação e salvar.
 - [ ] Vantagem Personalizada: cria a vantagem sem automação.
 - [ ] Adicionar equipamento continua como antes.
-- [ ] Escolher um efeito: nome e custo base são sugeridos; o custo total muda ao mexer na graduação e nos modificadores.
-- [ ] Criar Dano com Área marcada: o poder aparece ativado, com o ataque já com área.
 - [ ] Custo com falhas que levam o custo por graduação a 0 ou menos (ex.: 1 por graduação − Limitado): mostra "1 PP a cada N graduações" e bate com a ficha.
 - [ ] Aflição, Enfraquecer, Imunidade e Variável: depois de criar, a ficha do poder abre; as escolhas finas ficam na aba Automação.
 - [ ] Abrir um poder: a ficha antiga não existe mais; a aba **Poder** tem o construtor à direita (efeito, graduação, custo base, extras, falhas, área) e, à esquerda, tipo (padrão/alternativo/dinâmico), ação, alcance, duração e totais.
 - [ ] Mudar graduação, marcar um extra ou trocar o efeito: salva sozinho e o custo na ficha do personagem acompanha.
-- [ ] Trocar o efeito de um poder com o nome sugerido: o nome acompanha o efeito novo; com nome próprio, o nome fica.
 - [ ] Aba **Descrição**: descritores, descrição, detalhes e extras/falhas escritos à mão (criar, mudar custo, apagar).
 - [ ] Aba **Automação**: modelo de ataque, opções de área, aflição, enfraquecer, imunidade, Variável e variantes de efeito, como antes.
-- [ ] Não há botão Construtor no topo da ficha do poder (a vantagem continua com o dela).
-- [ ] Editar um poder com extra escrito à mão (fora do catálogo): o extra continua lá depois de salvar.
-- [ ] Efeito Personalizado: cria o poder sem automação, só com custo e modificadores.
 
 ## 12. Extras e falhas
 
@@ -195,8 +177,6 @@ Teste com um jogador (não mestre) e o combate iniciado. A distância vem da vel
 
 ### Vantagem Equipamento
 
-- [ ] Construtor de vantagens: escolher **Equipamento** com graduação 3; na ficha, o máximo de pontos de equipamento passa a 15.
-- [ ] Trocar essa vantagem por outra: a opção de equipamento é desmarcada e os pontos somem.
 - [ ] Botão Vantagens → Equipamento: o chat mostra os pontos (5 por graduação).
 - [ ] Importar a biblioteca: a vantagem Equipamento aparece uma única vez.
 

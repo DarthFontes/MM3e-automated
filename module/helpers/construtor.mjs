@@ -599,6 +599,16 @@ async function saveVantagem(actor, item, state) {
 
   for(const [key, value] of Object.entries(flags)) update[`flags.${SCOPE}.${key}`] = value;
 
+  // Trocou a vantagem: a descrição acompanha, a não ser que tenha sido escrita à mão
+  const previousId = vantagemState(item).vantagem;
+
+  if(entry && entry.id !== previousId) {
+    const current = (item.system.description ?? '').trim();
+    const oldDefault = previousId === CUSTOM ? '' : `<p>${esc(effectDesc(previousId))}</p>`;
+
+    if(!current || current === oldDefault) update['system.description'] = `<p>${esc(effectDesc(entry.id))}</p>`;
+  }
+
   const reopen = item.sheet?.rendered;
 
   if(reopen) await item.sheet.close({submit:false});

@@ -2,6 +2,7 @@
 ### Correções
 - Moldável: o aviso com o volume em m³ e em casas aparecia como a chave de tradução crua ("MM3.AREA.MoldavelInfo"); o texto estava no grupo errado dos idiomas e agora está em MM3.AREA, nos cinco idiomas.
 - Acertar um alvo Indefeso já contava como crítico, mas a mensagem do ataque não mostrava o "Crítico!"; agora mostra.
+- Construtor de vantagens: ao trocar a vantagem de uma já criada, a descrição agora acompanha a nova (só se ainda for a padrão da anterior ou estiver vazia; texto escrito à mão fica).
 - Novo teste confere que toda chave de idioma escrita direto no código existe no arquivo em português.
 
 ## Versão 1.58.6
