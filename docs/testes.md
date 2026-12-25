@@ -54,26 +54,12 @@
 
 ## 12. Extras e falhas
 
-- [ ] Área marcada no construtor: o ataque liga a área. Desmarcar: desliga.
-- [ ] Ataque contra vários alvos conta como um uso só (a fadiga sobe um nível).
-- [ ] Outro modificador (ex.: Penetrante): mensagem de lembrete no chat.
-- [ ] O custo do poder na ficha bate com o custo mostrado no construtor.
 - [ ] Arrastar modificadores que existiam antes desta versão, sem marcador: devem ser reconhecidos pelo nome.
-
-- [ ] Ficha de poder, efeito **Teleporte**: aparece **Exclusivos deste efeito** com Acurado (Teleporte), Portal, Mudar a Direção, Giro etc., e o custo muda ao marcar.
-- [ ] Trocar o efeito para **Aflição**: a lista passa a mostrar Cumulativo, Progressivo, Condição Extra, Grau Limitado; os do Teleporte são desmarcados.
-- [ ] Fechar e reabrir o poder: os exclusivos marcados continuam marcados, com o mesmo valor.
-- [ ] Efeito sem exclusivos (ex.: Dano): a seção não aparece.
 - [ ] Usar um ataque com um exclusivo (ex.: Aflição Progressiva): o lembrete aparece no chat.
-
-### Efeito Alternativo
-
-- [ ] Desmarcar o extra: o poder volta a ser padrão.
 
 ### Exclusivos automatizados (têm o ícone de raio no construtor)
 
 - [ ] Imunidade **Limitada à Metade do Efeito**: o alvo testa contra uma CD menor, com aviso no chat.
-- [ ] Invocar: o capanga nasce Tonto; com **Ativo** ou **Heróico**, não; com **Controlado**, nasce Controlado.
 
 ## 13. Efeitos em área
 
