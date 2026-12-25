@@ -969,7 +969,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       isCombat:true,
       isSuccess:true,
       defense:ddDefense,
-      isCritique:resultDie >= sCritique && !noCrit ? true : false,
+      isCritique:result.crit,
       degreSuccess:dSuccess,
       type:traType,
       text:dataCbt.text,
