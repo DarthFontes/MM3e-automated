@@ -3,6 +3,7 @@
  * ni un bonus, ni un déplacement. Les effets narratifs affichent un rappel.
  */
 import { EFFECT_ACTIONS, distanceText, timeOf } from "./power-effects.mjs";
+import { remaining, durationText } from "./imortalidade.mjs";
 import { getDices, setStatus } from "./common.mjs";
 import { modValue } from "./modifiers-list.mjs";
 import { POWERS } from "./powers-list.mjs";
@@ -266,12 +267,16 @@ const ACTIONS = {
 
     // Morto: oferece voltar à vida (passou o tempo): remove as condições de dano e os pontos heroicos
     if(actor.statuses?.has('dead')) {
-      const back = await Dialog.confirm({title:item.name, content:`<p>${t('ImortalidadeVoltar', {time:timeOf(time)})}</p>`, defaultYes:false});
+      const death = actor.getFlag(SCOPE, 'morte');
+      const left = death ? remaining(rankOf(item), death.at, game.time.worldTime) : null;
+      const note = left === null ? t('ImortalidadeVoltar', {time:timeOf(time)}) : (left > 0 ? t('ImortalidadeFalta', {time:durationText(left)}) : t('ImortalidadePassou'));
+      const back = await Dialog.confirm({title:item.name, content:`<p>${note}</p>`, defaultYes:left === 0});
 
       if(back) {
         for(const id of ['dead', 'dying', 'neutralized']) if(actor.statuses?.has(id)) await actor.toggleStatusEffect(id, {active:false});
 
         await actor.update({'system.blessure':0, 'system.blessureNL':0, 'system.heroisme':0});
+        await actor.unsetFlag(SCOPE, 'morte');
         lines.push(t('ImortalidadeVoltou'));
       }
     }

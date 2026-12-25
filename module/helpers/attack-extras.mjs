@@ -21,6 +21,9 @@ export function extrasOf(actor, atk) {
     secondary:has('efeitoSecundario'),
     contagious:has('contagioso'),
     indirect:has('indireto'),
+    // Ricochetear supera cobertura como o Indireto; Sonífero troca Incapacitado por Adormecido
+    ricochet:has('ricochetear'),
+    sleepy:has('sonifero'),
     selective:has('seletivo'),
     intangible:mods.filter(m => m.id === 'afetaIntangivel').reduce((acc, m) => acc+m.rank, 0),
     // Descritores do poder (lista da ficha), para as imunidades a descritores

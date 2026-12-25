@@ -348,6 +348,10 @@ Com o combate iniciado, no turno do personagem.
 - [ ] Menu Regras → Ataque de equipe (como mestre, com o alvo marcado, depois de 2 ou 3 ataques acertarem o mesmo alvo): a janela lista os acertos recentes com autor, ataque, CD e graus. Combinar dois Danos contra Resistência: aparece um cartão com a CD do maior mais +2 (um grau dos outros) ou +5 (três ou mais), e as mensagens combinadas mostram "Combinado em um ataque de equipe" no lugar dos botões.
 - [ ] Ataque de equipe com um efeito sem teste de ataque (Rajada Mental etc.) e um ataque com teste, mesma defesa: os dois aparecem na lista, e o efeito sem teste conta como um grau.
 - [ ] Ajudar com bônus de ataque e depois atacar vários alvos de uma vez: o bônus vale para todos os testes do mesmo ataque, e some no ataque seguinte. Vale também para Mirar.
+- [ ] Imortalidade: com o poder ligado, o personagem morre; depois de avançar o relógio do mundo (tempo de retorno = tempo 19 menos a graduação), o mestre recebe o sussurro e o botão do poder oferece voltar. Antes disso, o botão diz quanto falta.
+- [ ] Sentido Remoto: a pergunta do token com visão aparece; Sim cria o token "(visão remota)" no ponto e o mapa ao redor se revela para o dono; desligar o efeito apaga o token. Não: só o sinal e a câmera.
+- [ ] Segunda Chance logo depois de um uso de perícia que deu certo (janela de perícia): pergunta antes de rerrolar.
+- [ ] Ricochetear: ataque contra alvo com cobertura ignora o penalizador (nota Indireto). Sonífero: Aflição que deixaria incapacitado deixa o alvo adormecido.
 - [ ] Ajudar em Esquiva/Aparar com oponente escolhido: o aliado só soma o bônus quando o atacante é o oponente; sem oponente, a ficha soma sozinha.
 - [ ] Imortalidade: com o personagem morto, o botão do poder pergunta se o tempo passou; Sim remove Morto/Moribundo/Incapacitado e zera ferimentos e pontos heroicos.
 - [ ] Comunicação: o botão mostra a graduação e o alcance.

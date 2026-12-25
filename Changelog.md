@@ -6,6 +6,11 @@
 - Aviso quando um poder alternativo mais caro que o principal é recusado no seletor da ficha.
 - Tolerância Maior: +5 automático nos salvamentos contra efeitos com descritor de fadiga, fôlego, fome, sede, calor ou frio, com a nota na mensagem.
 - Aflição: a condição de um grau maior substitui as condições dos graus menores do mesmo ataque, também nos graus subindo por Cumulativo ou Progressivo (como diz o livro).
+- Imortalidade: guarda o horário da morte pelo relógio do mundo, avisa o mestre quando o tempo de retorno passa e o botão diz quanto falta.
+- Sentido Remoto: opcionalmente cria um token temporário com visão no ponto remoto (some ao desligar).
+- Ricochetear supera cobertura e Sonífero troca Incapacitado por Adormecido nas Aflições.
+- Segunda Chance também confere o resultado dos usos de perícia.
+- Ferramenta nova `tools/cobertura.cjs` recalcula o quadro de contagem da cobertura.
 - Imortalidade: com o personagem morto, o botão do poder oferece voltar à vida, removendo as condições de dano e os pontos heroicos. Comunicação mostra o alcance.
 - Ajudar: o oponente também vale para o bônus de Esquiva e Aparar, conferido quando ele ataca o aliado.
 - Segunda Chance: pergunta antes de rerrolar quando o último teste deu certo. Transe: mostra o tempo que passou ao sair.

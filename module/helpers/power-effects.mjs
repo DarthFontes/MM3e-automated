@@ -382,6 +382,38 @@ async function poderCarga(actor, item) {
 
 /* ---------- Sentido Remoto ---------- */
 
+// Olho remoto: um token temporário com visão no ponto remoto, que revela o mapa ao redor dele
+async function removeEye(actor) {
+  const ids = (canvas.scene?.tokens?.contents ?? []).filter(tk => tk.getFlag(SCOPE, 'visaoRemota') === actor.id).map(tk => tk.id);
+
+  if(ids.length) await canvas.scene.deleteEmbeddedDocuments('Token', ids);
+}
+
+async function createEye(actor, point) {
+  try {
+    const proto = actor.prototypeToken.toObject();
+    const data = {
+      ...proto,
+      name:`${actor.name} (${t('VisaoRemota')})`,
+      actorId:actor.id,
+      ...corner(point, proto.width || 1, proto.height || 1),
+      sight:{...(proto.sight ?? {}), enabled:true},
+      hidden:false,
+      flags:{...(proto.flags ?? {}), [SCOPE]:{visaoRemota:actor.id}},
+    };
+
+    await removeEye(actor);
+    await canvas.scene.createEmbeddedDocuments('Token', [data]);
+
+    return true;
+  } catch(err) {
+    console.warn('MM3 | olho remoto', err);
+    ui.notifications.warn(t('VisaoRemotaFalhou'));
+
+    return false;
+  }
+}
+
 async function sentidoRemoto(actor, item) {
   const current = actor.getFlag(SCOPE, 'sentidoRemoto');
 
@@ -390,6 +422,7 @@ async function sentidoRemoto(actor, item) {
 
     await actor.unsetFlag(SCOPE, 'sentidoRemoto');
     await clearMark(actor, 'remoto');
+    await removeEye(actor).catch(err => console.warn(err));
 
     // A câmera volta para o personagem
     const own = tokenOf(actor);
@@ -414,6 +447,11 @@ async function sentidoRemoto(actor, item) {
 
   await actor.setFlag(SCOPE, 'sentidoRemoto', {item:item.id, added:vulnerable, x:point.x, y:point.y});
   await mark({kind:'circle', x:point.x, y:point.y, r:2*pxPerMetre()}, actor, 'explosao', 'remoto');
+
+  // Visão remota de verdade (opcional): cria o token com visão no ponto
+  const eye = await Dialog.confirm({title:item.name, content:`<p>${t('VisaoRemotaPergunta')}</p>`, defaultYes:false});
+
+  if(eye) await createEye(actor, point);
 
   const dc = 10+rank;
   const rolls = [];

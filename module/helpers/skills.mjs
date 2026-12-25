@@ -230,10 +230,12 @@ function degrees(result, dc) {
   return degre;
 }
 
-const say = (actor, title, lines, rolls) => ChatMessage.create({
+// flags: dados do módulo na mensagem (ex.: o resultado, para a Segunda Chance)
+const say = (actor, title, lines, rolls, flags=null) => ChatMessage.create({
   speaker:ChatMessage.getSpeaker({actor:actor}),
   content:`<h3>${title}</h3>${lines.map(l => `<p>${l}</p>`).join('')}`,
   rolls:rolls,
+  ...(flags ? {flags:{[SCOPE]:flags}} : {}),
   sound:CONFIG.sounds.dice,
 });
 
@@ -367,7 +369,7 @@ async function resolve(actor, name, total, use, choice) {
     if(degre <= -2) await apply(actor, personnage, use.onKo2);
   }
 
-  return say(actor, title, lines, rolls);
+  return say(actor, title, lines, rolls, {resultado:{success:degre > 0}});
 }
 
 function fields(actor, use) {

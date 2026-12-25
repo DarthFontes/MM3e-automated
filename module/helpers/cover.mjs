@@ -108,7 +108,8 @@ export function attackCover(attacker, target, atk) {
   if(ignore.conceal) conceal = 0;
 
   // Indireto: vem de outro ponto e ignora a cobertura entre o usuário e o alvo
-  const indirect = extrasOf(attacker, atk).indirect && cover > 0;
+  const through = extrasOf(attacker, atk);
+  const indirect = (through.indirect || through.ricochet) && cover > 0;
 
   if(indirect) cover = 0;
 

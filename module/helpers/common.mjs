@@ -638,6 +638,9 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
         } else valueDmg = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].value
       }
 
+      // Sonífero: onde o efeito deixaria o alvo incapacitado, ele fica adormecido
+      if(dataAtk.extras?.sleepy) status = status.map(s => s === 'neutralized' ? 'sleep' : s);
+
       // Certains effets (Piège) ne se terminent pas par un test automatique
       if(!dataAtk.noRecover && degre) await recordAffliction(actor, dataAtk, status, vs, degre);
 
