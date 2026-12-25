@@ -10,8 +10,6 @@
 
 - [ ] Combate à Distância (ou Destreza): Mirar (à distância).
 - [ ] Enganação: Fintar (e Finta Ágil), Zombar e Tontear. Intimidação: Desmoralizar, Assustar e Tontear.
-- [ ] Defender-se (com Defesa Aprimorada) fica no botão Vantagens.
-- [ ] Manobras de Intimidação são bloqueadas contra alvo com Destemido.
 - [ ] Um jogador usando manobra contra um NPC: o mestre ativo aplica o status (socket).
 - [ ] Status temporários somem no momento certo.
 - [ ] Agarrar soma Alongamento e Membros Extras.
@@ -85,7 +83,6 @@
 - [ ] Atordoado, Incapacitado, Adormecido, Paralisado, Surpreso, Transe, Moribundo ou Morto: rolar perícia/ataque/poder pede confirmação. O teste de defesa rola direto.
 - [ ] Tonto, Compelido ou Controlado: rola normal, com aviso das ações limitadas. Veja também a seção Limite de ações.
 - [ ] Aplicar Moribundo: o teste de Fortitude CD 15 sai na hora. Dois graus de sucesso estabilizam; falhas somam e, com 3 graus, o personagem fica Morto.
-- [ ] Em combate, o Moribundo rola de novo no turno dele. Com Duro de Matar, estabiliza sem rolar.
 - [ ] Manobras (Agarrar, Derrubar, Desarmar e as opostas) também sofrem as penalidades e o Caído dos dois lados.
 
 ## 15. Movimento em combate

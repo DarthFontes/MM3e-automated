@@ -278,9 +278,16 @@ async function onCombatTurn(combat, changed, options) {
 
     if(!ended.length) continue;
 
-    await actor.setFlag(SCOPE, 'temporaires', list.filter(e => !ended.includes(e)));
+    const remaining = list.filter(e => !ended.includes(e));
 
-    for(const status of ended.flatMap(e => e.statuses)) await deleteStatus(actor, status);
+    await actor.setFlag(SCOPE, 'temporaires', remaining);
+
+    // Um status que ainda vale por outra manobra (mais recente) fica
+    const kept = new Set(remaining.flatMap(e => e.statuses));
+
+    for(const status of new Set(ended.flatMap(e => e.statuses))) {
+      if(!kept.has(status)) await deleteStatus(actor, status);
+    }
   }
 }
 
